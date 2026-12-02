@@ -123,8 +123,10 @@ export function StageshowGallery({
   carousel?: boolean;
 }) {
   const [openId, setOpenId] = useState<string | null>(null);
-  // The show in front of the carousel; the road follows it and turns it.
-  const [at, setAt] = useState(0);
+  // The show in front of each group's carousel; the road or the panel's intro card follows it and turns it.
+  const [ats, setAts] = useState<Record<string, number>>({});
+  const atOf = (group: Group | Panel) => ats[group.id] ?? 0;
+  const pickIn = (group: Group | Panel) => (i: number) => setAts((a) => ({ ...a, [group.id]: i }));
   const opener = useRef<HTMLElement | null>(null);
   const open = groups.flatMap((g) => g.shows).find((s) => s.id === openId) ?? null;
   const close = () => {
@@ -171,11 +173,11 @@ export function StageshowGallery({
             <h1 className="text-title">{title}</h1>
             {lead ? <p className="text-body text-ink-muted md:text-heading md:font-normal">{lead}</p> : null}
           </div>
-          {road ? <JourneyRoad onOpen={openFrom} {...(carousel ? { at, onPick: setAt } : {})} /> : null}
+          {road ? <JourneyRoad onOpen={openFrom} {...(carousel ? { at: atOf(groups[0]), onPick: pickIn(groups[0]) } : {})} /> : null}
           {groups.map((group) => (
             <section key={group.id} className="grid gap-6" aria-label={group.name}>
               {"stops" in group ? (
-                <PanelIntro panel={group} onOpen={openFrom} />
+                <PanelIntro panel={group} onOpen={openFrom} {...(carousel ? { at: atOf(group), onPick: pickIn(group) } : {})} />
               ) : group.name ? (
                 <div className="grid gap-0.5">
                   <h2 className="text-heading font-semibold">{group.name}</h2>
@@ -184,10 +186,11 @@ export function StageshowGallery({
               ) : null}
               {carousel ? (
                 <ShowCarousel
+                  label={group.name ?? "Pasos del recorrido"}
                   shows={group.shows}
-                  at={at}
-                  onPick={setAt}
-                  header={(show) => <StepHeader show={show} />}
+                  at={atOf(group)}
+                  onPick={pickIn(group)}
+                  header={(show) => <StepHeader show={show} who={"stops" in group ? group.name : undefined} />}
                   renderShow={(show, front) => card(show, front)}
                 />
               ) : (

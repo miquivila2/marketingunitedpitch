@@ -11,6 +11,7 @@ export default function PanelesPage() {
       lead="El producto tiene dos paneles: la oficina trabaja en la web y la gente en plaza usa una app en el móvil."
       layout="panels"
       groups={PANELS}
+      carousel
     />
   );
 }

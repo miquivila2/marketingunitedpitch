@@ -19,12 +19,14 @@ const arrow =
  * `at` is controlled, so something else (the journey road) can turn it too.
  */
 export function ShowCarousel({
+  label,
   shows,
   at,
   onPick,
   header,
   renderShow,
 }: {
+  label: string;
   shows: Show[];
   at: number;
   onPick: (i: number) => void;
@@ -39,7 +41,7 @@ export function ShowCarousel({
   return (
     <section
       aria-roledescription="carrusel"
-      aria-label="Pasos del recorrido"
+      aria-label={label}
       className="grid gap-5"
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") go(1);

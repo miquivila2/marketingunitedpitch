@@ -13,6 +13,11 @@ describe("ringOffset", () => {
     expect(ringOffset(0, 7, 8)).toBe(1);
     expect(ringOffset(7, 0, 8)).toBe(-1);
   });
+
+  it("with two slides, keeps the other one on the right of the first and on the left of the second", () => {
+    expect(ringOffset(1, 0, 2)).toBe(1);
+    expect(ringOffset(0, 1, 2)).toBe(-1);
+  });
 });
 
 describe("ringStep", () => {

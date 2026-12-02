@@ -11,18 +11,34 @@ const STEP_MS = 2600;
  * (web) or screens (phone) as stops. A highlight walks the stops; pointing at the card pauses it. Clicking a stop opens
  * its stageshow. The web panel's stops sit in a tab bar like the product's own header; the phone's are a numbered
  * sequence, as its screens follow one another.
+ * With `at` (the show in front of the panel's carousel) and `onPick` it is tied to the carousel instead: the stops of
+ * that show are lit, and a click on a stop turns the carousel to its show.
  */
-export function PanelIntro({ panel, onOpen }: { panel: Panel; onOpen: (id: string, from: HTMLElement) => void }) {
-  const [at, setAt] = useState(0);
+export function PanelIntro({
+  panel,
+  onOpen,
+  at: tiedAt,
+  onPick,
+}: {
+  panel: Panel;
+  onOpen: (id: string, from: HTMLElement) => void;
+  at?: number;
+  onPick?: (i: number) => void;
+}) {
+  const [ownAt, setAt] = useState(0);
   const [paused, setPaused] = useState(false);
+  const tied = tiedAt !== undefined;
+  // A stop is lit when it is the one the walk is on or, tied, when its show is the one in front.
+  const isOn = (i: number) => (tied ? panel.stops[i].show === panel.shows[tiedAt].id : i === ownAt);
+  const pick = (i: number) => (onPick ? onPick(panel.shows.findIndex((s) => s.id === panel.stops[i].show)) : setAt(i));
   const web = panel.device === "web";
   const DeviceIcon = web ? Monitor : Smartphone;
 
   useEffect(() => {
-    if (paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (tied || paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => setAt((i) => (i + 1) % panel.stops.length), STEP_MS);
     return () => clearInterval(id);
-  }, [paused, panel.stops.length]);
+  }, [tied, paused, panel.stops.length]);
 
   return (
     <section
@@ -59,7 +75,7 @@ export function PanelIntro({ panel, onOpen }: { panel: Panel; onOpen: (id: strin
         {web ? (
           <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-surface-sunken p-1.5 md:grid-cols-4">
             {panel.stops.map((stop, i) => (
-              <Stop key={stop.name} stop={stop} on={i === at} onOpen={onOpen} onPick={() => setAt(i)} />
+              <Stop key={stop.name} stop={stop} on={isOn(i)} onOpen={tied ? undefined : onOpen} onPick={() => pick(i)} />
             ))}
           </div>
         ) : (
@@ -69,7 +85,7 @@ export function PanelIntro({ panel, onOpen }: { panel: Panel; onOpen: (id: strin
                 {i > 0 ? (
                   <ArrowRight className="mx-auto size-5 rotate-90 self-center text-ink-muted md:rotate-0" strokeWidth={1.75} aria-hidden />
                 ) : null}
-                <Stop stop={stop} number={i + 1} on={i === at} onOpen={onOpen} onPick={() => setAt(i)} />
+                <Stop stop={stop} number={i + 1} on={isOn(i)} onOpen={tied ? undefined : onOpen} onPick={() => pick(i)} />
               </div>
             ))}
           </div>
@@ -89,17 +105,18 @@ function Stop({
   stop: Panel["stops"][number];
   number?: number;
   on: boolean;
-  onOpen: (id: string, from: HTMLElement) => void;
+  /** Without it, a click only picks the stop (tied to a carousel, which shows it). */
+  onOpen?: (id: string, from: HTMLElement) => void;
   onPick: () => void;
 }) {
   return (
     <button
       type="button"
-      aria-label={`${stop.name}: ver la animación`}
+      aria-label={`${stop.name}: ${onOpen ? "ver la animación" : "ir a esta pantalla"}`}
       aria-current={on ? "step" : undefined}
       onClick={(e) => {
         onPick();
-        onOpen(stop.show, e.currentTarget);
+        onOpen?.(stop.show, e.currentTarget);
       }}
       className={`group grid content-start gap-1.5 rounded-xl p-3 text-left transition-[background-color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus md:p-4 ${
         number ? "shadow-[inset_0_0_0_1px_var(--line)]" : ""
@@ -119,7 +136,7 @@ function Stop({
       </span>
       <span className="text-body text-ink-muted">{stop.line}</span>
       <span className="mt-1 inline-flex items-center gap-1 text-label font-semibold text-ink">
-        Ver la animación
+        {onOpen ? "Ver la animación" : "Ver en el carrusel"}
         <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} aria-hidden />
       </span>
     </button>
