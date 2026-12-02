@@ -1,7 +1,7 @@
 import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
-// Teach tailwind-merge the NEXORA type scale, so `text-caption` (size) never cancels `text-brand` (color).
+// Teach tailwind-merge the Marketing United type scale, so `text-caption` (size) never cancels `text-brand` (color).
 const twMerge = extendTailwindMerge({
   extend: { classGroups: { "font-size": [{ text: ["display", "title", "heading", "body", "label", "caption"] }] } },
 });

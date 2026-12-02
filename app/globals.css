@@ -3,23 +3,22 @@
 @import "shadcn/tailwind.css";
 
 /*
- * NEXORA AI token values. Storybook (/design) renders these and is the source of truth we build from.
- * After a change, update the Claude design system (tokens.json) with the same names and values.
+ * Marketing United token values, taken from the Paper wireframes: quiet grays, near-black ink, black primary buttons.
  */
 
 :root,
 [data-theme="light"] {
-  --canvas: #f6f7f9;
+  --canvas: #f3f3f2;
   --surface: #ffffff;
-  --surface-sunken: #eff1f5;
+  --surface-sunken: #ebebea;
   --surface-raised: #ffffff;
-  --line: #e4e6ec;
-  --line-control: #82889a;
-  --ink: #13151c;
-  --ink-muted: #585e70;
-  --brand: #2b47d0;
-  --brand-hover: #2239b0;
-  --brand-tint: #edf0fd;
+  --line: #e2e2e0;
+  --line-control: #8a8a88;
+  --ink: #111111;
+  --ink-muted: #6b6b69;
+  --brand: #111111;
+  --brand-hover: #2b2b2b;
+  --brand-tint: #ededec;
   --on-brand: #ffffff;
   --agent: #6a4bc9;
   --agent-tint: #f2effc;
@@ -43,17 +42,17 @@
 }
 
 [data-theme="dark"] {
-  --canvas: #0d0e13;
-  --surface: #15171e;
-  --surface-sunken: #1b1e27;
-  --surface-raised: #1e212b;
-  --line: #262a35;
-  --line-control: #646a7d;
-  --ink: #eceef3;
-  --ink-muted: #9aa0b2;
-  --brand: #8fa2ff;
-  --brand-hover: #a9b8ff;
-  --brand-tint: #1c2240;
+  --canvas: #0f0f0f;
+  --surface: #181818;
+  --surface-sunken: #1f1f1f;
+  --surface-raised: #222222;
+  --line: #2c2c2c;
+  --line-control: #6e6e6e;
+  --ink: #f2f2f2;
+  --ink-muted: #a3a3a3;
+  --brand: #f2f2f2;
+  --brand-hover: #ffffff;
+  --brand-tint: #262626;
   --on-brand: #0d0e13;
   --agent: #b5a3ff;
   --agent-tint: #231d3d;
@@ -75,7 +74,7 @@
 }
 
 /*
- * shadcn/ui bridge. shadcn components read these semantic names; each one points at a NEXORA token,
+ * shadcn/ui bridge. shadcn components read these semantic names; each one points at a Marketing United token,
  * so `npx shadcn add` output is on-brand with no edits. Declared on :root (where data-theme lives).
  */
 :root {
@@ -175,7 +174,8 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-schibsted-grotesk), var(--font-figtree), ui-sans-serif, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --radius-sm: 6px;

@@ -4,7 +4,7 @@ import { CircleCheck, CircleAlert, Info, Loader2, TriangleAlert } from "lucide-r
 import { Toaster as Sonner, type ToasterProps } from "sonner";
 
 /**
- * shadcn's Toaster without next-themes: colors come from NEXORA tokens, which already follow `data-theme`.
+ * shadcn's Toaster without next-themes: colors come from Marketing United tokens, which already follow `data-theme`.
  * Use for confirmations that offer "Deshacer" (undo) instead of asking first.
  */
 export function Toaster(props: ToasterProps) {

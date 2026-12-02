@@ -1,9 +1,9 @@
 /*
- * The NEXORA look for Stageshow (.claude/skills/stageshow, references/looks.md): the kit's tokens point at the
+ * The Marketing United look for Stageshow (.claude/skills/stageshow, references/looks.md): the kit's tokens point at the
  * product's own (app/globals.css), so every stage follows light and dark with the page. One look for every show.
- * Everything here is scoped under .nx-show; each show adds its own file under shows/.
+ * Everything here is scoped under .mu-show; each show adds its own file under shows/.
  */
-.nx-show {
+.mu-show {
   & .ss-stage {
     --ss-canvas: var(--canvas);
     --ss-surface: var(--surface);
@@ -29,7 +29,8 @@
     --ss-danger: var(--danger);
     --ss-danger-soft: var(--danger-tint);
     --ss-danger-text: var(--danger);
-    --ss-font: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+    --ss-font: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+    --mu-display: var(--font-schibsted-grotesk), var(--ss-font);
     --ss-radius-sm: 6px;
     --ss-radius-md: 10px;
     --ss-radius-lg: 14px;
@@ -146,20 +147,16 @@
   .nx-num {
     font-variant-numeric: tabular-nums;
   }
-  /* Violet means the AI is speaking or acted (DESIGN.md): never decoration. */
-  .nx-agent {
-    color: var(--agent);
-  }
 
-  /* Kit parts in the product's shape: its buttons are 32px with a 10px radius, its primary is the brand. */
+  /* Kit parts in the product's shape: pill buttons, the primary is black. */
   .ss-button {
     --ss-button-height: 30px;
-    border-radius: 8px;
+    border-radius: 999px;
     font-size: 12.5px;
   }
   .ss-button[data-size="small"] {
     --ss-button-height: 26px;
-    border-radius: 7px;
+    border-radius: 999px;
     font-size: 12px;
   }
   .ss-button[data-variant="primary"] {

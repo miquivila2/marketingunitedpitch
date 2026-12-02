@@ -1,0 +1,308 @@
+/*
+ * 5 · En plaza. Device pair, mirrored: the brand's "En vivo" window is pinned top-right and runs off the right and the
+ * bottom; the promoter's phone stands a gutter in from the left, over the window's sidebar, and the stage crops its foot.
+ * The phone keeps the Paper screen's own light gray in both themes: it is the field app, not the page.
+ */
+.ep {
+  --ep-app: #ececea;
+  --ep-ink: #111111;
+  --ep-ink-muted: #6b6b69;
+  --ep-thumb: 56px;
+  --ep-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  /* ---- The brand's window ---- */
+  .ep-win {
+    position: absolute;
+    top: var(--nx-gutter);
+    left: 280px;
+    width: 520px;
+    height: 520px;
+    background: var(--surface);
+    box-shadow: var(--ss-shadow-hero);
+  }
+  .ep-side {
+    display: grid;
+    gap: 16px;
+    padding: 48px 16px 0;
+  }
+  .ep-live {
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    padding: 16px 20px;
+    transition: opacity 0.2s ease;
+  }
+  .ep-live[data-out] {
+    opacity: 0;
+  }
+  .ep-live__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ep-live__title {
+    font-family: var(--mu-display);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .ep-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 0 3px var(--success-tint);
+  }
+  .ep-total {
+    margin-top: 10px;
+    font-family: var(--mu-display);
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .ep-muted {
+    color: var(--ink-muted);
+    font-size: 12.5px;
+  }
+  .ep-meter {
+    margin-top: 12px;
+  }
+  .ep-cities {
+    display: grid;
+    margin-top: 8px;
+  }
+  .ep-city {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 34px;
+    border-bottom: 1px solid var(--ss-line-faint);
+    font-size: 13px;
+  }
+  .ep-num {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+  .ep-live__label {
+    margin-top: 14px;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  /* The photo strip: newest first. It slides one place right to make room, then the new photo lands in the gap. */
+  .ep-strip {
+    overflow: hidden;
+    margin-right: -200px;
+  }
+  .ep-strip__track {
+    display: flex;
+    gap: 8px;
+    translate: calc(-1 * (var(--ep-thumb) + 8px)) 0;
+    transition: translate 0.4s var(--ep-ease);
+  }
+  .ep-strip__track[data-room] {
+    translate: 0 0;
+  }
+  .ep-thumb {
+    flex: none;
+    width: var(--ep-thumb);
+    height: var(--ep-thumb);
+    border-radius: 10px;
+    background: var(--surface-sunken) center / cover no-repeat;
+  }
+  .ep-thumb--new:not([data-on]) {
+    background-image: none !important;
+  }
+  .ep-thumb--fly {
+    box-shadow: var(--ss-shadow-satellite);
+  }
+
+  /* ---- The promoter's phone ---- */
+  .ep-phone {
+    position: absolute;
+    top: var(--nx-gutter);
+    left: var(--nx-gutter);
+    box-shadow: var(--ss-shadow-satellite), 0 30px 50px -20px rgba(0, 0, 0, 0.35);
+  }
+  .ep-app {
+    position: absolute;
+    inset: 0;
+    background: var(--ep-app);
+    color: var(--ep-ink);
+    transition: opacity 0.2s ease;
+  }
+  .ep-app[data-out] {
+    opacity: 0.35;
+  }
+  .ep-app__head {
+    position: absolute;
+    top: 60px;
+    right: 16px;
+    left: 16px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .ep-app__place {
+    font-family: var(--mu-display);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .ep-app__who {
+    font-size: 12px;
+  }
+  .ep-photo {
+    position: absolute;
+    top: 100px;
+    right: 14px;
+    left: 14px;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #d8d8d6 center 35% / cover no-repeat;
+  }
+  .ep-flash {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    transition: opacity 0.35s ease-out;
+  }
+  .ep-flash[data-on] {
+    opacity: 0.85;
+    transition-duration: 0.06s;
+  }
+  /* The photo just taken, at the corner as a camera shows it, before it flies to the brand. */
+  .ep-shot {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    width: var(--ep-thumb);
+    height: var(--ep-thumb);
+    border-radius: 10px;
+    box-shadow: 0 0 0 2px #fff;
+    background: center / cover no-repeat;
+    opacity: 0;
+    scale: 0.6;
+    transition:
+      opacity 0.2s ease,
+      scale 0.3s var(--ep-ease);
+  }
+  .ep-shot[data-on] {
+    opacity: 1;
+    scale: 1;
+  }
+  .ep-shoot {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    translate: -50% 0;
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ep-ink);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: scale 0.15s ease;
+  }
+  .ep-shoot[data-pressed],
+  .ep-round[data-pressed] {
+    scale: 0.94;
+  }
+  .ep-counter {
+    position: absolute;
+    top: 298px;
+    right: 14px;
+    left: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ep-round {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    font-size: 22px;
+    line-height: 1;
+    transition: scale 0.15s ease;
+  }
+  .ep-count {
+    font-family: var(--mu-display);
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .ep-app__label {
+    position: absolute;
+    top: 350px;
+    right: 0;
+    left: 0;
+    color: var(--ep-ink-muted);
+    font-size: 12.5px;
+    text-align: center;
+  }
+
+  .ep-end {
+    position: absolute;
+    top: 384px;
+    right: 14px;
+    left: 14px;
+    display: grid;
+    place-items: center;
+    height: 48px;
+    border-radius: 999px;
+    background: var(--ep-ink);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* ---- Compact: the phone alone, the brand's total and photos as a card over its foot ---- */
+  & .ss-stage[data-layout="compact"] {
+    .ep-phone {
+      left: 16px;
+    }
+    .ep-card {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      left: 40px;
+      display: grid;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--ss-shadow-satellite), 0 20px 40px -16px rgba(0, 0, 0, 0.3);
+      z-index: 2;
+      transition: opacity 0.2s ease;
+    }
+    .ep-card[data-out] {
+      opacity: 0;
+    }
+    .ep-card .ep-live__head {
+      justify-content: space-between;
+    }
+    .ep-card__total {
+      font-size: 15px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .ep-strip {
+      margin-right: -16px;
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import EnPlaza from "./shows/en-plaza";
 
 export type Show = {
   id: string;
@@ -14,4 +15,12 @@ export type Show = {
 };
 
 /** Every stageshow, in the order of the campaign journey. */
-export const SHOWS: Show[] = [];
+export const SHOWS: Show[] = [
+  {
+    id: "en-plaza",
+    screen: "5 · En plaza",
+    side: "Equipo",
+    story: "El promotor suma degustaciones y toma una foto; la marca lo ve al momento en «En vivo».",
+    Demo: EnPlaza,
+  },
+];
