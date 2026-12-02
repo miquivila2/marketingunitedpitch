@@ -1,0 +1,339 @@
+/* Oblivion — generated from tokens.json */
+:root, [data-theme="day"] {
+  --color-void: #08090b; /* Night ground; the darkest neutral. Night background and surface. Dark mark fill in the logo exploration. */
+  --color-ink: #0b121a; /* Primary text and the day primary action fill. Text on every light ground and on all coloured chips (sakura, sage, ember) in both themes. */
+  --color-graphite: #1b1b1b; /* Night sunken surface; the code well fill. */
+  --color-gray: #25272b; /* Day structural rule (table header top rule, page masthead rule) and night hairline. Never as a hairline on slate. */
+  --color-slate: #2a2c30; /* Night raised surface (menus, dialogs) and night control outline of secondary buttons. */
+  --color-pewter: #525f68; /* Mid neutral from the palette sheet; reserved, not yet bound to a role. */
+  --color-steel: #a8a8a6; /* Secondary text at night (on void and graphite); disabled text by day. */
+  --color-frost: #bec6d0; /* Day outline on buttons, menus, popovers and dialogs; night rule. */
+  --color-ambient: #d6dce4; /* Day hairline between rows and specimen panels. */
+  --color-moon: #ebecee; /* Day sunken surface: segmented-control track, neutral chips, table header, skeleton bars, progress track. Night logo mark. */
+  --color-lunar: #f4f2f4; /* Luminous text and the night primary action fill (named "lunar" in the neutral materials row). Text on void, graphite and slate. */
+  --color-canvas: #fcfeff; /* Day ground; text on ink and on signal-deep. */
+  --color-paper: #fcfaf2; /* Document surface (signed inspections) in both themes, always with ink text. */
+  --color-signal-deep: #324f69; /* Brand conversion fill — reserved for the main conversion event — and day link text on canvas. */
+  --color-signal: #3781bb; /* Focus ring, selection wash source and night link text. Non-text accent by day: 4.2:1 on canvas fails body text. */
+  --color-blue-steel: #8d9eae; /* Muted blue from the functional row; reserved, not yet bound to a role. */
+  --color-sakura: #dfcfd8; /* Agent activity: an AI agent is executing. Chip fill under ink text; agent avatar fill. */
+  --color-sakura-mist: #ede5ea; /* Agent tint: a quieter wash behind agent rows. */
+  --color-sakura-veil: #fdf7fb; /* Lightest sakura from the palette sheet; reserved. */
+  --color-sage: #9ebc78; /* Verified: a senior engineer signed off. Chip fill under ink text. */
+  --color-sage-light: #c4daaa; /* Light sage from the palette sheet; reserved. */
+  --color-sage-deep: #3b4232; /* Deep sage from the palette sheet; reserved. */
+  --color-ember: #d08a6e; /* Attention and error fill: always with an icon, recovery text and ink text on top. */
+  --color-ember-light: #f99a6a; /* Bright ember from the palette sheet; reserved. */
+  --color-bronze: #874c30; /* Deep ember from the palette sheet; reserved. */
+  --color-moss-deep: #447d40; /* Verified telemetry ramp (deep step) — dashboards and alert charts only, never UI chrome. */
+  --color-moss: #75b546; /* Verified telemetry ramp (base step) — dashboards and alert charts only, never UI chrome. */
+  --color-moss-bright: #a7ee76; /* Verified telemetry ramp (bright step) — dashboards and alert charts only, never UI chrome. */
+  --color-mint-deep: #26564c; /* Success telemetry ramp (deep step) — dashboards and alert charts only, never UI chrome. */
+  --color-mint: #00907d; /* Success telemetry ramp (base step) — dashboards and alert charts only, never UI chrome. */
+  --color-mint-bright: #79dfbc; /* Success telemetry ramp (bright step) — dashboards and alert charts only, never UI chrome. */
+  --color-mint-light: #a5d3c9; /* Success telemetry ramp (light step) — dashboards and alert charts only, never UI chrome. */
+  --color-royal-deep: #1d378c; /* Quality telemetry ramp (deep step) — dashboards and alert charts only, never UI chrome. */
+  --color-royal: #3d62e9; /* Quality telemetry ramp (base step) — dashboards and alert charts only, never UI chrome. */
+  --color-royal-bright: #5176ff; /* Quality telemetry ramp (bright step) — dashboards and alert charts only, never UI chrome. */
+  --color-royal-light: #81a6e8; /* Quality telemetry ramp (light step) — dashboards and alert charts only, never UI chrome. */
+  --color-amber-deep: #7c5b14; /* Attention telemetry ramp (deep step) — dashboards and alert charts only, never UI chrome. */
+  --color-amber: #cf8f19; /* Attention telemetry ramp (base step) — dashboards and alert charts only, never UI chrome. */
+  --color-amber-bright: #e7ab3c; /* Attention telemetry ramp (bright step) — dashboards and alert charts only, never UI chrome. */
+  --color-amber-light: #edc16f; /* Attention telemetry ramp (light step) — dashboards and alert charts only, never UI chrome. */
+  --color-crimson-deep: #7c0a0d; /* Urgent telemetry ramp (deep step) — dashboards and alert charts only, never UI chrome. */
+  --color-crimson: #d0201e; /* Urgent telemetry ramp (base step) — dashboards and alert charts only, never UI chrome. */
+  --color-crimson-bright: #ee3a20; /* Urgent telemetry ramp (bright step) — dashboards and alert charts only, never UI chrome. */
+  --color-crimson-light: #df8e78; /* Urgent telemetry ramp (light step) — dashboards and alert charts only, never UI chrome. */
+  --color-primary: var(--color-ink); /* Primary action fill (Deploy release, Save changes): ink by day, lunar at night. */
+  --color-on-primary: var(--color-canvas); /* Label and icon on a primary fill. */
+  --color-secondary: var(--color-signal-deep); /* Brand conversion fill (Book engineering consultation). Signal Deep in both themes. */
+  --color-on-secondary: var(--color-canvas); /* Label on a secondary fill. */
+  --color-tertiary: var(--color-signal); /* Keyboard focus ring: 2px solid, 3px offset. 4.1:1 on canvas, 4.8:1 on void, 3.3:1 on slate. */
+  --color-neutral: var(--color-moon); /* Neutral chip fill under ink text. */
+  --color-background: var(--color-canvas); /* Page ground. */
+  --color-surface: var(--color-canvas); /* Default component surface: inputs, secondary and ghost buttons, drawers. */
+  --color-surface-sunken: var(--color-moon); /* Recessed fill: segmented-control track, neutral chips, table header row, skeleton, progress track. */
+  --color-surface-raised: #ffffff; /* Floating panels: menus, listboxes, popovers, toasts, dialogs, command menu. */
+  --color-surface-document: var(--color-paper); /* Signed document surface. Stays paper in Night; keep ink text on it. */
+  --color-surface-inverse: var(--color-ink); /* Inverse fill (tooltip). Text on it is color-background. */
+  --color-on-surface: var(--color-ink); /* Body text and icons on background, surface, surface-sunken and surface-raised. */
+  --color-on-surface-variant: #4e545a; /* Secondary text: descriptions, hints, specimen captions. 7.5:1 day, 8.1:1 night on the grounds. */
+  --color-on-surface-muted: #62676c; /* Muted text and the day control outline. Day 5.7:1 on canvas. Night 5.0:1 on void but only 3.5:1 on slate (as in the source): on surface-raised at night use on-surface-variant for text. */
+  --color-on-surface-disabled: var(--color-steel); /* Disabled text only (exempt from contrast minimums). */
+  --color-hairline: var(--color-ambient); /* Hairlines between rows and panels. */
+  --color-outline: var(--color-frost); /* Decorative outline of secondary buttons, menus, popovers, dialogs and kbd keys (1.7:1 day, as in the source). For boundaries a person must see, use control-outline. */
+  --color-rule: var(--color-gray); /* Strong structural rule: the table header top rule and the page masthead rule. */
+  --color-selection: #e4eff7; /* Selected row, option or checked control: a restrained Signal wash under on-surface text. */
+  --color-agent: var(--color-sakura); /* Agent activity (Sakura). Chips and avatars, ink text in both themes. */
+  --color-agent-tint: var(--color-sakura-mist); /* Quiet agent wash behind rows an agent is working on. */
+  --color-verified: var(--color-sage); /* Human sign-off (Sage). Chips, ink text in both themes. */
+  --color-attention: var(--color-ember); /* Needs attention (Ember). Always with an icon and recovery text; ink text. */
+  --color-error: var(--color-ember); /* Error fill (Ember) for validation and failed operations; ink text and an icon. */
+  --color-on-error: var(--color-ink); /* Text and icons on error and attention fills. */
+  --color-control-outline: var(--color-on-surface-muted); /* Essential control boundaries: inputs, checkboxes, radios, switches, upload zones (3:1+ on surface). */
+  --color-mark: var(--color-ink); /* Logo mark and wordmark fill: ink by day, moon (titanium) at night. */
+  --color-outline-on-raised: var(--color-outline); /* Outline of panels on surface-raised; at night a lighter line because gray hairlines vanish on slate. */
+  --color-link: var(--color-signal-deep); /* Inline link text (Read deployment guide, Undo) on background, surface and surface-raised. Day Signal Deep 8.5:1 on canvas; night Blue Steel 7.2:1 on void, 5.1:1 on slate. An added role: the file assigns links to the blue family but defines no night link. */
+  --eclipse: #f8f5ec; /* The crescent's own ivory, as drawn in the logo SVG. The sky body and its halo only; color-mark stays the UI mark colour. */
+  --petal: rgb(247, 226, 233); /* Sakura's petals. Brighter than color-sakura on purpose: the presence canvas composites additively, where the muted UI tint goes to mud. Canvas only, never UI. */
+  --petal-deep: rgb(246, 196, 214); /* The darker half of Sakura's petals, alternating with petal to give the swarm depth. Canvas only. */
+  --status-live: #e5242b; /* Sakura's state dot, at 6px. Deliberately not named signal: color-signal is blue and means action. Never a fill, never text, never larger than a dot. */
+  --chart-1: var(--color-royal); /* Chart series slot 1 (royal). Slots are assigned in this fixed order, never cycled; validated for colour-blind separation on canvas and void (worst adjacent CVD ΔE 12.7 day / 11.4 night, normal-vision ≥ 18.3). */
+  --chart-2: var(--color-amber); /* Chart series slot 2 (amber). Slots are assigned in this fixed order, never cycled; validated for colour-blind separation on canvas and void (worst adjacent CVD ΔE 12.7 day / 11.4 night, normal-vision ≥ 18.3). Night is the amber ramp stepped to OKLCH L 0.66 (derived, same hue and chroma) so it sits in the night band. Day is 2.7:1 on canvas: charts keep a legend, tooltip and table view. */
+  --chart-3: var(--color-mint); /* Chart series slot 3 (mint). Slots are assigned in this fixed order, never cycled; validated for colour-blind separation on canvas and void (worst adjacent CVD ΔE 12.7 day / 11.4 night, normal-vision ≥ 18.3). */
+  --chart-4: var(--color-crimson-bright); /* Chart series slot 4 (crimson). Slots are assigned in this fixed order, never cycled; validated for colour-blind separation on canvas and void (worst adjacent CVD ΔE 12.7 day / 11.4 night, normal-vision ≥ 18.3). */
+  --chart-5: var(--color-signal); /* Chart series slot 5 (signal). Slots are assigned in this fixed order, never cycled; validated for colour-blind separation on canvas and void (worst adjacent CVD ΔE 12.7 day / 11.4 night, normal-vision ≥ 18.3). */
+  --chart-6: var(--color-moss-deep); /* Chart series slot 6 (moss). Slots are assigned in this fixed order, never cycled; validated for colour-blind separation on canvas and void (worst adjacent CVD ΔE 12.7 day / 11.4 night, normal-vision ≥ 18.3). */
+  --chart-seq-0: var(--color-moon); /* Heatmap step 0: no value (the sunken surface). */
+  --chart-seq-1: #bad2fb; /* Heatmap step 1 (lowest). Day: royal-light lifted to L 0.86; night: royal-deep lowered to L 0.30 (derived). */
+  --chart-seq-2: var(--color-royal-light); /* Heatmap step 2. */
+  --chart-seq-3: var(--color-royal); /* Heatmap step 3. */
+  --chart-seq-4: var(--color-royal-deep); /* Heatmap step 4 (highest). One hue, light → dark by day and dark → light by night. */
+}
+[data-theme="night"] {
+  --color-primary: var(--color-lunar);
+  --color-on-primary: var(--color-void);
+  --color-secondary: var(--color-signal-deep);
+  --color-on-secondary: var(--color-lunar);
+  --color-tertiary: var(--color-signal);
+  --color-neutral: var(--color-moon);
+  --color-background: var(--color-void);
+  --color-surface: var(--color-void);
+  --color-surface-sunken: var(--color-graphite);
+  --color-surface-raised: var(--color-slate);
+  --color-surface-document: var(--color-paper);
+  --color-surface-inverse: var(--color-lunar);
+  --color-on-surface: var(--color-lunar);
+  --color-on-surface-variant: var(--color-steel);
+  --color-on-surface-muted: #7e7f7f;
+  --color-on-surface-disabled: #545455;
+  --color-hairline: var(--color-gray);
+  --color-outline: var(--color-slate);
+  --color-rule: var(--color-frost);
+  --color-selection: #11212e;
+  --color-agent: var(--color-sakura);
+  --color-agent-tint: #1e1d20;
+  --color-verified: var(--color-sage);
+  --color-attention: var(--color-ember);
+  --color-error: var(--color-ember);
+  --color-on-error: var(--color-ink);
+  --color-control-outline: var(--color-steel);
+  --color-mark: var(--color-moon);
+  --color-outline-on-raised: #46484b;
+  --color-link: var(--color-blue-steel);
+  --chart-1: var(--color-royal-bright);
+  --chart-2: #c38400;
+  --chart-3: var(--color-mint);
+  --chart-4: var(--color-crimson-bright);
+  --chart-5: var(--color-signal);
+  --chart-6: var(--color-moss-deep);
+  --chart-seq-0: var(--color-graphite);
+  --chart-seq-1: #142863;
+  --chart-seq-2: var(--color-royal-deep);
+  --chart-seq-3: var(--color-royal);
+  --chart-seq-4: var(--color-royal-light);
+}
+:root {
+  --spacing-2: 2px; /* Lockup inner padding. */
+  --spacing-4: 4px; /* Segmented-control track padding and gap; nav-list row gap; listbox padding. */
+  --spacing-8: 8px; /* Chip and kbd inline padding; option padding; error-message padding. */
+  --spacing-12: 12px; /* Input inline padding; stacked gap inside a specimen panel. */
+  --spacing-16: 16px; /* Default gap between inline items; toast and notice padding; table cell gap. */
+  --spacing-24: 24px; /* Panel padding and the page gutter. */
+  --spacing-32: 32px; /* Dialog padding; upload-zone padding. */
+  --spacing-48: 48px; /* Page padding of an atlas sheet. */
+  --spacing-64: 64px; /* Section gap on long pages. */
+  --spacing-96: 96px; /* Hero padding on brand sheets. */
+  --radius-none: 0px; /* Tables and structural grids. */
+  --radius-sm: 4px; /* Chips, checkboxes, tooltips, kbd keys, slider thumb, error messages. */
+  --radius-md: 6px; /* Buttons, inputs, selects, switches, nav rows. */
+  --radius-lg: 8px; /* Menus, popovers, toasts, notices, code wells, upload zones. */
+  --radius-xl: 12px; /* Dialogs and the command menu. */
+  --radius-full: 9999px; /* Avatars, radios and capsules. */
+  --radius-xxl: 33px; /* Morph and rounded corners */
+  --opacity-disabled: 33%; /* Disabled buttons and controls. */
+  --opacity-glass: 72%; /* Floating chrome fill (canvas or void) behind a 20px backdrop blur — top navigation, modals and command bars only. */
+  --opacity-wash: 11%; /* Tinted washes of a functional colour. */
+  --opacity-veil: 44%; /* Scrims behind dialogs and drawers. */
+  --container-measure: 680px; /* Maximum line length for reading text. */
+  --container-content: 1200px; /* Maximum content width. */
+  --breakpoint-sm: 640px; /* Small breakpoint. */
+  --breakpoint-md: 768px; /* Medium breakpoint. */
+  --breakpoint-lg: 1024px; /* Large breakpoint. */
+  --text-12: 12px; /* Mono data, captions, chips. */
+  --text-13: 13px; /* Compact secondary text. */
+  --text-14: 14px; /* UI and body copy in dense product surfaces. */
+  --text-16: 16px; /* Long-form body. */
+  --text-18: 18px; /* Lead paragraphs. */
+  --text-24: 24px; /* Section headlines and dialog titles. */
+  --text-32: 32px; /* Sub-page titles. */
+  --text-40: 40px; /* Page titles. */
+  --text-56: 56px; /* Display. */
+  --text-72: 72px; /* Largest display. */
+  --leading-16: 16px; /* Line height paired with text-12. */
+  --leading-18: 18px; /* Line height paired with text-13. */
+  --leading-20: 20px; /* Line height paired with text-14. */
+  --leading-24: 24px; /* Line height paired with text-16. */
+  --leading-26: 26px; /* Line height paired with text-18 in UI. */
+  --leading-28: 28px; /* Line height paired with text-18 in prose. */
+  --leading-30: 30px; /* Line height paired with text-24. */
+  --leading-38: 38px; /* Line height paired with text-32. */
+  --leading-44: 44px; /* Line height paired with text-40. */
+  --leading-60: 60px; /* Line height paired with text-56. */
+  --leading-76: 76px; /* Line height paired with text-72. */
+  --tracking-tight: -0.03em; /* Display and page titles. */
+  --tracking-normal: 0em; /* Body and UI text. */
+  --tracking-eyebrow: 0.08em; /* Uppercase mono eyebrows and mottos. */
+  --tracking-brand: 0.32em; /* Wordmark and Michroma CTAs. */
+  --font-weight-regular: 400; /* Body, inputs, mono data. */
+  --font-weight-medium: 500; /* Button labels, avatar initials. */
+  --font-weight-semibold: 600; /* Titles, panel headings, table headers, current item. */
+  --font-sans: Geist, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-display: Michroma, system-ui, sans-serif;
+  --font-wordmark: "Bruno Ace", system-ui, sans-serif;
+  --text-display-xl: 600 72px/76px var(--font-sans); /* Largest marketing display (text-72 / leading-76). */
+  --text-display-lg: 600 56px/60px var(--font-sans); /* Marketing display headline. */
+  --text-title-lg: 600 40px/44px var(--font-sans); /* Page title. */
+  --text-title-md: 600 32px/38px var(--font-sans); /* Sub-page or hero title inside product. */
+  --text-headline-sm: 600 24px/30px var(--font-sans); /* Section, dialog, drawer and empty-state titles. */
+  --text-body-lg: 400 18px/28px var(--font-sans); /* Lead paragraph. */
+  --text-body-md: 400 16px/24px var(--font-sans); /* Long-form body copy. */
+  --text-body-sm: 400 14px/20px var(--font-sans); /* Default UI text: inputs, rows, descriptions. */
+  --text-label-md: 500 14px/20px var(--font-sans); /* Button labels, toast titles, accordion triggers. */
+  --text-label-strong: 600 14px/20px var(--font-sans); /* Panel headings, table headers, current breadcrumb. */
+  --text-body-xs: 400 13px/18px var(--font-sans); /* Compact secondary text (text-13 / leading-18). */
+  --text-data-lg: 400 24px/30px var(--font-mono); /* Large telemetry figure. Use tabular, slashed-zero numerals. */
+  --text-data-md: 400 12px/16px var(--font-mono); /* Data, timestamps, counts, shortcuts and chips. Tabular, slashed zero. */
+  --text-eyebrow: 400 12px/16px var(--font-mono); /* Uppercase specimen captions and section eyebrows. */
+  --text-index: 400 14px/20px var(--font-display); /* Michroma: primary CTAs and the sheet masthead. Never for body, labels or telemetry. */
+  --text-index-sm: 400 11px/14px var(--font-display); /* Michroma section index labels. */
+  --text-wordmark: 400 24px/44px var(--font-wordmark); /* Bruno Ace wordmark only, uppercase, in color-mark. */
+  --text-motto: 400 11px/14px var(--font-wordmark); /* Bruno Ace mottos, uppercase. */
+}
+.display-xl {
+  font-family: var(--font-sans);
+  font-size: 72px;
+  line-height: 76px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.display-lg {
+  font-family: var(--font-sans);
+  font-size: 56px;
+  line-height: 60px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.title-lg {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.title-md {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.headline-sm {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.body-lg {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-md {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label-md {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.label-strong {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body-xs {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.data-lg {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.data-md {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+.index {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+}
+.index-sm {
+  font-family: var(--font-display);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+}
+.wordmark {
+  font-family: var(--font-wordmark);
+  font-size: 24px;
+  line-height: 44px;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+}
+.motto {
+  font-family: var(--font-wordmark);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}

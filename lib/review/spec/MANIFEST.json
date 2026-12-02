@@ -1,0 +1,25 @@
+{
+  "//": "Review-layer spec, shared with oblivion-design. Based on its src/bento/spec @ origin.commit; v1.1 is amended here (docs/decisions.md, 2026-11-09). Do not hand-edit hashes: change lib/review/SPEC.md first, then run `node scripts/verify-review-spec.mjs --write`.",
+  "version": "1.1",
+  "origin": {
+    "repo": "oblivion-design",
+    "path": "src/bento/spec",
+    "commit": "2e5a944",
+    "version": "1"
+  },
+  "unchangedFromOrigin": [
+    "layout.ts",
+    "ids.ts",
+    "fixtures/ops.layout.json"
+  ],
+  "files": {
+    "layout.ts": "f79ed62a0c26c77111160b20d19c2904c4a0ab8be6ef91410781ffb4fdbf6270",
+    "ids.ts": "907dab53c4648cbf6c411a4a53aa29030f4fc2df0e311f7d6837435f39bb1273",
+    "feedback.ts": "36214ca621cd725c771099930d4da8963e38fb4a27bde1efdec8ac2bd9e207a2",
+    "reviewjs.ts": "3d5d208dda7002acb8df58e1058f92f3efa4ecebd17f6305fb943b6e473e6adb",
+    "proposal.ts": "8cbbdeb1852ca28f8229cf4a4760682080f613a97aaf32b7fd50c3a84c47d23b",
+    "spec.test.ts": "97145d68c90bd58bade99dff3be6b2d26ec4044fbc8e91bbe3eb490c57edd147",
+    "fixtures/ops.layout.json": "421d172515a1e78c35b22537a5aa291ec518b3e7ea89942edb5462a8e1fecfef",
+    "../SPEC.md": "d322e42541f568718a13903fc25b1b67161a9225af2ed2e4b5927946d4c23ce5"
+  }
+}

@@ -1,0 +1,572 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Michroma&family=Bruno+Ace&display=swap");
+
+/* Oblivion components. Every colour is a token role, so [data-theme="night"] re-themes everything. */
+body { margin: 0; padding: var(--spacing-24); background: var(--ob-ground-root) var(--color-background); background-attachment: fixed; color: var(--color-on-surface); font-family: var(--font-sans); font-size: var(--text-14); line-height: var(--leading-20); }
+.ob-icon { flex-shrink: 0; display: inline-block; vertical-align: middle; }
+.ob-row { display: flex; align-items: center; gap: var(--spacing-16); flex-wrap: wrap; }
+.ob-stack { display: flex; flex-direction: column; gap: var(--spacing-12); }
+.ob-grow { flex: 1 1 0%; min-width: 0; }
+.ob-end { justify-content: flex-end; }
+.ob-text { font-size: var(--text-14); line-height: var(--leading-20); font-weight: var(--font-weight-regular); color: var(--color-on-surface); }
+.ob-label { font-size: var(--text-14); line-height: var(--leading-20); font-weight: var(--font-weight-medium); }
+.ob-strong { font-weight: var(--font-weight-semibold); }
+.ob-h { margin: 0; font-size: var(--text-24); line-height: var(--leading-30); font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; color: var(--color-on-surface); }
+.ob-hint { font-size: var(--text-14); line-height: var(--leading-20); color: var(--color-on-surface-variant); max-width: 600px; }
+.ob-muted { color: var(--color-on-surface-variant); }
+.ob-mono { font-family: var(--font-mono); font-size: var(--text-12); line-height: var(--leading-16); font-feature-settings: "tnum", "zero"; color: var(--color-on-surface); }
+.ob-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--color-tertiary); outline-offset: 3px; }
+
+/* Button — 28 / 36 / 44, radius-md, label 14/20 500 */
+.ob-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-8); height: 36px; padding: 0 14px; border-radius: var(--radius-md); border: 1px solid transparent; font: inherit; font-size: var(--text-14); line-height: var(--leading-20); font-weight: var(--font-weight-medium); cursor: pointer; white-space: nowrap; }
+.ob-btn--sm { height: 28px; padding: 0 10px; }
+.ob-btn--lg { height: 44px; padding: 0 20px; }
+.ob-btn--primary { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+.ob-btn--primary:hover:not(:disabled) { background: var(--color-on-surface-variant); }
+.ob-btn--secondary { background: var(--color-surface); border-color: var(--color-outline); color: var(--color-on-surface); }
+.ob-btn--ghost { background: var(--color-surface); border-color: var(--color-surface); color: var(--color-on-surface); }
+.ob-btn--secondary:hover:not(:disabled), .ob-btn--ghost:hover:not(:disabled) { background: var(--color-surface-sunken); }
+.ob-btn--brand { background: var(--color-secondary); border-color: var(--color-secondary); color: var(--color-on-secondary); }
+.ob-btn:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
+.ob-btn--primary:disabled { background: var(--color-surface-sunken); border-color: var(--color-outline); color: var(--color-on-surface); }
+.ob-btn.is-loading { cursor: progress; }
+.ob-iconbtn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: var(--radius-md); border: 1px solid var(--color-outline); background: var(--color-surface); color: var(--color-on-surface); cursor: pointer; }
+.ob-iconbtn:hover { background: var(--color-surface-sunken); }
+.ob-iconbtn--bare { border-color: transparent; background: transparent; }
+.ob-spin { animation: ob-spin 0.9s linear infinite; }
+@keyframes ob-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ob-spin { animation: none; } }
+
+/* Checkbox, radio, switch — 18px boxes, control-outline */
+.ob-check { display: inline-flex; align-items: center; gap: var(--spacing-16); cursor: pointer; }
+.ob-check.is-disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
+.ob-check__box { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; padding: 0; border-radius: var(--radius-sm); border: 1px solid var(--color-control-outline); background: var(--color-surface); color: var(--color-on-surface); cursor: inherit; }
+.ob-check__box.is-on { background: var(--color-selection); }
+.ob-radio { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; padding: 0; border-radius: var(--radius-full); border: 1px solid var(--color-control-outline); background: var(--color-surface); cursor: pointer; }
+.ob-radio__dot { width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--color-on-surface); }
+.ob-switch { display: inline-flex; align-items: center; justify-content: flex-start; width: 36px; height: 22px; padding: 3px; border-radius: var(--radius-md); border: 1px solid var(--color-control-outline); background: var(--color-surface-sunken); cursor: inherit; box-sizing: border-box; }
+.ob-switch__knob { width: 14px; height: 14px; border-radius: 3px; background: var(--color-on-surface); }
+.ob-switch.is-on { justify-content: flex-end; background: var(--color-primary); }
+.ob-switch.is-on .ob-switch__knob { background: var(--color-on-primary); }
+
+/* Segmented control */
+.ob-seg { display: inline-flex; align-items: center; gap: var(--spacing-4); padding: var(--spacing-4); border-radius: var(--radius-md); background: var(--color-surface-sunken); }
+
+/* Slider — 4px track in outline, filled in on-surface, 16px square thumb */
+.ob-slider { -webkit-appearance: none; appearance: none; height: 4px; margin: 6px 0; background: linear-gradient(var(--color-on-surface), var(--color-on-surface)) 0 / var(--ob-fill, 50%) 100% no-repeat, var(--color-outline); cursor: pointer; }
+.ob-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: var(--radius-sm); background: var(--color-surface); border: 2px solid var(--color-on-surface); box-sizing: border-box; }
+.ob-slider::-moz-range-thumb { width: 16px; height: 16px; border-radius: var(--radius-sm); background: var(--color-surface); border: 2px solid var(--color-on-surface); box-sizing: border-box; }
+
+/* Badge — 24px mono chip; coloured chips keep ink text in both themes */
+.ob-badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 var(--spacing-8); border-radius: var(--radius-sm); border: 0; font-family: var(--font-mono); font-size: var(--text-12); line-height: var(--leading-16); color: var(--color-ink); white-space: nowrap; }
+.ob-badge--neutral { background: var(--color-neutral); }
+.ob-badge--agent { background: var(--color-agent); }
+.ob-badge--verified { background: var(--color-verified); }
+.ob-badge--attention { background: var(--color-attention); }
+.ob-tag { cursor: pointer; }
+.ob-tag:hover { text-decoration: line-through; }
+
+/* Fields — 36px, px 12, radius-md, control-outline */
+.ob-field { display: flex; flex-direction: column; gap: var(--spacing-12); align-items: flex-start; }
+.ob-input { display: inline-flex; align-items: center; gap: var(--spacing-16); height: 36px; min-width: 230px; padding: 0 var(--spacing-12); box-sizing: border-box; border-radius: var(--radius-md); border: 1px solid var(--color-control-outline); background: var(--color-surface); color: var(--color-on-surface); }
+.ob-input:focus-within { outline: 2px solid var(--color-tertiary); outline-offset: 3px; }
+.ob-input input, .ob-input select { flex: 1 1 0%; min-width: 0; height: 100%; border: 0; padding: 0; background: transparent; font: inherit; font-size: var(--text-14); color: inherit; outline: none; }
+.ob-input input::placeholder { color: var(--color-on-surface-variant); }
+.ob-input kbd { font-family: var(--font-mono); }
+.ob-input.is-invalid { border: 2px solid var(--color-on-surface); }
+.ob-input.is-disabled, .ob-input.is-readonly { background: var(--color-surface-sunken); }
+.ob-input.is-disabled { opacity: 0.5; }
+.ob-input.is-open { border-color: var(--color-tertiary); }
+.ob-fielderror { display: flex; align-items: center; gap: var(--spacing-16); padding: var(--spacing-8); border-radius: var(--radius-sm); background: var(--color-error); color: var(--color-on-error); }
+.ob-stepper { min-width: 0; }
+.ob-stepper button { display: inline-flex; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.ob-stepper button:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
+.ob-stepper input { text-align: center; font-family: var(--font-mono); font-size: var(--text-12); }
+.ob-select { position: relative; }
+.ob-select select { appearance: none; -webkit-appearance: none; cursor: pointer; }
+.ob-select select option { color: initial; }
+.ob-combo { position: relative; display: flex; flex-direction: column; gap: var(--spacing-12); }
+.ob-panel { background: var(--color-surface-raised); border: 1px solid var(--color-outline-on-raised); color: var(--color-on-surface); }
+.ob-listbox { margin: 0; padding: var(--spacing-4); list-style: none; border-radius: var(--radius-lg); box-sizing: border-box; }
+.ob-option { display: flex; align-items: center; gap: var(--spacing-16); padding: var(--spacing-8); cursor: pointer; }
+.ob-option.is-active, .ob-option.is-selected { background: var(--color-selection); }
+.ob-multi { padding: 0 var(--spacing-8); gap: var(--spacing-8); }
+.ob-textarea { box-sizing: border-box; width: 100%; min-width: 260px; min-height: 100px; padding: var(--spacing-12); border-radius: var(--radius-md); border: 1px solid var(--color-control-outline); background: var(--color-surface); color: var(--color-on-surface); font: inherit; font-size: var(--text-14); line-height: var(--leading-20); resize: vertical; }
+.ob-drop { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-12); padding: var(--spacing-32); border-radius: var(--radius-lg); border: 1px dashed var(--color-control-outline); color: var(--color-on-surface); text-align: center; cursor: pointer; }
+.ob-drop.is-over { background: var(--color-selection); }
+
+/* Navigation */
+.ob-crumbs { display: flex; align-items: center; gap: var(--spacing-16); margin: 0; padding: 0; list-style: none; }
+.ob-crumbs li { display: inline-flex; align-items: center; gap: var(--spacing-16); }
+.ob-crumbs a { color: var(--color-on-surface); text-decoration: none; }
+.ob-crumbs a:hover { text-decoration: underline; }
+/* Tabs: see the morphing tabs block at the end of this file. */
+.ob-nav { display: flex; flex-direction: column; gap: var(--spacing-4); margin: 0; padding: 0; list-style: none; width: 280px; }
+.ob-nav__row { display: flex; align-items: center; gap: var(--spacing-16); height: 40px; padding: 0 var(--spacing-12); border-radius: var(--radius-md); color: var(--color-on-surface); text-decoration: none; }
+.ob-nav__row:hover { background: var(--color-surface-sunken); }
+.ob-nav__row.is-active { background: var(--color-selection); }
+.ob-nav__icon { display: inline-flex; width: 20px; flex-shrink: 0; }
+.ob-nav__trail { width: 32px; flex-shrink: 0; text-align: right; }
+.ob-menu { display: flex; flex-direction: column; padding: var(--spacing-4); border-radius: var(--radius-lg); width: 260px; box-sizing: border-box; }
+.ob-menu__item { display: flex; align-items: center; gap: var(--spacing-16); height: 36px; padding: 0 var(--spacing-12); border: 0; background: none; font: inherit; color: var(--color-on-surface); text-align: left; cursor: pointer; }
+.ob-menu__item:hover { background: var(--color-selection); }
+.ob-menu__item.has-sep { border-top: 1px solid var(--color-outline-on-raised); }
+.ob-avatar { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--radius-full); font-size: var(--text-14); line-height: var(--leading-20); font-weight: var(--font-weight-medium); color: var(--color-ink); flex-shrink: 0; }
+.ob-avatar--neutral { background: var(--color-neutral); }
+.ob-avatar--agent { background: var(--color-agent); }
+.ob-kv { margin: 0; width: 100%; }
+.ob-kv__row { display: flex; align-items: center; gap: var(--spacing-16); height: 44px; border-bottom: 1px solid var(--color-hairline); }
+.ob-kv__row:last-child { border-bottom: 0; }
+.ob-kv dt { flex: 1 1 0%; }
+.ob-kv dd { margin: 0; }
+.ob-tablewrap { overflow-x: auto; }
+.ob-table { width: 100%; border-collapse: collapse; font-size: var(--text-14); line-height: var(--leading-20); }
+.ob-table th, .ob-table td { height: 44px; padding: 0 var(--spacing-16); text-align: left; border-bottom: 1px solid var(--color-hairline); }
+.ob-table th { font-weight: var(--font-weight-semibold); background: var(--color-surface-sunken); border-top: 1px solid var(--color-rule); }
+.ob-table th.ob-mono { font-weight: var(--font-weight-regular); }
+.ob-acc { display: flex; flex-direction: column; }
+.ob-acc__trigger { display: flex; align-items: center; gap: var(--spacing-16); width: 100%; height: 40px; padding: 0; border: 0; background: none; font: inherit; font-weight: var(--font-weight-medium); color: var(--color-on-surface); text-align: left; cursor: pointer; }
+.ob-acc__body { padding-bottom: var(--spacing-12); }
+.is-flipped { transform: rotate(180deg); }
+.ob-link { color: var(--color-link); text-decoration: underline 1px; text-underline-position: from-font; cursor: pointer; }
+.ob-linkbtn { border: 0; background: none; padding: 0; font: inherit; text-decoration: none; }
+.ob-kbd { display: inline-block; padding: var(--spacing-4) var(--spacing-8); border-radius: var(--radius-sm); border: 1px solid var(--color-outline); font-family: var(--font-mono); font-size: var(--text-12); line-height: var(--leading-16); color: var(--color-on-surface); }
+
+/* Feedback & overlays */
+.ob-notice { display: flex; align-items: center; gap: var(--spacing-16); padding: var(--spacing-16); border-radius: var(--radius-lg); background: var(--color-attention); color: var(--color-on-error); }
+.ob-notice .ob-stack { gap: var(--spacing-4); }
+.ob-toast { display: flex; align-items: center; gap: var(--spacing-16); padding: var(--spacing-16); border-radius: var(--radius-lg); max-width: 440px; }
+.ob-toast .ob-stack { gap: var(--spacing-4); }
+.ob-progress { height: 4px; background: var(--color-surface-sunken); }
+.ob-progress > div { height: 4px; background: var(--color-on-surface); }
+.ob-skel { display: flex; flex-direction: column; gap: var(--spacing-12); }
+.ob-skel > div { height: 12px; border-radius: var(--radius-sm); background: var(--color-surface-sunken); }
+.ob-empty { display: flex; flex-direction: column; gap: var(--spacing-12); padding: var(--spacing-24) 0; }
+.ob-tipwrap { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-8); }
+.ob-tooltip { padding: var(--spacing-8) var(--spacing-12); border-radius: var(--radius-sm); background: var(--color-surface-inverse); color: var(--color-background); font-size: var(--text-14); line-height: var(--leading-20); white-space: nowrap; }
+.ob-tooltip[hidden] { display: none; }
+.ob-popover { display: flex; flex-direction: column; gap: var(--spacing-12); padding: 20px; border-radius: var(--radius-lg); max-width: 320px; }
+.ob-dialog { display: flex; flex-direction: column; gap: var(--spacing-12); padding: var(--spacing-32); border-radius: var(--radius-xl); max-width: 480px; }
+.ob-drawer { display: flex; flex-direction: column; gap: var(--spacing-12); padding: var(--spacing-24); background: var(--color-surface); border-left: 1px solid var(--color-outline); max-width: 400px; }
+.ob-code { display: flex; flex-direction: column; gap: var(--spacing-12); margin: 0; padding: var(--spacing-24); border-radius: var(--radius-lg); background: var(--color-graphite); border: 1px solid var(--color-slate); }
+.ob-code code { font-family: var(--font-mono); font-size: var(--text-12); line-height: var(--leading-16); color: var(--color-lunar); white-space: pre-wrap; }
+.ob-code code.is-agent { color: var(--color-sakura); }
+.ob-cmd { border-radius: var(--radius-xl); overflow: hidden; max-width: 640px; }
+.ob-cmd__search { display: flex; align-items: center; gap: var(--spacing-16); height: 56px; padding: 0 var(--spacing-24); border-bottom: 1px solid var(--color-outline-on-raised); }
+.ob-cmd__search input { flex: 1 1 0%; border: 0; background: none; font: inherit; color: var(--color-on-surface); outline: none; }
+.ob-cmd__search input::placeholder { color: var(--color-on-surface-variant); }
+.ob-cmd__list { margin: 0; padding: 0; list-style: none; }
+.ob-cmd__item { display: flex; align-items: center; gap: var(--spacing-16); height: 44px; padding: 0 var(--spacing-24); cursor: pointer; }
+.ob-cmd__item.is-active { background: var(--color-selection); }
+.ob-cmd__icon { display: inline-flex; width: 24px; flex-shrink: 0; }
+.ob-cmd__key { width: 48px; text-align: right; }
+
+/* Brand */
+.ob-logo { display: inline-flex; align-items: center; color: var(--color-mark); }
+.ob-mark { fill: var(--color-mark); display: block; }
+.ob-mark--tilt { rotate: 350deg; margin-left: -16px; }
+.ob-wordmark { font-family: var(--font-wordmark); font-size: var(--text-24); line-height: var(--leading-44); letter-spacing: 0.32em; text-transform: uppercase; color: var(--color-mark); }
+.ob-lockup .ob-wordmark { padding-top: 6px; }
+
+/* Pipeline map — shape = who acts (round capsule, sharp card, speech bubble, cylinder, folded artifact, diamond).
+   Outline = state. Colours are the closest system roles to the proposal's hexes: green → sage, red → crimson,
+   orange → ember-light, blue → royal-light, grey → graphite/slate/frost. */
+.ob-node { position: relative; display: flex; align-items: center; gap: var(--spacing-12); width: 196px; min-height: 56px; box-sizing: border-box; padding: 0 var(--spacing-16) 0 var(--spacing-12); margin: 0; font: inherit; color: var(--color-on-surface); text-align: left; background: var(--color-surface-raised); border: 1px solid var(--color-outline-on-raised); }
+.ob-node__glyph { flex-shrink: 0; width: 30px; height: 30px; box-sizing: border-box; padding: 8px; border-radius: var(--radius-full); background: var(--color-surface-sunken); }
+.ob-node__text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ob-node__title { font-size: var(--text-14); line-height: var(--leading-20); font-weight: var(--font-weight-medium); color: var(--color-on-surface); }
+.ob-node__meta { font-size: var(--text-12); line-height: var(--leading-16); font-family: var(--font-mono); color: var(--color-on-surface-variant); }
+.ob-node__arrow { margin-left: auto; font-family: var(--font-mono); font-size: var(--text-12); color: var(--color-on-surface); }
+.ob-node.is-clickable { cursor: pointer; }
+.ob-node.is-clickable:hover { background: var(--color-surface-sunken); }
+.ob-node:focus-visible { outline: 2px solid var(--color-tertiary); outline-offset: 3px; }
+
+/* 1 · Automatic: fully round capsule, flat and muted, not clickable, no hover */
+.ob-node--automatic { height: 56px; border-radius: var(--radius-full); background: var(--color-surface-raised); }
+/* 2 · You: sharp card, strong outline, raised, clickable */
+.ob-node--you { border-radius: var(--radius-sm); border: 2px solid var(--color-on-surface); }
+/* 3 · Customer: speech bubble with a tail */
+.ob-node--customer { border-radius: var(--radius-lg); background: var(--color-selection); border-color: var(--color-royal-light); }
+.ob-node--customer::after { content: ""; position: absolute; left: 22px; bottom: -8px; width: 12px; height: 12px; background: inherit; border-right: 1px solid var(--color-royal-light); border-bottom: 1px solid var(--color-royal-light); transform: rotate(45deg); }
+/* 4 · Data: cylinder with a database icon */
+.ob-node--data { border-radius: var(--radius-lg); }
+.ob-node--data::before, .ob-node--data::after { content: ""; position: absolute; left: 0; right: 0; height: 8px; border-radius: 50%; border: 1px solid var(--color-outline-on-raised); background: var(--color-surface-raised); }
+.ob-node--data::before { top: -5px; }
+.ob-node--data::after { bottom: -5px; }
+/* 5 · Artifact: sheet with a folded corner */
+.ob-node--artifact { border-radius: 0; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+/* 6 · Branch: diamond, automatic only, no hover, no arrow */
+.ob-node--branch { width: 144px; height: 144px; min-height: 0; padding: 0; background: transparent; border: 0; justify-content: center; }
+.ob-node--branch .ob-node__diamond { position: absolute; inset: 22px; transform: rotate(45deg); background: var(--color-surface-raised); border: 1px solid var(--color-outline-on-raised); border-radius: var(--radius-sm); }
+.ob-node__text--branch { position: relative; align-items: center; text-align: center; width: 88px; }
+
+/* States: outline colour and fill tint; the word in the meta line carries the meaning too */
+.ob-node.is-live { border: 1.5px solid var(--color-agent); background: var(--color-agent-tint); box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-verified) 14%, transparent); }
+.ob-node.is-live .ob-node__glyph { background: var(--color-agent); color: var(--color-ink); }
+.ob-node.is-needs { border: 1.5px solid var(--color-crimson); box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-crimson) 15%, transparent); }
+.ob-node.is-done { border: 1.5px solid var(--color-verified); }
+.ob-node.is-held { border: 1.5px dotted var(--color-outline); background: var(--color-surface); color: var(--color-on-surface-variant); }
+.ob-node.is-returns { border: 1.5px dashed var(--color-ember-light); box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-ember-light) 15%, transparent); }
+.ob-node.is-idle { border-color: var(--color-outline); }
+.ob-node.is-idle .ob-node__meta { color: var(--color-on-surface-muted); }
+
+/* Profile */
+.ob-profile { position: relative; display: inline-flex; }
+.ob-avatar { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--radius-full); font-size: var(--text-14); line-height: var(--leading-20); font-weight: var(--font-weight-medium); color: var(--color-on-surface); background: var(--color-surface-sunken); border: 1px solid var(--color-outline); flex-shrink: 0; }
+.ob-avatar--sm { width: 32px; height: 32px; font-size: var(--text-12); line-height: var(--leading-16); }
+.ob-avatar--ring { cursor: pointer; box-shadow: 0 0 0 3px var(--color-outline-on-raised); }
+.ob-profile__menu { position: absolute; top: 44px; left: 0; width: 232px; padding: var(--spacing-4); border-radius: var(--radius-lg); box-sizing: border-box; z-index: 1; }
+.ob-profile.is-up .ob-profile__menu { top: auto; bottom: 44px; }
+.ob-profile__head { display: flex; align-items: center; gap: var(--spacing-12); padding: var(--spacing-12) var(--spacing-12) var(--spacing-12); border-bottom: 1px solid var(--color-outline-on-raised); }
+.ob-menu__item--row { cursor: default; justify-content: space-between; }
+.ob-profilepanel { display: flex; flex-direction: column; gap: var(--spacing-24); width: 420px; max-width: 100%; box-sizing: border-box; padding: var(--spacing-24); border-radius: var(--radius-xl); }
+.ob-profilepanel section { border-top: 1px solid var(--color-hairline); padding-top: var(--spacing-16); }
+
+/* Liquid glass */
+.ob-glass { position: relative; border-radius: var(--radius-lg); border: 1px solid var(--color-hairline); }
+.ob-glass--chrome { border-radius: var(--radius-lg); background: color-mix(in oklab, var(--color-surface) 72%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+.ob-glass--card { background: color-mix(in oklab, var(--color-surface-sunken) 72%, transparent); -webkit-backdrop-filter: blur(11px); backdrop-filter: blur(11px); box-shadow: inset 1px 1px 22px color-mix(in oklab, var(--color-signal) 11%, transparent); }
+
+/* Page grounds — the file's own conic gradients, exact stops (Paper frames 54B–54E, Night Software = 5BS).
+   Oblivion Day is the light root and Oblivion Night is the dark root (data-theme on <html>).
+   --ob-ground-root is the page root; --ob-ground-software is for components and software pages. */
+:root, [data-theme="day"] {
+  --ob-ground-root: conic-gradient(in oklab from 180deg at 50% 50%, color-mix(in oklab, var(--color-canvas) var(--opacity-veil), transparent) 0%, color-mix(in oklab, var(--color-signal) var(--opacity-wash), transparent) 24.77%, color-mix(in oklab, var(--color-canvas) var(--opacity-veil), transparent) 49.82%, color-mix(in oklab, var(--color-signal) var(--opacity-wash), transparent) 74.87%, color-mix(in oklab, var(--color-canvas) var(--opacity-veil), transparent) 100%), linear-gradient(in oklab 180deg, color-mix(in oklab, var(--color-canvas) var(--opacity-glass), transparent), color-mix(in oklab, var(--color-canvas) var(--opacity-glass), transparent)), radial-gradient(ellipse 50% 50% at 50% 50% in oklab, color-mix(in oklab, var(--color-canvas) var(--opacity-glass), transparent) 0%, color-mix(in oklab, var(--color-paper) var(--opacity-glass), transparent) 25%, var(--color-canvas) 50%, color-mix(in oklab, var(--color-paper) var(--opacity-glass), transparent) 75%, var(--color-canvas) 100%);
+  --ob-ground-software: conic-gradient(in oklab from 180deg at 50% 50%, color-mix(in oklab, var(--color-frost) var(--opacity-veil), transparent) 0%, color-mix(in oklab, var(--color-graphite) var(--opacity-wash), transparent) 24.77%, color-mix(in oklab, var(--color-frost) var(--opacity-veil), transparent) 49.82%, color-mix(in oklab, var(--color-graphite) var(--opacity-wash), transparent) 74.87%, color-mix(in oklab, var(--color-frost) var(--opacity-veil), transparent) 100%), linear-gradient(in oklab 180deg, color-mix(in oklab, var(--color-frost) var(--opacity-glass), transparent), color-mix(in oklab, var(--color-frost) var(--opacity-glass), transparent)), radial-gradient(ellipse 50% 50% at 50% 50% in oklab, color-mix(in oklab, var(--color-frost) var(--opacity-glass), transparent) 0%, color-mix(in oklab, var(--color-ambient) var(--opacity-glass), transparent) 25%, var(--color-frost) 50%, color-mix(in oklab, var(--color-ambient) var(--opacity-glass), transparent) 75%, var(--color-frost) 100%);
+}
+[data-theme="night"] {
+  --ob-ground-root: conic-gradient(in oklab from 180deg at 50% 50%, color-mix(in oklab, var(--color-void) var(--opacity-veil), transparent) 0%, color-mix(in oklab, var(--color-signal) var(--opacity-wash), transparent) 24.77%, color-mix(in oklab, var(--color-void) var(--opacity-veil), transparent) 49.82%, color-mix(in oklab, var(--color-signal) var(--opacity-wash), transparent) 74.87%, color-mix(in oklab, var(--color-void) var(--opacity-veil), transparent) 100%), linear-gradient(in oklab 180deg, color-mix(in oklab, var(--color-void) var(--opacity-glass), transparent), color-mix(in oklab, var(--color-void) var(--opacity-glass), transparent)), radial-gradient(ellipse 50% 50% at 50% 50% in oklab, color-mix(in oklab, var(--color-void) var(--opacity-glass), transparent) 0%, color-mix(in oklab, var(--color-graphite) var(--opacity-glass), transparent) 25%, var(--color-void) 50%, color-mix(in oklab, var(--color-graphite) var(--opacity-glass), transparent) 75%, var(--color-void) 100%);
+  --ob-ground-software: conic-gradient(in oklab from 180deg at 50% 50%, color-mix(in oklab, var(--color-graphite) var(--opacity-veil), transparent) 0%, color-mix(in oklab, var(--color-frost) var(--opacity-wash), transparent) 24.77%, color-mix(in oklab, var(--color-graphite) var(--opacity-veil), transparent) 49.82%, color-mix(in oklab, var(--color-frost) var(--opacity-wash), transparent) 74.87%, color-mix(in oklab, var(--color-graphite) var(--opacity-veil), transparent) 100%), linear-gradient(in oklab 180deg, color-mix(in oklab, var(--color-graphite) var(--opacity-glass), transparent), color-mix(in oklab, var(--color-graphite) var(--opacity-glass), transparent)), radial-gradient(ellipse 50% 50% at 50% 50% in oklab, color-mix(in oklab, var(--color-graphite) var(--opacity-glass), transparent) 0%, color-mix(in oklab, var(--color-slate) var(--opacity-glass), transparent) 25%, var(--color-graphite) 50%, color-mix(in oklab, var(--color-slate) var(--opacity-glass), transparent) 75%, var(--color-graphite) 100%);
+}
+.ob-ground--root { background: var(--ob-ground-root); }
+.ob-ground--software { background: var(--ob-ground-software); }
+/* Named grounds, for pages that need one theme regardless of the root.
+   ONE recipe, four palettes. A palette is three colours: base (the ground), wash (the tint the conic turns toward) and mid
+   (the radial band); night and day mirror each other, so the stops and alphas are shared and only the colours change.
+   The same three variables colour the Morph shell's panel, so the shell, the grounds and the glass can never drift apart.
+   --ob-lumen-1..3 are the colours that drift beneath the glass (see .ob-lumens); --ob-g-ink is the text colour on that ground, so a shell's drawers read in the shell's own theme. */
+@property --ob-ground-angle { syntax: '<angle>'; inherits: false; initial-value: 180deg; }
+.ob-ground--oblivion-night, .ob-lumens--night, .ob-morph--night, .ob-tabs--night { --ob-g-base: var(--color-void); --ob-g-wash: var(--color-signal); --ob-g-mid: var(--color-graphite); --ob-lumen-1: var(--color-signal-deep); --ob-lumen-2: var(--color-blue-steel); --ob-lumen-3: var(--color-frost); --ob-lumen-a: 64%; --ob-g-ink: var(--color-lunar); }
+.ob-ground--oblivion-day, .ob-lumens--day, .ob-morph--day, .ob-tabs--day { --ob-g-base: var(--color-canvas); --ob-g-wash: var(--color-signal); --ob-g-mid: var(--color-paper); --ob-lumen-1: var(--color-signal); --ob-lumen-2: var(--color-blue-steel); --ob-lumen-3: var(--color-ambient); --ob-lumen-a: 46%; --ob-g-ink: var(--color-ink); }
+.ob-ground--night-software, .ob-lumens--night-software, .ob-tabs--night-software { --ob-g-base: var(--color-graphite); --ob-g-wash: var(--color-frost); --ob-g-mid: var(--color-slate); --ob-lumen-1: var(--color-pewter); --ob-lumen-2: var(--color-frost); --ob-lumen-3: var(--color-blue-steel); --ob-lumen-a: 64%; --ob-g-ink: var(--color-lunar); }
+.ob-ground--day-software, .ob-lumens--day-software, .ob-tabs--day-software { --ob-g-base: var(--color-frost); --ob-g-wash: var(--color-graphite); --ob-g-mid: var(--color-ambient); --ob-lumen-1: var(--color-signal-deep); --ob-lumen-2: var(--color-canvas); --ob-lumen-3: var(--color-pewter); --ob-lumen-a: 46%; --ob-g-ink: var(--color-ink); }
+.ob-ground--oblivion-night, .ob-ground--oblivion-day, .ob-ground--night-software, .ob-ground--day-software { background: conic-gradient(in oklab from var(--ob-ground-angle) at 50% 50%, color-mix(in oklab, var(--ob-g-base) var(--opacity-veil), transparent) 0%, color-mix(in oklab, var(--ob-g-wash) var(--opacity-wash), transparent) 24.77%, color-mix(in oklab, var(--ob-g-base) var(--opacity-veil), transparent) 49.82%, color-mix(in oklab, var(--ob-g-wash) var(--opacity-wash), transparent) 74.87%, color-mix(in oklab, var(--ob-g-base) var(--opacity-veil), transparent) 100%), linear-gradient(in oklab 180deg, color-mix(in oklab, var(--ob-g-base) var(--opacity-glass), transparent), color-mix(in oklab, var(--ob-g-base) var(--opacity-glass), transparent)), radial-gradient(ellipse 50% 50% at 50% 50% in oklab, color-mix(in oklab, var(--ob-g-base) var(--opacity-glass), transparent) 0%, color-mix(in oklab, var(--ob-g-mid) var(--opacity-glass), transparent) 25%, var(--ob-g-base) 50%, color-mix(in oklab, var(--ob-g-mid) var(--opacity-glass), transparent) 75%, var(--ob-g-base) 100%); }
+
+/* ---------- Motion for the grounds: the conic turns, the lumens drift ----------
+   The ground never stops being a ground: .ob-ground--drift turns the conic once every 90s, and .ob-lumens lays three soft
+   colours beneath the glass so the blur has something to refract. Slow on purpose (dur-slow is for entrances; this is weather).
+   Reduced motion: the weather stops and the ground holds its resting angle. */
+@keyframes ob-ground-turn { from { --ob-ground-angle: 180deg; } to { --ob-ground-angle: 540deg; } }
+@keyframes ob-lumens-drift { from { transform: translate3d(-4%, 3%, 0) scale(1); } to { transform: translate3d(5%, -4%, 0) scale(1.12); } }
+.ob-ground--drift, .ob-morph--drift .ob-morph__panel { animation: ob-ground-turn 90s linear infinite; }
+.ob-lumens { position: relative; isolation: isolate; overflow: clip; }
+.ob-lumens::before { content: ""; position: absolute; inset: -18%; z-index: -1; pointer-events: none; background: radial-gradient(34% 40% at 22% 32%, color-mix(in oklab, var(--ob-lumen-1) var(--ob-lumen-a), transparent), transparent 70%), radial-gradient(30% 34% at 78% 70%, color-mix(in oklab, var(--ob-lumen-2) calc(var(--ob-lumen-a) * .75), transparent), transparent 70%), radial-gradient(22% 26% at 58% 18%, color-mix(in oklab, var(--ob-lumen-3) calc(var(--ob-lumen-a) * .5), transparent), transparent 70%); animation: ob-lumens-drift 48s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .ob-ground--drift, .ob-morph--drift .ob-morph__panel, .ob-lumens::before { animation: none; } }
+
+/* ---------- Morph shell ---------- */
+@property --ob-angle { syntax: '<angle>'; inherits: false; initial-value: 180deg; }
+.ob-morph { --ob-morph-ease: cubic-bezier(.65, 0, .35, 1); position: relative; width: 100%; height: 100%; overflow: hidden; font-family: var(--font-sans); }
+.ob-morph--viewport { position: fixed; inset: 0; width: auto; height: auto; }
+.ob-morph--night { background: var(--color-void); --ob-morph-g1: var(--color-frost); --ob-morph-g2: var(--color-paper); }
+.ob-morph--day { background: var(--color-canvas); --ob-morph-g1: var(--color-signal-deep); --ob-morph-g2: var(--color-graphite); }
+.ob-morph__panel { position: absolute; overflow: hidden; background-color: inherit; background-image: conic-gradient(in oklab from var(--ob-ground-angle) at 50% 50%, color-mix(in oklab, var(--ob-g-mid) var(--opacity-veil), transparent) 0%, color-mix(in oklab, var(--ob-g-wash) var(--opacity-wash), transparent) 24.77%, color-mix(in oklab, var(--ob-g-mid) var(--opacity-veil), transparent) 49.82%, color-mix(in oklab, var(--ob-g-wash) var(--opacity-wash), transparent) 74.87%, color-mix(in oklab, var(--ob-g-mid) var(--opacity-veil), transparent) 100%); transition: clip-path var(--ob-morph-dur) var(--ob-morph-ease); }
+.ob-morph--night .ob-morph__panel { background-color: var(--color-void); }
+.ob-morph--day .ob-morph__panel { background-color: var(--color-canvas); }
+.ob-morph__rim { position: absolute; overflow: visible; pointer-events: none; }
+.ob-morph__rim path { transition: d var(--ob-morph-dur) var(--ob-morph-ease); }
+.ob-morph__header { position: absolute; display: flex; align-items: center; justify-content: center; overflow: hidden; transition: left var(--ob-morph-dur) var(--ob-morph-ease), width var(--ob-morph-dur) var(--ob-morph-ease), height var(--ob-morph-dur) var(--ob-morph-ease); }
+.ob-morph__logo { flex-shrink: 0; width: 340px; height: 88px; display: flex; align-items: center; justify-content: center; }
+.ob-morph__link { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; text-decoration: none; border-radius: var(--radius-md); }
+.ob-morph__link:focus-visible { outline: 2px solid var(--color-tertiary); outline-offset: 3px; }
+.ob-morph__lockup { display: inline-grid; grid-template-columns: 0fr auto; align-items: center; transition: grid-template-columns var(--ob-morph-dur) var(--ob-morph-ease); }
+.ob-morph__word { --ob-angle: 180deg; display: flex; justify-content: flex-end; min-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; padding-top: 6px; font-family: var(--font-wordmark); font-size: 24px; line-height: 44px; letter-spacing: 0.32em; text-transform: uppercase; background-image: conic-gradient(in oklab from var(--ob-angle) at 50% 50%, var(--ob-morph-g1) 0%, var(--ob-morph-g2) 100%); color: transparent; -webkit-text-fill-color: transparent; -webkit-background-clip: text; background-clip: text; transition: --ob-angle var(--ob-morph-dur) var(--ob-morph-ease), opacity var(--ob-morph-dur) var(--ob-morph-ease); }
+.ob-morph__crescent { display: block; width: 48px; height: 48px; flex-shrink: 0; margin-left: 0; translate: 0 0; rotate: 348deg; transition: margin-left var(--ob-morph-dur) var(--ob-morph-ease), translate var(--ob-morph-dur) var(--ob-morph-ease), rotate var(--ob-morph-dur) var(--ob-morph-ease); }
+.ob-morph__crescent svg { display: block; overflow: visible; }
+.ob-morph__crest-open { opacity: 0; transition: opacity var(--ob-morph-dur) var(--ob-morph-ease); }
+.ob-morph__header.is-open .ob-morph__lockup, .ob-morph__logo.is-open .ob-morph__lockup { grid-template-columns: 1fr auto; }
+.ob-morph__header.is-open .ob-morph__word, .ob-morph__logo.is-open .ob-morph__word { opacity: 1; --ob-angle: 0deg; }
+.ob-morph__header.is-open .ob-morph__crescent, .ob-morph__logo.is-open .ob-morph__crescent { margin-left: -16px; translate: -11px 0; rotate: 360deg; }
+.ob-morph__header.is-open .ob-morph__crest-open, .ob-morph__logo.is-open .ob-morph__crest-open { opacity: 1; }
+.ob-morph__footer > [slot="footer"] { width: 100%; height: 100%; }
+.ob-morph__footer { position: absolute; display: flex; align-items: center; justify-content: center; overflow: hidden; transition: width var(--ob-morph-dur) var(--ob-morph-ease), height var(--ob-morph-dur) var(--ob-morph-ease); }
+.ob-morph__face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transition: opacity var(--ob-morph-dur) var(--ob-morph-ease); }
+.ob-morph__face--lockup { opacity: 0; pointer-events: none; }
+.ob-morph__header.is-open .ob-morph__face--lockup { opacity: 1; pointer-events: auto; }
+.ob-morph__header.is-open .ob-morph__face--mark { opacity: 0; pointer-events: none; }
+.ob-morph__custom { flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.ob-morph__custom > [slot="header"], .ob-morph__custom > [slot="lockup"] { width: 100%; height: 100%; }
+.ob-morph__side { position: absolute; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.ob-morph__side > [slot="left"], .ob-morph__side > [slot="right"] { width: 100%; height: 100%; }
+/* No scrollbars anywhere in the shell: its content and its drawers still scroll (wheel, touch, keys), they just do not draw a bar. */
+.ob-morph__scroll { position: absolute; inset: 0; overflow: auto; scrollbar-width: none; -ms-overflow-style: none; }
+.ob-morph__scroll::-webkit-scrollbar, .ob-shell-drawer__popup::-webkit-scrollbar { display: none; }
+.ob-morph__layer { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+/* Layers, bottom to top: the panel (its scroll, then the glass sidebar at z 1 inside the panel's clip, then the panel
+   drawer layer), the crack sidebar on the ground (z 1), the pockets (z 3), the rim (z 4), the shell drawers (z 20 / 30).
+   Every pocket is solid ground, rounded on the inner corner exactly like its cut, so nothing in the panel or the sidebar
+   can ever show through or sit over a pocket. */
+.ob-morph__header, .ob-morph__footer, .ob-morph__side, .ob-morph__dock { z-index: 3; }
+.ob-morph--night .ob-morph__header, .ob-morph--night .ob-morph__footer, .ob-morph--night .ob-morph__side, .ob-morph--night .ob-morph__dock { background: var(--color-void); }
+.ob-morph--day .ob-morph__header, .ob-morph--day .ob-morph__footer, .ob-morph--day .ob-morph__side, .ob-morph--day .ob-morph__dock { background: var(--color-canvas); }
+/* The header element spans its whole cut-out from the shell's outer edge (margin included), so the logo is centred in
+   the notch as it reads, not in the panel-side box. */
+/* The header's inner corners follow its position: rounded where the cut turns into the panel. Centred and side
+   headers widen from their centre / their edge, so the logo stays centred in the notch. */
+.ob-morph__header--top-left { border-bottom-right-radius: var(--ob-morph-pocket-radius); }
+.ob-morph__header--top-center { border-bottom-left-radius: var(--ob-morph-pocket-radius); border-bottom-right-radius: var(--ob-morph-pocket-radius); }
+.ob-morph__header--bottom-center { border-top-left-radius: var(--ob-morph-pocket-radius); border-top-right-radius: var(--ob-morph-pocket-radius); }
+.ob-morph__header--left { border-top-right-radius: var(--ob-morph-pocket-radius); border-bottom-right-radius: var(--ob-morph-pocket-radius); }
+.ob-morph__header--right { border-top-left-radius: var(--ob-morph-pocket-radius); border-bottom-left-radius: var(--ob-morph-pocket-radius); }
+.ob-morph__footer { border-top-left-radius: var(--ob-morph-pocket-radius); }
+.ob-morph__side--left { border-top-right-radius: var(--ob-morph-pocket-radius); border-bottom-right-radius: var(--ob-morph-pocket-radius); }
+.ob-morph__side--right { border-top-left-radius: var(--ob-morph-pocket-radius); border-bottom-left-radius: var(--ob-morph-pocket-radius); }
+.ob-morph[data-dock="left"] .ob-morph__dock { border-top-right-radius: var(--ob-dock-r); border-bottom-right-radius: var(--ob-dock-r); }
+.ob-morph[data-dock="right"] .ob-morph__dock { border-top-left-radius: var(--ob-dock-r); border-bottom-left-radius: var(--ob-dock-r); }
+.ob-morph__rim { z-index: 4; }
+/* Top bar: inside the panel, past the header pocket; it rides above the glass sidebar and the page, under the drawers. */
+.ob-morph__topbar { position: absolute; top: 0; right: 0; z-index: 2; display: flex; align-items: center; gap: var(--spacing-8); padding-right: var(--spacing-16); box-sizing: border-box; transition: left var(--ob-morph-dur) var(--ob-morph-ease), height var(--ob-morph-dur) var(--ob-morph-ease); }
+.ob-morph__toggle { --ob-dock-btn: 32px; position: absolute; z-index: 2; transition: top var(--ob-morph-dur) var(--ob-morph-ease), background var(--dur-fast, 160ms), color var(--dur-fast, 160ms); }
+.ob-morph__topbar-slot { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--spacing-8); }
+.ob-morph__topbar-slot > [slot="topbar"] { display: contents; }
+/* The bar is click-through where it is empty, so content beneath it (a tab rail, say) stays reachable. */
+.ob-morph__topbar, .ob-morph__topbar-slot, .ob-morph__topbar-slot > [slot="topbar"] { pointer-events: none; }
+.ob-morph__topbar > :not(.ob-morph__topbar-slot), .ob-morph__topbar-slot > :not([slot="topbar"]), .ob-morph__topbar-slot > [slot="topbar"] > * { pointer-events: auto; }
+/* Dock and sidebar drawer. The dock is a pocket of ground; the glass sidebar lives in the clipped panel (z 4, under the
+   drawer layer) so the panel's cut keeps every pocket on top of it; the crack sidebar sits on the ground in the dock's cut. */
+.ob-morph__dock { position: absolute; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; }
+.ob-morph__dock-btn { display: inline-flex; align-items: center; justify-content: center; width: var(--ob-dock-btn, 32px); height: var(--ob-dock-btn, 32px); flex-shrink: 0; padding: 0; border: 0; border-radius: calc(var(--ob-dock-btn, 32px) * 0.28); background: none; color: var(--ob-morph-ink-2); cursor: pointer; transition: background var(--dur-fast, 160ms), color var(--dur-fast, 160ms); }
+.ob-morph__dock-btn:hover { background: var(--ob-morph-hover); color: var(--ob-morph-ink); }
+.ob-morph__dock-btn:focus-visible { outline: 2px solid var(--color-tertiary); outline-offset: 2px; }
+.ob-morph[data-sidebar="open"] .ob-morph__dock-btn.is-current, .ob-morph[data-sidebar="pinned"] .ob-morph__dock-btn.is-current, .ob-morph__dock-btn[aria-pressed="true"] { background: var(--ob-morph-active); color: var(--ob-morph-ink); }
+.ob-morph__glyph { display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ob-morph--night { --ob-morph-ink: var(--color-lunar); --ob-morph-ink-2: var(--color-steel); --ob-morph-hover: color-mix(in oklab, var(--color-lunar) 7%, transparent); --ob-morph-active: color-mix(in oklab, var(--color-lunar) 11%, transparent); --ob-morph-line: color-mix(in oklab, var(--color-lunar) 9%, transparent); --ob-morph-glass-fill: var(--color-void); --ob-morph-glass-glow: var(--color-signal-deep); --ob-morph-divider: color-mix(in oklab, var(--color-blue-steel) 28%, transparent); }
+.ob-morph--day { --ob-morph-ink: var(--color-graphite); --ob-morph-ink-2: var(--color-slate); --ob-morph-hover: color-mix(in oklab, var(--color-graphite) 6%, transparent); --ob-morph-active: color-mix(in oklab, var(--color-graphite) 9%, transparent); --ob-morph-line: color-mix(in oklab, var(--color-graphite) 9%, transparent); --ob-morph-glass-fill: var(--color-canvas); --ob-morph-glass-glow: var(--color-signal); --ob-morph-divider: color-mix(in oklab, var(--color-blue-steel) 36%, transparent); }
+.ob-morph__sidebar { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; color: var(--ob-morph-ink); font-family: var(--font-sans); }
+.ob-morph__sidebar--glass { bottom: 0; left: 0; z-index: 1; overflow: hidden; background-color: color-mix(in oklab, var(--ob-morph-glass-fill) var(--opacity-glass), transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: inset 1px 1px 22px color-mix(in oklab, var(--ob-morph-glass-glow) var(--opacity-wash), transparent); transition: width var(--ob-morph-dur) var(--ob-morph-ease), clip-path var(--ob-morph-dur) var(--ob-morph-ease), box-shadow var(--ob-morph-dur) var(--ob-morph-ease); }
+.ob-morph__sidebar--glass.ob-morph__sidebar--right { left: auto; right: 0; }
+.ob-morph__sidebar-in { position: absolute; top: 0; bottom: 0; right: 0; box-sizing: border-box; display: flex; flex-direction: column; transition: padding var(--ob-morph-dur) var(--ob-morph-ease), width var(--ob-morph-dur) var(--ob-morph-ease); }
+.ob-morph__sidebar--right .ob-morph__sidebar-in { right: auto; left: 0; }
+.ob-morph__sidebar--glass.is-pinned { box-shadow: inset 1px 1px 22px color-mix(in oklab, var(--ob-morph-glass-glow) var(--opacity-wash), transparent), inset -1px 0 0 var(--ob-morph-divider); }
+.ob-morph__sidebar--glass.ob-morph__sidebar--right.is-pinned { box-shadow: inset 1px 1px 22px color-mix(in oklab, var(--ob-morph-glass-glow) var(--opacity-wash), transparent), inset 1px 0 0 var(--ob-morph-divider); }
+.ob-morph__sidebar--crack { z-index: 1; transition: clip-path var(--ob-morph-dur) var(--ob-morph-ease), opacity var(--ob-morph-dur) var(--ob-morph-ease); }
+.ob-morph__sidebar--crack.is-collapsed { opacity: 0; }
+.ob-morph__sidebar.is-collapsed { pointer-events: none; }
+.ob-morph__sidebar-head { display: flex; align-items: center; gap: var(--spacing-4); padding: var(--spacing-12) var(--spacing-8) var(--spacing-8) var(--spacing-16); }
+.ob-morph__sidebar-title { flex: 1; margin: 0; font-size: var(--text-13, 13px); line-height: 20px; font-weight: var(--weight-medium, 500); letter-spacing: 0.01em; }
+.ob-morph__pin { --ob-dock-btn: 28px; }
+.ob-morph__sidebar-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 0 var(--spacing-8) var(--spacing-12); }
+.ob-morph__sidebar-body::-webkit-scrollbar { display: none; }
+.ob-morph__sidebar-body > [slot="sidebar"] { display: contents; }
+@media (prefers-reduced-motion: reduce) { .ob-morph__sidebar, .ob-morph__sidebar-in, .ob-morph__dock-btn, .ob-morph__toggle, .ob-morph__topbar, .ob-morph__dock { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ob-morph__face, .ob-morph__panel, .ob-morph__rim path, .ob-morph__header, .ob-morph__lockup, .ob-morph__word, .ob-morph__crescent, .ob-morph__crest-open, .ob-morph__footer { transition: none; } }
+
+/* ---------- Oblivion glass (Paper frame 81O-0): ONE recipe, two mirrored pairs ----------
+   6px radius, 11px backdrop blur, one 22px inset glow, Fill at opacity-glass. A variant only names its fill and its glow:
+   landscape pair  night = Void / Signal Deep · day = Canvas / Signal
+   software pair   night-software = Graphite / Slate · day-software = Frost / Graphite
+   hero is the one asymmetric piece (Paper / Graphite at 40%, with a 1px black top edge) and is used once per page. */
+.ob-glass--hero, .ob-glass--night, .ob-glass--day, .ob-glass--night-software, .ob-glass--day-software { --ob-glass-blur: 11px; --ob-glass-glow-alpha: var(--opacity-wash); box-sizing: border-box; border: 0; border-radius: var(--radius-md); background: color-mix(in oklab, var(--ob-glass-fill) var(--opacity-glass), transparent); box-shadow: inset 1px 1px 22px color-mix(in oklab, var(--ob-glass-glow) var(--ob-glass-glow-alpha), transparent); -webkit-backdrop-filter: blur(var(--ob-glass-blur)); backdrop-filter: blur(var(--ob-glass-blur)); }
+.ob-glass--night { --ob-glass-fill: var(--color-void); --ob-glass-glow: var(--color-signal-deep); }
+.ob-glass--day { --ob-glass-fill: var(--color-canvas); --ob-glass-glow: var(--color-signal); }
+.ob-glass--night-software { --ob-glass-fill: var(--color-graphite); --ob-glass-glow: var(--color-slate); }
+.ob-glass--day-software { --ob-glass-fill: var(--color-frost); --ob-glass-glow: var(--color-graphite); }
+.ob-glass--hero { --ob-glass-fill: var(--color-paper); --ob-glass-glow: var(--color-graphite); --ob-glass-glow-alpha: var(--opacity-veil); border-top: 1px solid #000000; }
+
+/* ---------- Bento grid: glass cells on a ground ----------
+   A 4-column grid whose rows share the height it is given (2 columns under 640px, measured on the grid, not the window).
+   Cells are glass of the pair's variant. They arrive like petals (90ms apart, dur-slow, ease-out-soft) and, when hovered or
+   focused, the glow leans in (dur-base): the same morph the shell's pockets make, scaled down to one cell. */
+@keyframes ob-arrive { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+.ob-bento { container-type: inline-size; box-sizing: border-box; width: 100%; height: 100%; min-height: 0; }
+.ob-bento--shell { padding: calc(var(--ob-morph-header-h, 0px) + var(--spacing-12)) calc(var(--ob-morph-right-w, 0px) + var(--spacing-24)) calc(var(--ob-morph-footer-h, 0px) + var(--spacing-12)) calc(var(--ob-morph-left-w, 0px) + var(--spacing-24)); }
+.ob-bento__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(88px, 1fr); grid-auto-flow: dense; gap: var(--spacing-16); width: 100%; height: 100%; }
+.ob-bento__cell { position: relative; min-width: 0; min-height: 0; animation: ob-arrive 680ms cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(var(--ob-i, 0) * 90ms); transition: box-shadow 320ms cubic-bezier(.22, 1, .36, 1); }
+.ob-bento__cell:hover, .ob-bento__cell:focus-within { box-shadow: inset 2px 2px 32px color-mix(in oklab, var(--ob-glass-glow) calc(var(--ob-glass-glow-alpha) * 2), transparent); }
+.ob-bento__cell--wide { grid-column: span 2; }
+.ob-bento__cell--tall { grid-row: span 2; }
+.ob-bento__cell--lg { grid-column: span 2; grid-row: span 2; }
+@container (max-width: 639px) { .ob-bento__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-12); } }
+@media (prefers-reduced-motion: reduce) { .ob-bento__cell { animation: none; transition: none; } }
+
+/* ---------- Shell drawers: a panel that slides in from an edge ----------
+   One set of classes for the reference component and for Base UI's Drawer (Backdrop, Viewport, Popup): the state hooks are the
+   data attributes both write, data-starting-style / data-ending-style / data-open, and data-edge says which edge it grows from.
+   Scope panel: inside the landscape panel, over its interior background; the panel's cut clips it around the pockets and the
+   popup clears them with padding. Scope shell: over the whole shell, margin and pockets included.
+   The glass is the landscape pair of the shell's theme, at 20px blur because a drawer floats over content (chrome).
+   It travels like the pockets do: ease-in-out-soft over the shell's own duration; the scrim fades over dur-base. */
+.ob-shell-drawer { position: absolute; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+.ob-shell-drawer--shell { z-index: 30; }
+.ob-shell-drawer__backdrop { position: absolute; inset: 0; pointer-events: auto; background: color-mix(in oklab, var(--ob-g-base) var(--opacity-veil), transparent); transition: opacity 320ms cubic-bezier(.22, 1, .36, 1); }
+.ob-shell-drawer__backdrop[data-starting-style], .ob-shell-drawer__backdrop[data-ending-style] { opacity: 0; }
+.ob-shell-drawer__popup { --ob-glass-blur: 20px; --ob-shell-drawer-size: 360px; position: absolute; pointer-events: auto; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--spacing-16); padding: var(--spacing-24); overflow: auto; overscroll-behavior: contain; outline: 0; scrollbar-width: none; -ms-overflow-style: none; color: var(--ob-g-ink); font-family: var(--font-sans); transition: translate var(--ob-morph-dur, 560ms) cubic-bezier(.65, 0, .35, 1); }
+.ob-shell-drawer__popup[data-edge="left"], .ob-shell-drawer__popup[data-edge="right"] { top: 0; bottom: 0; width: min(var(--ob-shell-drawer-size), 100%); }
+.ob-shell-drawer__popup[data-edge="top"], .ob-shell-drawer__popup[data-edge="bottom"] { left: 0; right: 0; height: min(var(--ob-shell-drawer-size), 100%); }
+.ob-shell-drawer__popup[data-edge="left"] { left: 0; border-radius: 0 var(--radius-xl) var(--radius-xl) 0; }
+.ob-shell-drawer__popup[data-edge="right"] { right: 0; border-radius: var(--radius-xl) 0 0 var(--radius-xl); }
+.ob-shell-drawer__popup[data-edge="top"] { top: 0; border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
+.ob-shell-drawer__popup[data-edge="bottom"] { bottom: 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+/* Floating chrome gets a hairline on the edge it opens toward (the one glass edge the system allows), so it reads on a ground of its own colour. */
+.ob-shell-drawer__popup[data-edge="left"] { border-right: 1px solid color-mix(in oklab, var(--ob-g-ink) 16%, transparent); }
+.ob-shell-drawer__popup[data-edge="right"] { border-left: 1px solid color-mix(in oklab, var(--ob-g-ink) 16%, transparent); }
+.ob-shell-drawer__popup[data-edge="top"] { border-bottom: 1px solid color-mix(in oklab, var(--ob-g-ink) 16%, transparent); }
+.ob-shell-drawer__popup[data-edge="bottom"] { border-top: 1px solid color-mix(in oklab, var(--ob-g-ink) 16%, transparent); }
+.ob-shell-drawer__popup[data-starting-style][data-edge="left"], .ob-shell-drawer__popup[data-ending-style][data-edge="left"] { translate: -100% 0; }
+.ob-shell-drawer__popup[data-starting-style][data-edge="right"], .ob-shell-drawer__popup[data-ending-style][data-edge="right"] { translate: 100% 0; }
+.ob-shell-drawer__popup[data-starting-style][data-edge="top"], .ob-shell-drawer__popup[data-ending-style][data-edge="top"] { translate: 0 -100%; }
+.ob-shell-drawer__popup[data-starting-style][data-edge="bottom"], .ob-shell-drawer__popup[data-ending-style][data-edge="bottom"] { translate: 0 100%; }
+/* In the panel the pockets are holes: keep content out of them. Left and top edges meet the header, right and bottom the footer. */
+.ob-shell-drawer--panel .ob-shell-drawer__popup[data-edge="left"] { padding-top: calc(var(--ob-morph-header-h, 0px) + var(--spacing-24)); padding-left: calc(var(--ob-morph-left-w, 0px) + var(--spacing-24)); }
+.ob-shell-drawer--panel .ob-shell-drawer__popup[data-edge="right"] { padding-bottom: calc(var(--ob-morph-footer-h, 0px) + var(--spacing-24)); padding-right: calc(var(--ob-morph-right-w, 0px) + var(--spacing-24)); }
+.ob-shell-drawer--panel .ob-shell-drawer__popup[data-edge="top"] { padding-left: calc(max(var(--ob-morph-header-w, 0px), var(--ob-morph-left-w, 0px)) + var(--spacing-24)); padding-right: calc(var(--ob-morph-right-w, 0px) + var(--spacing-24)); }
+.ob-shell-drawer--panel .ob-shell-drawer__popup[data-edge="bottom"] { padding-right: calc(max(var(--ob-morph-footer-w, 0px), var(--ob-morph-right-w, 0px)) + var(--spacing-24)); padding-left: calc(var(--ob-morph-left-w, 0px) + var(--spacing-24)); }
+.ob-shell-drawer__header { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-16); }
+.ob-shell-drawer__title { margin: 0; font: var(--text-headline-sm); letter-spacing: -0.02em; }
+.ob-shell-drawer__body { flex: 1; min-height: 0; }
+.ob-shell-drawer__close { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: inherit; cursor: pointer; transition: background-color 180ms cubic-bezier(.22, 1, .36, 1); }
+.ob-shell-drawer__close:hover { background: color-mix(in oklab, currentColor 12%, transparent); }
+.ob-shell-drawer__close:focus-visible { outline: 2px solid var(--color-tertiary); outline-offset: 3px; }
+/* Base UI's Drawer adds a viewport, a content wrapper, a description and swipe state (--drawer-swipe-*, data-swiping); the reference component needs none of them, and these rules are inert without them. */
+.ob-shell-drawer__viewport { position: absolute; inset: 0; pointer-events: none; }
+.ob-shell-drawer__content { display: flex; flex-direction: column; gap: var(--spacing-16); flex: 1; min-height: 0; }
+.ob-shell-drawer__description { margin: 0; font: var(--text-body-sm); opacity: .72; }
+.ob-shell-drawer__popup[data-edge="left"], .ob-shell-drawer__popup[data-edge="right"] { transform: translateX(var(--drawer-swipe-movement-x, 0px)); }
+.ob-shell-drawer__popup[data-edge="top"], .ob-shell-drawer__popup[data-edge="bottom"] { transform: translateY(var(--drawer-swipe-movement-y, 0px)); }
+.ob-shell-drawer__backdrop { opacity: calc(1 - var(--drawer-swipe-progress, 0)); }
+.ob-shell-drawer__popup[data-swiping], .ob-shell-drawer__backdrop[data-swiping] { transition: none; }
+@media (prefers-reduced-motion: reduce) { .ob-shell-drawer__popup, .ob-shell-drawer__backdrop, .ob-shell-drawer__close { transition: none; } }
+
+/* ---------- Tabs: the morph shell's cut, turned into a tab ----------
+   The active tab and its panel are one clipped shape filled with the shell's panel recipe (mid × wash conic over the base), and
+   the rim is the shell's rim. Inactive tabs are plain labels on whatever ground is behind them. The palette is one of the four
+   ground pairs (the shared rules above): landscape night/day standalone, the software pair inside a MorphShell. */
+.ob-tabs { --ob-tabs-h: 40px; --ob-tabs-inset: 18px; position: relative; width: 100%; min-height: calc(var(--ob-tabs-h) + 24px); box-sizing: border-box; isolation: isolate; color: var(--ob-g-ink); font-family: var(--font-sans); font-size: var(--text-14); line-height: var(--leading-20); }
+.ob-tabs__shape { position: absolute; inset: 0; z-index: 0; pointer-events: none; background-color: var(--ob-g-base); background-image: conic-gradient(in oklab from var(--ob-ground-angle) at 50% 50%, color-mix(in oklab, var(--ob-g-mid) var(--opacity-veil), transparent) 0%, color-mix(in oklab, var(--ob-g-wash) var(--opacity-wash), transparent) 24.77%, color-mix(in oklab, var(--ob-g-mid) var(--opacity-veil), transparent) 49.82%, color-mix(in oklab, var(--ob-g-wash) var(--opacity-wash), transparent) 74.87%, color-mix(in oklab, var(--ob-g-mid) var(--opacity-veil), transparent) 100%); }
+.ob-tabs__rim { position: absolute; left: 0; top: 0; z-index: 1; overflow: visible; pointer-events: none; }
+.ob-tabs__rail { position: absolute; top: 0; left: var(--ob-tabs-inset); right: var(--ob-tabs-inset); z-index: 2; display: flex; align-items: stretch; gap: var(--spacing-4); height: var(--ob-tabs-h); }
+.ob-tabs__tab { position: relative; display: flex; align-items: center; flex: 0 1 auto; min-width: 72px; max-width: 176px; border-radius: 8px 8px 0 0; }
+.ob-tabs.is-reorderable .ob-tabs__tab { cursor: grab; touch-action: pan-y; }
+.ob-tabs.is-dragging, .ob-tabs.is-dragging * { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.ob-tabs__tab.is-dragging { z-index: 3; }
+.ob-tabs__trigger { display: flex; align-items: center; gap: var(--spacing-8); flex: 1 1 auto; min-width: 0; height: 100%; padding: 0 var(--spacing-16); margin: 0; border: 0; border-radius: inherit; background: none; font: inherit; font-weight: var(--font-weight-medium); color: color-mix(in oklab, var(--ob-g-ink) 68%, transparent); cursor: inherit; transition: color 180ms cubic-bezier(.22, 1, .36, 1); }
+.ob-tabs:not(.is-reorderable) .ob-tabs__trigger { cursor: pointer; }
+.ob-tabs__trigger:hover, .ob-tabs__tab.is-active .ob-tabs__trigger { color: var(--ob-g-ink); }
+.ob-tabs__trigger:focus-visible { outline: 2px solid var(--color-tertiary); outline-offset: -3px; }
+.ob-tabs__tab.is-disabled .ob-tabs__trigger { opacity: var(--opacity-disabled); cursor: not-allowed; }
+.ob-tabs__icon { display: inline-flex; flex-shrink: 0; }
+.ob-tabs__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob-tabs__tab:has(.ob-tabs__close) .ob-tabs__trigger { padding-right: 32px; }
+.ob-tabs__close { position: absolute; right: 8px; top: 50%; translate: 0 -50%; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: inherit; opacity: 0; cursor: pointer; transition: opacity 180ms cubic-bezier(.22, 1, .36, 1), background-color 180ms cubic-bezier(.22, 1, .36, 1); }
+.ob-tabs__tab:hover .ob-tabs__close, .ob-tabs__tab.is-active .ob-tabs__close, .ob-tabs__tab:focus-within .ob-tabs__close { opacity: .72; }
+.ob-tabs__close:hover { opacity: 1; background: color-mix(in oklab, currentColor 12%, transparent); }
+@media (hover: none) { .ob-tabs__close { opacity: .72; } }
+.ob-tabs__panel { position: absolute; left: 0; right: 0; z-index: 2; overflow: hidden; }
+.ob-tabs__content { padding: var(--spacing-24); outline: 0; animation: ob-tabs-in 320ms cubic-bezier(.22, 1, .36, 1) both; }
+.ob-tabs__content:focus-visible { outline: 2px solid var(--color-tertiary); outline-offset: -6px; border-radius: var(--radius-lg); }
+@keyframes ob-tabs-in { from { opacity: 0; filter: blur(6px); translate: 0 4px; } to { opacity: 1; filter: blur(0); translate: 0 0; } }
+/* fill: the tabs take their container's full height and the panel fills it (an embedded page, say). end: the tabs sit
+   at the right of the rail. */
+.ob-tabs--fill { height: 100%; min-height: 0; }
+.ob-tabs--fill .ob-tabs__measure, .ob-tabs--fill .ob-tabs__content { height: 100%; box-sizing: border-box; }
+.ob-tabs--end .ob-tabs__rail { justify-content: flex-end; }
+@media (prefers-reduced-motion: reduce) { .ob-tabs__content { animation: none; } .ob-tabs__trigger, .ob-tabs__close { transition: none; } }
+
+/* ---------- Charts ----------
+   Six categorical slots from the telemetry ramps, in a fixed order validated on canvas (day) and void (night):
+   royal · amber · mint · crimson · signal · moss. Worst adjacent CVD ΔE 12.7 day / 11.4 night; normal-vision ≥ 18.3.
+   Day amber is 2.7:1 on canvas: charts keep a legend, the tooltip and the table view. Night amber (#c38400) is the amber
+   ramp stepped into the night band (OKLCH L 0.66, same hue and chroma). Sequential: the royal ramp, five steps. */
+.ob-chart { --ob-chart-1: var(--chart-1, #3d62e9); --ob-chart-2: var(--chart-2, #cf8f19); --ob-chart-3: var(--chart-3, #00907d); --ob-chart-4: var(--chart-4, #ee3a20); --ob-chart-5: var(--chart-5, #3781bb); --ob-chart-6: var(--chart-6, #447d40);
+  --ob-chart-track: var(--color-surface-sunken, #ebecee); --ob-chart-grid: var(--color-hairline, #d6dce4); --ob-chart-axis: var(--color-outline, #bec6d0);
+  --ob-seq-0: var(--chart-seq-0, #ebecee); --ob-seq-1: var(--chart-seq-1, #bad2fb); --ob-seq-2: var(--chart-seq-2, #81a6e8); --ob-seq-3: var(--chart-seq-3, #3d62e9); --ob-seq-4: var(--chart-seq-4, #1d378c); --ob-chart-surface: var(--color-background, #fcfeff);
+  margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0; font-family: var(--font-sans); color: var(--color-on-surface); }
+[data-theme="night"] .ob-chart, .ob-chart[data-theme="night"] { --ob-chart-1: var(--chart-1, #5176ff); --ob-chart-2: var(--chart-2, #c38400); --ob-chart-3: var(--chart-3, #00907d); --ob-chart-4: var(--chart-4, #ee3a20); --ob-chart-5: var(--chart-5, #3781bb); --ob-chart-6: var(--chart-6, #447d40);
+  --ob-chart-track: var(--color-surface-sunken, #1b1b1b); --ob-chart-grid: var(--color-hairline, #25272b); --ob-chart-axis: var(--color-outline, #2a2c30);
+  --ob-seq-0: var(--chart-seq-0, #1b1b1b); --ob-seq-1: var(--chart-seq-1, #142863); --ob-seq-2: var(--chart-seq-2, #1d378c); --ob-seq-3: var(--chart-seq-3, #3d62e9); --ob-seq-4: var(--chart-seq-4, #81a6e8); --ob-chart-surface: var(--color-background, #08090b); }
+.ob-chart__head { display: flex; flex-direction: column; gap: 2px; }
+.ob-chart__title { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--color-on-surface); }
+.ob-chart__desc { font-size: 13px; line-height: 18px; color: var(--color-on-surface-variant); }
+.ob-chart__plot { position: relative; width: 100%; min-width: 0; }
+.ob-chart__plot svg { display: block; overflow: visible; outline: none; border-radius: var(--radius-sm); }
+.ob-chart__plot svg:focus-visible { outline: 2px solid var(--color-tertiary); outline-offset: 3px; }
+.ob-chart__grid { stroke: var(--ob-chart-grid); stroke-width: 1; shape-rendering: crispEdges; }
+.ob-chart__axis { stroke: var(--ob-chart-axis); stroke-width: 1; shape-rendering: crispEdges; }
+.ob-chart__cross { stroke: var(--color-on-surface-muted); stroke-width: 1; shape-rendering: crispEdges; }
+.ob-chart__wash { fill: var(--color-on-surface); opacity: 0.05; }
+.ob-chart__tick { font-family: var(--font-mono); font-size: 11px; fill: var(--color-on-surface-muted); font-feature-settings: "tnum", "zero"; }
+.ob-chart__tick--cat { font-family: var(--font-sans); font-size: 12px; fill: var(--color-on-surface-variant); font-feature-settings: normal; }
+.ob-chart__label { font-family: var(--font-mono); font-size: 11px; fill: var(--color-on-surface-variant); font-feature-settings: "tnum", "zero"; }
+.ob-chart__inlabel { font-family: var(--font-mono); font-size: 11px; fill: #ffffff; font-weight: 500; pointer-events: none; }
+.ob-chart__line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.ob-chart__dot { stroke: var(--ob-chart-surface); stroke-width: 2; }
+.ob-chart__bar, .ob-chart__slice, .ob-chart__cell, .ob-chart__node { transition: opacity 180ms cubic-bezier(.22, 1, .36, 1), filter 180ms cubic-bezier(.22, 1, .36, 1); }
+.ob-chart__bar.is-on, .ob-chart__slice.is-on, .ob-chart__ring.is-on, .ob-chart__node:hover { filter: brightness(1.12); }
+.ob-chart__cell.is-on { stroke: var(--color-on-surface); stroke-width: 1; }
+.ob-chart__flow { fill-opacity: 0.22; transition: fill-opacity 180ms cubic-bezier(.22, 1, .36, 1); }
+.ob-chart__flow.is-on { fill-opacity: 0.45; }
+.ob-chart__center-value { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; fill: var(--color-on-surface); }
+.ob-chart__center-label { font-size: 12px; fill: var(--color-on-surface-variant); }
+.ob-chart__legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; line-height: 16px; color: var(--color-on-surface-variant); }
+.ob-chart__legend li { display: inline-flex; align-items: center; gap: 6px; }
+.ob-chart__tip { position: absolute; z-index: 2; min-width: 140px; max-width: 220px; padding: 8px 10px; pointer-events: none; display: flex; flex-direction: column; gap: 4px;
+  background: var(--color-surface-raised); border: 1px solid var(--color-outline-on-raised); border-radius: var(--radius-lg); font-size: 12px; line-height: 16px; color: var(--color-on-surface-variant); }
+.ob-chart__tip-title { color: var(--color-on-surface-variant); }
+.ob-chart__tip-row { display: grid; grid-template-columns: 12px auto 1fr; align-items: center; gap: 6px; }
+.ob-chart__tip-row strong { font-family: var(--font-mono); font-weight: 500; color: var(--color-on-surface); font-feature-settings: "tnum", "zero"; }
+.ob-chart__tip-key { width: 12px; height: 2px; border-radius: 1px; }
+.ob-chart__table { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 16px; color: var(--color-on-surface); }
+.ob-chart__table th, .ob-chart__table td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--color-hairline); font-weight: 400; }
+.ob-chart__table thead th { color: var(--color-on-surface-variant); font-weight: 600; }
+.ob-chart__table td { font-family: var(--font-mono); font-feature-settings: "tnum", "zero"; }
+.ob-chart__table-wrap { max-height: 320px; overflow: auto; }
+.ob-chart { position: relative; }
+.ob-chart__sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) { .ob-chart__bar, .ob-chart__slice, .ob-chart__cell, .ob-chart__node, .ob-chart__flow { transition: none; } }
+
+/* Series colours: config colours per theme (EvilCharts' colors.light / colors.dark), else the slots. Gradient stops g0–g3. */
+.ob-chart { --ob-s0: var(--ob-s0-day, var(--ob-chart-1)); --ob-s0-g0: var(--ob-s0-g0-day, var(--ob-s0)); --ob-s0-g1: var(--ob-s0-g1-day, var(--ob-s0)); --ob-s0-g2: var(--ob-s0-g2-day, var(--ob-s0)); --ob-s0-g3: var(--ob-s0-g3-day, var(--ob-s0)); --ob-s1: var(--ob-s1-day, var(--ob-chart-2)); --ob-s1-g0: var(--ob-s1-g0-day, var(--ob-s1)); --ob-s1-g1: var(--ob-s1-g1-day, var(--ob-s1)); --ob-s1-g2: var(--ob-s1-g2-day, var(--ob-s1)); --ob-s1-g3: var(--ob-s1-g3-day, var(--ob-s1)); --ob-s2: var(--ob-s2-day, var(--ob-chart-3)); --ob-s2-g0: var(--ob-s2-g0-day, var(--ob-s2)); --ob-s2-g1: var(--ob-s2-g1-day, var(--ob-s2)); --ob-s2-g2: var(--ob-s2-g2-day, var(--ob-s2)); --ob-s2-g3: var(--ob-s2-g3-day, var(--ob-s2)); --ob-s3: var(--ob-s3-day, var(--ob-chart-4)); --ob-s3-g0: var(--ob-s3-g0-day, var(--ob-s3)); --ob-s3-g1: var(--ob-s3-g1-day, var(--ob-s3)); --ob-s3-g2: var(--ob-s3-g2-day, var(--ob-s3)); --ob-s3-g3: var(--ob-s3-g3-day, var(--ob-s3)); --ob-s4: var(--ob-s4-day, var(--ob-chart-5)); --ob-s4-g0: var(--ob-s4-g0-day, var(--ob-s4)); --ob-s4-g1: var(--ob-s4-g1-day, var(--ob-s4)); --ob-s4-g2: var(--ob-s4-g2-day, var(--ob-s4)); --ob-s4-g3: var(--ob-s4-g3-day, var(--ob-s4)); --ob-s5: var(--ob-s5-day, var(--ob-chart-6)); --ob-s5-g0: var(--ob-s5-g0-day, var(--ob-s5)); --ob-s5-g1: var(--ob-s5-g1-day, var(--ob-s5)); --ob-s5-g2: var(--ob-s5-g2-day, var(--ob-s5)); --ob-s5-g3: var(--ob-s5-g3-day, var(--ob-s5)); --ob-s6: var(--ob-s6-day, var(--color-on-surface-muted)); --ob-s6-g0: var(--ob-s6-g0-day, var(--ob-s6)); --ob-s6-g1: var(--ob-s6-g1-day, var(--ob-s6)); --ob-s6-g2: var(--ob-s6-g2-day, var(--ob-s6)); --ob-s6-g3: var(--ob-s6-g3-day, var(--ob-s6)); --ob-s7: var(--ob-s7-day, var(--color-on-surface-muted)); --ob-s7-g0: var(--ob-s7-g0-day, var(--ob-s7)); --ob-s7-g1: var(--ob-s7-g1-day, var(--ob-s7)); --ob-s7-g2: var(--ob-s7-g2-day, var(--ob-s7)); --ob-s7-g3: var(--ob-s7-g3-day, var(--ob-s7)); --ob-s8: var(--ob-s8-day, var(--color-on-surface-muted)); --ob-s8-g0: var(--ob-s8-g0-day, var(--ob-s8)); --ob-s8-g1: var(--ob-s8-g1-day, var(--ob-s8)); --ob-s8-g2: var(--ob-s8-g2-day, var(--ob-s8)); --ob-s8-g3: var(--ob-s8-g3-day, var(--ob-s8)); --ob-s9: var(--ob-s9-day, var(--color-on-surface-muted)); --ob-s9-g0: var(--ob-s9-g0-day, var(--ob-s9)); --ob-s9-g1: var(--ob-s9-g1-day, var(--ob-s9)); --ob-s9-g2: var(--ob-s9-g2-day, var(--ob-s9)); --ob-s9-g3: var(--ob-s9-g3-day, var(--ob-s9)); --ob-s10: var(--ob-s10-day, var(--color-on-surface-muted)); --ob-s10-g0: var(--ob-s10-g0-day, var(--ob-s10)); --ob-s10-g1: var(--ob-s10-g1-day, var(--ob-s10)); --ob-s10-g2: var(--ob-s10-g2-day, var(--ob-s10)); --ob-s10-g3: var(--ob-s10-g3-day, var(--ob-s10)); --ob-s11: var(--ob-s11-day, var(--color-on-surface-muted)); --ob-s11-g0: var(--ob-s11-g0-day, var(--ob-s11)); --ob-s11-g1: var(--ob-s11-g1-day, var(--ob-s11)); --ob-s11-g2: var(--ob-s11-g2-day, var(--ob-s11)); --ob-s11-g3: var(--ob-s11-g3-day, var(--ob-s11)); }
+[data-theme="night"] .ob-chart, .ob-chart[data-theme="night"] { --ob-s0: var(--ob-s0-night, var(--ob-s0-day, var(--ob-chart-1))); --ob-s0-g0: var(--ob-s0-g0-night, var(--ob-s0-g0-day, var(--ob-s0))); --ob-s0-g1: var(--ob-s0-g1-night, var(--ob-s0-g1-day, var(--ob-s0))); --ob-s0-g2: var(--ob-s0-g2-night, var(--ob-s0-g2-day, var(--ob-s0))); --ob-s0-g3: var(--ob-s0-g3-night, var(--ob-s0-g3-day, var(--ob-s0))); --ob-s1: var(--ob-s1-night, var(--ob-s1-day, var(--ob-chart-2))); --ob-s1-g0: var(--ob-s1-g0-night, var(--ob-s1-g0-day, var(--ob-s1))); --ob-s1-g1: var(--ob-s1-g1-night, var(--ob-s1-g1-day, var(--ob-s1))); --ob-s1-g2: var(--ob-s1-g2-night, var(--ob-s1-g2-day, var(--ob-s1))); --ob-s1-g3: var(--ob-s1-g3-night, var(--ob-s1-g3-day, var(--ob-s1))); --ob-s2: var(--ob-s2-night, var(--ob-s2-day, var(--ob-chart-3))); --ob-s2-g0: var(--ob-s2-g0-night, var(--ob-s2-g0-day, var(--ob-s2))); --ob-s2-g1: var(--ob-s2-g1-night, var(--ob-s2-g1-day, var(--ob-s2))); --ob-s2-g2: var(--ob-s2-g2-night, var(--ob-s2-g2-day, var(--ob-s2))); --ob-s2-g3: var(--ob-s2-g3-night, var(--ob-s2-g3-day, var(--ob-s2))); --ob-s3: var(--ob-s3-night, var(--ob-s3-day, var(--ob-chart-4))); --ob-s3-g0: var(--ob-s3-g0-night, var(--ob-s3-g0-day, var(--ob-s3))); --ob-s3-g1: var(--ob-s3-g1-night, var(--ob-s3-g1-day, var(--ob-s3))); --ob-s3-g2: var(--ob-s3-g2-night, var(--ob-s3-g2-day, var(--ob-s3))); --ob-s3-g3: var(--ob-s3-g3-night, var(--ob-s3-g3-day, var(--ob-s3))); --ob-s4: var(--ob-s4-night, var(--ob-s4-day, var(--ob-chart-5))); --ob-s4-g0: var(--ob-s4-g0-night, var(--ob-s4-g0-day, var(--ob-s4))); --ob-s4-g1: var(--ob-s4-g1-night, var(--ob-s4-g1-day, var(--ob-s4))); --ob-s4-g2: var(--ob-s4-g2-night, var(--ob-s4-g2-day, var(--ob-s4))); --ob-s4-g3: var(--ob-s4-g3-night, var(--ob-s4-g3-day, var(--ob-s4))); --ob-s5: var(--ob-s5-night, var(--ob-s5-day, var(--ob-chart-6))); --ob-s5-g0: var(--ob-s5-g0-night, var(--ob-s5-g0-day, var(--ob-s5))); --ob-s5-g1: var(--ob-s5-g1-night, var(--ob-s5-g1-day, var(--ob-s5))); --ob-s5-g2: var(--ob-s5-g2-night, var(--ob-s5-g2-day, var(--ob-s5))); --ob-s5-g3: var(--ob-s5-g3-night, var(--ob-s5-g3-day, var(--ob-s5))); --ob-s6: var(--ob-s6-night, var(--ob-s6-day, var(--color-on-surface-muted))); --ob-s6-g0: var(--ob-s6-g0-night, var(--ob-s6-g0-day, var(--ob-s6))); --ob-s6-g1: var(--ob-s6-g1-night, var(--ob-s6-g1-day, var(--ob-s6))); --ob-s6-g2: var(--ob-s6-g2-night, var(--ob-s6-g2-day, var(--ob-s6))); --ob-s6-g3: var(--ob-s6-g3-night, var(--ob-s6-g3-day, var(--ob-s6))); --ob-s7: var(--ob-s7-night, var(--ob-s7-day, var(--color-on-surface-muted))); --ob-s7-g0: var(--ob-s7-g0-night, var(--ob-s7-g0-day, var(--ob-s7))); --ob-s7-g1: var(--ob-s7-g1-night, var(--ob-s7-g1-day, var(--ob-s7))); --ob-s7-g2: var(--ob-s7-g2-night, var(--ob-s7-g2-day, var(--ob-s7))); --ob-s7-g3: var(--ob-s7-g3-night, var(--ob-s7-g3-day, var(--ob-s7))); --ob-s8: var(--ob-s8-night, var(--ob-s8-day, var(--color-on-surface-muted))); --ob-s8-g0: var(--ob-s8-g0-night, var(--ob-s8-g0-day, var(--ob-s8))); --ob-s8-g1: var(--ob-s8-g1-night, var(--ob-s8-g1-day, var(--ob-s8))); --ob-s8-g2: var(--ob-s8-g2-night, var(--ob-s8-g2-day, var(--ob-s8))); --ob-s8-g3: var(--ob-s8-g3-night, var(--ob-s8-g3-day, var(--ob-s8))); --ob-s9: var(--ob-s9-night, var(--ob-s9-day, var(--color-on-surface-muted))); --ob-s9-g0: var(--ob-s9-g0-night, var(--ob-s9-g0-day, var(--ob-s9))); --ob-s9-g1: var(--ob-s9-g1-night, var(--ob-s9-g1-day, var(--ob-s9))); --ob-s9-g2: var(--ob-s9-g2-night, var(--ob-s9-g2-day, var(--ob-s9))); --ob-s9-g3: var(--ob-s9-g3-night, var(--ob-s9-g3-day, var(--ob-s9))); --ob-s10: var(--ob-s10-night, var(--ob-s10-day, var(--color-on-surface-muted))); --ob-s10-g0: var(--ob-s10-g0-night, var(--ob-s10-g0-day, var(--ob-s10))); --ob-s10-g1: var(--ob-s10-g1-night, var(--ob-s10-g1-day, var(--ob-s10))); --ob-s10-g2: var(--ob-s10-g2-night, var(--ob-s10-g2-day, var(--ob-s10))); --ob-s10-g3: var(--ob-s10-g3-night, var(--ob-s10-g3-day, var(--ob-s10))); --ob-s11: var(--ob-s11-night, var(--ob-s11-day, var(--color-on-surface-muted))); --ob-s11-g0: var(--ob-s11-g0-night, var(--ob-s11-g0-day, var(--ob-s11))); --ob-s11-g1: var(--ob-s11-g1-night, var(--ob-s11-g1-day, var(--ob-s11))); --ob-s11-g2: var(--ob-s11-g2-night, var(--ob-s11-g2-day, var(--ob-s11))); --ob-s11-g3: var(--ob-s11-g3-night, var(--ob-s11-g3-day, var(--ob-s11))); }
+.ob-chart[aria-busy="true"] .ob-chart__plot { opacity: 0.4; transition: opacity 320ms cubic-bezier(.22, 1, .36, 1); }
+.ob-chart .is-dim { opacity: 0.25; }
+.ob-chart__bar.is-faint { opacity: 0.3; }
+.ob-chart__area, .ob-chart__line, .ob-chart__radar, .ob-chart__slice, .ob-chart__ring, .ob-chart__node, .ob-chart__bar { transition: opacity 180ms cubic-bezier(.22, 1, .36, 1), filter 180ms cubic-bezier(.22, 1, .36, 1); }
+.ob-chart__dot--border { stroke-width: 2; }
+.ob-chart__dot--colored-border { stroke-width: 6; paint-order: stroke; }
+.ob-chart__ping { transform-box: fill-box; transform-origin: center; animation: ob-chart-ping 1.6s cubic-bezier(.22, 1, .36, 1) infinite; opacity: 0.5; }
+@keyframes ob-chart-ping { from { transform: scale(1); opacity: 0.5; } to { transform: scale(2.6); opacity: 0; } }
+.ob-chart__line--march { animation: ob-chart-march 1s linear infinite; }
+@keyframes ob-chart-march { to { stroke-dashoffset: -10; } }
+.ob-chart__inlabel--ink { fill: #0b121a; }
+/* Intro reveals (EvilCharts animationType), 680ms ease-out-soft. */
+.ob-chart__reveal { animation: 680ms cubic-bezier(.22, 1, .36, 1) both; }
+.ob-chart__reveal--left-to-right { animation-name: ob-chart-ltr; }
+.ob-chart__reveal--right-to-left { animation-name: ob-chart-rtl; }
+.ob-chart__reveal--center-out { animation-name: ob-chart-cout; }
+.ob-chart__reveal--edges-in { animation-name: ob-chart-ein; }
+@keyframes ob-chart-ltr { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -10% -10% -10%); } }
+@keyframes ob-chart-rtl { from { clip-path: inset(-10% 0 -10% 100%); } to { clip-path: inset(-10% -10% -10% -10%); } }
+@keyframes ob-chart-cout { from { clip-path: inset(-10% 50% -10% 50%); } to { clip-path: inset(-10% -10% -10% -10%); } }
+@keyframes ob-chart-ein { from { clip-path: polygon(0 -10%, 0 -10%, 0 110%, 100% 110%, 100% -10%, 110% -10%, 110% 110%, -10% 110%); } to { clip-path: polygon(-10% -10%, 50% -10%, 50% 110%, 50% 110%, 50% -10%, 110% -10%, 110% 110%, -10% 110%); } }
+.ob-chart--grow .ob-chart__cell { animation: ob-chart-cell 320ms cubic-bezier(.22, 1, .36, 1) both; transform-box: fill-box; transform-origin: center; }
+@keyframes ob-chart-cell { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+/* Legend key shapes (EvilCharts ChartLegendVariant). */
+.ob-chart__legend--center { justify-content: center; }
+.ob-chart__legend--right { justify-content: flex-end; }
+.ob-chart__legend li.is-dim { opacity: 0.45; }
+.ob-chart__legend-btn { all: unset; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; border-radius: var(--radius-sm); }
+.ob-chart__legend-btn:focus-visible { outline: 2px solid var(--color-tertiary); outline-offset: 3px; }
+.ob-chart__key { display: inline-block; flex-shrink: 0; width: 10px; height: 10px; background: var(--ob-key); }
+.ob-chart__key--square { border-radius: 0; }
+.ob-chart__key--rounded-square { border-radius: 3px; }
+.ob-chart__key--circle { border-radius: 50%; }
+.ob-chart__key--circle-outline { border-radius: 50%; background: none; box-shadow: inset 0 0 0 2px var(--ob-key); }
+.ob-chart__key--rounded-square-outline { border-radius: 3px; background: none; box-shadow: inset 0 0 0 2px var(--ob-key); }
+.ob-chart__key--vertical-bar { width: 3px; height: 12px; border-radius: 2px; }
+.ob-chart__key--horizontal-bar { width: 14px; height: 3px; border-radius: 2px; }
+/* Tooltip variants and roundness. */
+.ob-chart__tip--frosted-glass { background: color-mix(in oklab, var(--color-surface) 72%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-color: var(--color-hairline); }
+.ob-chart__tip--r-sm { border-radius: var(--radius-sm); }
+.ob-chart__tip--r-md { border-radius: var(--radius-md); }
+.ob-chart__tip--r-lg { border-radius: var(--radius-lg); }
+.ob-chart__tip--r-xl { border-radius: var(--radius-xl); }
+@media (prefers-reduced-motion: reduce) { .ob-chart__reveal, .ob-chart--grow .ob-chart__cell, .ob-chart__ping, .ob-chart__line--march { animation: none; } .ob-chart__ping { display: none; } }

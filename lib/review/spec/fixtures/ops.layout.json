@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "ops",
+  "name": "Operations dashboard",
+  "locked": false,
+  "tracks": {
+    "base": { "minWidth": 0, "columns": 2, "rows": 10, "rowHeight": 150, "gap": 12 },
+    "md": { "minWidth": 640, "columns": 6, "rows": 6, "rowHeight": 150, "gap": 16 },
+    "lg": { "minWidth": 1024, "columns": 12, "rows": 4, "rowHeight": 160, "gap": 16 }
+  },
+  "areas": [
+    {
+      "id": "revenue",
+      "slot": "area-chart",
+      "label": "Releases and reviews",
+      "props": { "title": "Releases and reviews", "description": "Illustrative · 2026" },
+      "placement": {
+        "base": { "col": 1, "row": 1, "colSpan": 2, "rowSpan": 2 },
+        "md": { "col": 1, "row": 1, "colSpan": 6, "rowSpan": 2 },
+        "lg": { "col": 1, "row": 1, "colSpan": 8, "rowSpan": 2 }
+      }
+    },
+    {
+      "id": "deploys",
+      "slot": "stat",
+      "label": "Releases this month",
+      "props": { "label": "Releases · Nov", "value": "44", "note": "+6 vs Oct", "tone": "verified" }
+      ,
+      "placement": {
+        "base": { "col": 1, "row": 3, "colSpan": 1, "rowSpan": 1 },
+        "md": { "col": 1, "row": 3, "colSpan": 2, "rowSpan": 1 },
+        "lg": { "col": 9, "row": 1, "colSpan": 2, "rowSpan": 1 }
+      }
+    },
+    {
+      "id": "uptime",
+      "slot": "stat",
+      "label": "Uptime",
+      "props": { "label": "Uptime · 30 days", "value": "99.94%", "note": "1 incident", "tone": "attention" },
+      "placement": {
+        "base": { "col": 2, "row": 3, "colSpan": 1, "rowSpan": 1 },
+        "md": { "col": 3, "row": 3, "colSpan": 2, "rowSpan": 1 },
+        "lg": { "col": 11, "row": 1, "colSpan": 2, "rowSpan": 1 }
+      }
+    },
+    {
+      "id": "mix",
+      "slot": "pie-chart",
+      "label": "Engagement mix",
+      "props": { "title": "Engagement mix" },
+      "placement": {
+        "base": { "col": 1, "row": 4, "colSpan": 2, "rowSpan": 2 },
+        "md": { "col": 5, "row": 3, "colSpan": 2, "rowSpan": 2 },
+        "lg": { "col": 9, "row": 2, "colSpan": 4, "rowSpan": 2 }
+      }
+    },
+    {
+      "id": "regions",
+      "slot": "bar-chart",
+      "label": "Cost by region",
+      "props": { "title": "Cost by region" },
+      "placement": {
+        "base": { "col": 1, "row": 6, "colSpan": 2, "rowSpan": 2 },
+        "md": { "col": 1, "row": 4, "colSpan": 4, "rowSpan": 2 },
+        "lg": { "col": 1, "row": 3, "colSpan": 5, "rowSpan": 2 }
+      }
+    },
+    {
+      "id": "quality",
+      "slot": "radar-chart",
+      "label": "Quality profile",
+      "props": { "title": "Quality profile" },
+      "placement": {
+        "base": { "col": 1, "row": 8, "colSpan": 2, "rowSpan": 2 },
+        "md": { "col": 5, "row": 5, "colSpan": 2, "rowSpan": 2 },
+        "lg": { "col": 6, "row": 3, "colSpan": 3, "rowSpan": 2 }
+      }
+    },
+    {
+      "id": "activity",
+      "slot": "key-value",
+      "label": "Current release",
+      "props": { "title": "Current release" },
+      "placement": {
+        "base": { "col": 1, "row": 10, "colSpan": 2, "rowSpan": 1 },
+        "md": { "col": 1, "row": 6, "colSpan": 4, "rowSpan": 1 },
+        "lg": { "col": 9, "row": 4, "colSpan": 4, "rowSpan": 1 }
+      }
+    }
+  ]
+}

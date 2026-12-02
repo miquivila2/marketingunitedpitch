@@ -1,0 +1,10 @@
+{
+  "//": "Vendored Oblivion design system for the OBLIVION review shell at /. bundle.js is served from public/oblivion/ (it loads as a script); the rest live here. Copied byte for byte from the canvas below; do not hand-edit. To update, copy the same paths again and check the hashes.",
+  "artifact": { "url": "https://claude.ai/artifact/EHnhMEB5fGQiEhVDtDXyab", "title": "Oblivion Morphed Shell", "version": "1793936314-9f00", "fetched": "2026-11-06" },
+  "files": {
+    "bundle.js": { "artifactPath": "project/ds/oblivion/components/bundle.js", "bytes": 158264, "sha256": "d58f591f7898e237e3f9c793ab71a201d6683655e7d3bd8355bfcae5145107b9" },
+    "bundle.css": { "artifactPath": "project/ds/oblivion/components/bundle.css", "bytes": 80220, "sha256": "a1b82924f5327fdf07dc1029ef38b6fd52d40768406915eacede8082df93bce5" },
+    "tokens.css": { "artifactPath": "project/ds/oblivion/tokens.css", "bytes": 21439, "sha256": "e9560fab93f08aa3729f48a684b37bf338fd1eba6d2396fddd1e6b06d80f6be8" },
+    "index.d.ts": { "artifactPath": "project/ds/oblivion/components/index.d.ts", "bytes": 41237, "sha256": "a2bdcddef0579ace6bc9e6408076545e782288690553365dd727d86dcffec37d" }
+  }
+}

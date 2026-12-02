@@ -1,0 +1,166 @@
+/*
+ * OBLIVION review shell, ported from the "App shell · Nexora AI" artboards (Oblivion Morphed Shell canvas).
+ * The design system's MorphShell, Tabs and Breadcrumbs draw the frame; this file only lays the pages into it.
+ */
+.nx-root{position:fixed;inset:0;font-family:'Geist',sans-serif}
+/* Top bar: breadcrumbs in a hairline pill, then the theme switch. */
+.nx-topbar{display:flex;align-items:center;gap:8px;min-width:0;height:100%}
+.nx-pill{display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px var(--ob-morph-line);font:500 11px/1 'Geist',sans-serif;letter-spacing:.04em;white-space:nowrap;min-width:0;overflow:hidden}
+.nx-pill .ob-crumbs{gap:6px}
+.nx-pill .ob-crumbs li{gap:6px;color:var(--ob-morph-ink-2)}
+.nx-pill .ob-crumbs a{color:var(--ob-morph-ink-2)}
+.nx-pill .ob-crumbs [aria-current]{color:var(--ob-morph-ink)}
+.nx-theme{pointer-events:auto;display:inline-grid;place-items:center;width:26px;height:26px;flex:none;border:0;border-radius:999px;background:transparent;color:var(--ob-morph-ink-2);box-shadow:inset 0 0 0 1px var(--ob-morph-line);cursor:pointer;transition:color 180ms,background 180ms}
+.nx-theme:hover{color:var(--ob-morph-ink);background:var(--ob-morph-hover)}
+.nx-theme:focus-visible,.nx-vtab:focus-visible{outline:2px solid var(--color-tertiary,#3781bb);outline-offset:2px}
+.nx-theme svg{width:14px;height:14px}
+/* Wide: morphing Tabs edge to edge; the rail lies in the top bar's band, tabs at its right end. */
+.nx-stage{position:absolute;top:4px;left:0;right:0;bottom:0}
+.nx-stage .ob-tabs__rail{right:12px}
+.nx-stage .ob-tabs__content{padding:0}
+.nx-wide .ob-tabs__tab:last-child{margin-left:13px}
+.nx-wide .ob-tabs__tab:last-child::before{content:'';position:absolute;left:-9px;top:50%;width:1px;height:18px;margin-top:-9px;background:var(--ob-morph-line);pointer-events:none}
+/* "Diseño": the last tab carries a chevron and opens a menu of the working screens under itself. */
+.nx-wide .ob-tabs__tab:last-child .ob-tabs__label{display:inline-flex;align-items:center;gap:6px}
+.nx-wide .ob-tabs__tab:last-child .ob-tabs__label::after{content:'';width:14px;height:14px;flex:none;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition:rotate 240ms cubic-bezier(.22,1,.36,1)}
+.nx-wide.is-menu .ob-tabs__tab:last-child .ob-tabs__label::after{rotate:180deg}
+.nx-menu-backdrop{position:absolute;inset:0;z-index:20}
+.nx-menu{position:absolute;z-index:21;display:flex;flex-direction:column;min-width:232px;padding:6px;border-radius:14px;background:var(--color-surface-raised,#fff);
+  box-shadow:0 0 0 1px var(--ob-morph-line),0 16px 40px -12px rgba(19,21,28,.28);animation:nx-menu-in 180ms cubic-bezier(.22,1,.36,1)}
+.nx-menu-item{display:flex;align-items:center;gap:10px;height:36px;padding:0 12px;border:0;border-radius:10px;background:none;cursor:pointer;
+  font:500 13px/1 'Geist',sans-serif;color:var(--color-ink-muted,#585e70);text-align:left;white-space:nowrap;transition:color 160ms,background 160ms}
+.nx-menu-item:hover,.nx-menu-item:focus-visible{color:var(--color-ink,#13151c);background:var(--color-surface-sunken,#eff1f5);outline:none}
+.nx-menu-item[aria-checked="true"]{color:var(--color-ink,#13151c);background:var(--color-surface-sunken,#eff1f5)}
+.nx-menu-item .nx-vtab-path{color:inherit}
+@keyframes nx-menu-in{from{opacity:0;transform:translateY(-4px)}}
+.nx-page{height:100%}
+.nx-frame{display:block;width:100%;height:100%;border:0;background:var(--nx-page-bg,var(--ob-morph-hover));color-scheme:normal}
+/* Compact: one tab named after the page, with a chevron; it splits the panel into a vertical list + the page. */
+.nx-compact{position:absolute;inset:0;display:flex;flex-direction:column;--nx-dur:var(--ob-morph-dur,560ms);--nx-ease:cubic-bezier(.22,1,.36,1)}
+.nx-narrow .ob-tabs__label{display:inline-flex;align-items:center;gap:6px}
+.nx-narrow .ob-tabs__rail .ob-tabs__label::after{content:'';width:14px;height:14px;flex:none;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition:rotate var(--ob-morph-dur,560ms) cubic-bezier(.22,1,.36,1)}
+.nx-narrow.is-open .ob-tabs__rail .ob-tabs__label::after{rotate:180deg}
+.nx-narrow .nx-page{position:relative}
+/* Compact: the band only fits the two round buttons and the page's tab. Breadcrumbs and the note pills go; the notes
+   panel under "Revisar" says the same. */
+.nx-is-compact .nx-topbar .nx-pill{display:none}
+.nx-is-compact .nx-topbar{gap:4px;margin-left:-8px}
+.nx-narrow .ob-tabs__rail{right:6px}
+.nx-narrow .ob-tabs__rail .ob-tabs__trigger{padding:0 6px}
+.nx-vtabs{position:relative;flex:none;height:0;margin:0 8px;overflow:hidden;visibility:hidden;transition:height var(--nx-dur) var(--nx-ease),margin var(--nx-dur) var(--nx-ease),visibility 0s var(--nx-dur)}
+.nx-compact.is-open .nx-vtabs{visibility:visible;margin:4px 8px 8px;transition:height var(--nx-dur) var(--nx-ease),margin var(--nx-dur) var(--nx-ease)}
+.nx-vlist{position:relative;display:flex;flex-direction:column;padding:6px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--ob-morph-line)}
+.nx-vind{position:absolute;left:6px;right:6px;top:6px;border-radius:10px;background:var(--ob-morph-active);box-shadow:inset 0 0 0 1px var(--ob-morph-line);transition:transform var(--nx-dur) var(--nx-ease),height var(--nx-dur) var(--nx-ease);pointer-events:none}
+.nx-vtab{position:relative;display:flex;align-items:center;gap:10px;width:100%;flex:none;padding:0 12px;border:0;border-radius:10px;background:none;cursor:pointer;font:500 13px/1 'Geist',sans-serif;color:var(--ob-morph-ink-2);text-align:left;opacity:0;transform:translateY(-6px);transition:color 180ms,opacity 240ms var(--nx-ease),transform 360ms var(--nx-ease)}
+.nx-compact.is-open .nx-vtab{opacity:1;transform:none;transition-delay:0s,calc(var(--i) * 45ms + 80ms),calc(var(--i) * 45ms + 80ms)}
+.nx-vtab:hover,.nx-vtab[aria-selected="true"]{color:var(--ob-morph-ink)}
+.nx-vtab-path{margin-left:auto;font:400 11px/1 'Geist Mono',monospace;color:var(--ob-morph-ink-2);opacity:.7}
+.nx-vsep{flex:none;height:1px;margin:4px 12px;background:var(--ob-morph-line)}
+.nx-view{position:relative;flex:1;min-height:0;overflow:hidden;transition:border-radius var(--nx-dur) var(--nx-ease)}
+.nx-view .nx-frame{transition:filter var(--nx-dur) var(--nx-ease),opacity var(--nx-dur) var(--nx-ease)}
+.nx-compact.is-open .nx-view{border-radius:14px 14px 0 0;cursor:pointer}
+.nx-compact.is-open .nx-view .nx-frame{filter:blur(10px) saturate(.85);opacity:.55;pointer-events:none}
+.nx-loading{position:fixed;inset:0;display:grid;place-items:center;font:500 12px/1 'Geist',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a8f9c;background:var(--nx-page-bg,#08090b)}
+@media (prefers-reduced-motion:reduce){.nx-menu,.nx-notes{animation:none}.nx-vtabs,.nx-vind,.nx-vtab,.nx-view,.nx-view .nx-frame,.nx-narrow .ob-tabs__label::after{transition:none !important}}
+/* The shell wears the active page's background: its ground, pockets and panel base take the page color
+   (night reads --color-void, day --color-canvas); Oblivion's conic wash, rim and inks stay on top. */
+.nx-root[data-inherit] .ob-morph,.nx-root[data-inherit] .ob-tabs{--color-void:var(--nx-page-bg);--color-canvas:var(--nx-page-bg);--ob-g-base:var(--nx-page-bg)}
+.nx-root[data-inherit] .ob-morph{transition:background-color 320ms ease}
+/* The selected tab and its panel are one shape: paint it flat in the page's own color (no wash), so the tab, the panel
+   and the top of the page read as one surface, in light and dark. The page reports the color at its top edge. */
+.nx-root[data-inherit] .ob-tabs__shape{background-image:none;background-color:var(--nx-page-bg);transition:background-color 320ms ease}
+.nx-root[data-inherit] .ob-tabs__panel{background:var(--nx-page-bg)}
+/* The wordmark, bigger inside the same 88px lockup (zoomed with the pocket): larger letters, tighter tracking, so
+   OBLIVION reads at the shell's xs size without changing the header's height. */
+.nx-root .ob-morph__word{font-size:33px;letter-spacing:.22em;line-height:44px;padding-top:4px}
+/* While the eclipse plays, its double orbits the page: the real crescent waits in place, hidden, until it lands. */
+.nx-eclipsing .ob-morph__crescent{visibility:hidden}
+/* The eclipse mark, bigger in the same header pocket: 64px at layout scale (was 48), i.e. ~32px on screen at xs. The
+   lockup keeps its geometry, so the swap to the wordmark still lines up. */
+.nx-root .ob-morph__crescent{width:64px;height:64px}
+.nx-root .ob-morph__crescent svg{width:100%;height:100%}
+/* Review mode: the marking-menu layer sits over the framed page (the iframe swallows its own pointer events). */
+.nx-page,.nx-view{position:relative}
+.nx-review[aria-pressed="true"]{color:var(--ob-morph-ink);background:var(--ob-morph-active)}
+.nx-tool{color:var(--ob-morph-ink-2);pointer-events:none}
+.nx-filter{border:0;color:var(--ob-morph-ink-2);cursor:pointer}
+.nx-filter[aria-pressed="true"]{color:var(--ob-morph-ink);box-shadow:inset 0 0 0 1px var(--ob-morph-ink-2)}
+.nx-filter:focus-visible{outline:2px solid var(--ob-morph-ink);outline-offset:2px}
+/* Review layer: click-through over the framed page. Only the open marking menu and the notes take the pointer, so the
+   page keeps working; right clicks inside the page open the menu (wired from the iframe). */
+.nx-review-layer{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.nx-review-layer > div:not(.nx-pin){pointer-events:none}
+/* The open menu sits above the pins, so a pin under a slice never steals the pick. */
+.nx-review-layer > div:not(.nx-pin):has([role="menu"]){pointer-events:auto;z-index:3}
+.nx-review-layer [data-marking-trigger]{opacity:0;pointer-events:none}
+.nx-review-layer [data-marking-trigger]:focus-visible{opacity:1;pointer-events:auto}
+/* A note: a small pin where it was placed, with the text beside it (Whimsical / Miro style). */
+.nx-pin{position:absolute;display:flex;align-items:flex-start;gap:6px;max-width:240px;pointer-events:auto;cursor:grab;
+  font:400 12px/16px var(--font-sans,system-ui);color:var(--color-ink);transform:translate(-9px,-9px)}
+.nx-pin.is-dragging{cursor:grabbing;z-index:2}
+.nx-pin__dot{display:grid;place-items:center;flex:none;width:18px;height:18px;border-radius:9999px 9999px 9999px 2px;color:#fff;
+  box-shadow:0 0 0 2px var(--color-surface),0 4px 12px -4px rgba(19,21,28,.4)}
+.nx-pin--feedback .nx-pin__dot{background:#3781bb}
+.nx-pin--sakura .nx-pin__dot{background:#f4e7ee;color:#1b1b1b}
+.nx-pin--like .nx-pin__dot{background:var(--color-success)}
+.nx-pin--dislike .nx-pin__dot{background:var(--color-danger)}
+.nx-pin--sticker .nx-pin__dot{width:28px;height:28px;border-radius:9999px}
+.nx-pin--sticker{transform:translate(-14px,-14px)}
+.nx-pin__text{margin:0;padding:7px 10px;border-radius:10px;background:var(--color-surface-raised);box-shadow:var(--shadow-md);
+  white-space:pre-wrap;overflow-wrap:anywhere}
+/* Writing a note: a small card that says what it is and where it goes, with the text and how to save it. */
+.nx-note{display:grid;gap:8px;width:288px;padding:10px;border-radius:12px;background:var(--color-surface-raised);box-shadow:var(--shadow-md);cursor:default}
+.nx-note__head{display:flex;align-items:baseline;gap:8px;min-width:0;white-space:nowrap}
+.nx-note__label{font-weight:600}
+.nx-note__where{min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--color-ink-muted)}
+.nx-note__input{display:block;width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--color-line-control);border-radius:8px;background:var(--color-surface);
+  resize:none;outline:none;font:400 13px/18px var(--font-sans,system-ui);color:var(--color-ink);transition:border-color 120ms,box-shadow 120ms}
+.nx-note__input::placeholder{color:var(--color-ink-muted)}
+.nx-note__input:focus{border-color:var(--color-brand);box-shadow:0 0 0 3px var(--color-brand-tint)}
+.nx-pin--sakura .nx-note__input:focus{border-color:#c9a9bb;box-shadow:0 0 0 3px #f4e7ee}
+.nx-note__foot{display:flex;align-items:center;gap:6px}
+.nx-note__hint{margin-right:auto;font-size:11px;color:var(--color-ink-muted);white-space:nowrap}
+.nx-pin:has(.nx-note){max-width:none}
+.nx-note__btn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:0;border-radius:8px;background:transparent;box-shadow:inset 0 0 0 1px var(--color-line);
+  font:500 12px/1 var(--font-sans,system-ui);color:var(--color-ink);cursor:pointer;white-space:nowrap;transition:background 120ms,opacity 120ms}
+.nx-note__btn:hover{background:var(--color-surface-sunken)}
+.nx-note__btn--primary{background:var(--color-brand);color:var(--color-on-brand);box-shadow:none}
+.nx-note__btn--primary:hover{background:var(--color-brand-hover)}
+.nx-note__btn:disabled{opacity:.45;cursor:default}
+.nx-note__btn:focus-visible,.nx-notes__remove:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
+/* The notes panel under "Revisar": every saved note by place, the switch, a box for a note about this view, and copy. */
+.nx-notes-slot{position:absolute;z-index:21;width:360px;max-width:calc(100% - 16px)}
+.nx-notes{display:flex;flex-direction:column;max-height:min(560px,calc(100dvh - 96px));border-radius:14px;background:var(--color-surface-raised);
+  box-shadow:0 0 0 1px var(--color-line),0 16px 40px -12px rgba(19,21,28,.28);font:400 13px/18px var(--font-sans,system-ui);color:var(--color-ink);animation:nx-menu-in 180ms cubic-bezier(.22,1,.36,1)}
+.nx-notes__head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 10px}
+.nx-notes__title{display:grid;gap:1px;font-weight:600}
+.nx-notes__count{font-weight:400;font-size:12px;color:var(--color-ink-muted)}
+.nx-notes__switch{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--color-ink-muted);cursor:pointer;white-space:nowrap}
+.nx-notes__switch input{position:absolute;opacity:0;pointer-events:none}
+.nx-notes__switch span{position:relative;width:30px;height:18px;border-radius:999px;background:var(--color-surface-sunken);box-shadow:inset 0 0 0 1px var(--color-line-control);transition:background 160ms,box-shadow 160ms}
+.nx-notes__switch span::after{content:'';position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:var(--color-ink-muted);transition:transform 160ms,background 160ms}
+.nx-notes__switch input:checked + span{background:var(--color-brand);box-shadow:none}
+.nx-notes__switch input:checked + span::after{transform:translateX(12px);background:var(--color-on-brand)}
+.nx-notes__switch input:focus-visible + span{outline:2px solid var(--color-brand);outline-offset:2px}
+.nx-notes__add{display:flex;align-items:flex-end;gap:8px;padding:0 14px 12px}
+.nx-notes__add .nx-note__input{flex:1;min-width:0}
+.nx-notes__list{flex:1;min-height:0;overflow-y:auto;padding:4px 14px 8px;border-top:1px solid var(--color-line)}
+.nx-notes__group h3{margin:10px 0 4px;font:500 12px/16px var(--font-sans,system-ui);color:var(--color-ink-muted)}
+.nx-notes__group ul{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.nx-notes__item{display:grid;grid-template-columns:18px minmax(0,1fr) 20px;align-items:start;gap:8px;padding:5px 0}
+.nx-notes__item .nx-pin__dot{border-radius:9999px;box-shadow:none}
+.nx-notes__item p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.nx-notes__remove{display:grid;place-items:center;width:20px;height:20px;border:0;border-radius:6px;background:none;color:var(--color-ink-muted);cursor:pointer;opacity:0;transition:opacity 120ms,background 120ms}
+.nx-notes__item:hover .nx-notes__remove,.nx-notes__remove:focus-visible{opacity:1}
+.nx-notes__remove:hover{background:var(--color-surface-sunken);color:var(--color-ink)}
+.nx-notes__empty{margin:14px 0 8px;color:var(--color-ink-muted)}
+.nx-notes__foot{display:flex;justify-content:flex-end;padding:10px 14px;border-top:1px solid var(--color-line)}
+.nx-pin__remove{display:grid;place-items:center;flex:none;width:18px;height:18px;margin-top:-6px;border:0;border-radius:9999px;
+  background:var(--color-surface-raised);color:var(--color-ink-muted);box-shadow:var(--shadow-sm);cursor:pointer;opacity:0;transition:opacity 120ms}
+.nx-pin:hover .nx-pin__remove,.nx-pin:focus-within .nx-pin__remove{opacity:1}

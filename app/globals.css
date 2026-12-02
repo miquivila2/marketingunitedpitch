@@ -1,0 +1,261 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * NEXORA AI token values. Storybook (/design) renders these and is the source of truth we build from.
+ * After a change, update the Claude design system (tokens.json) with the same names and values.
+ */
+
+:root,
+[data-theme="light"] {
+  --canvas: #f6f7f9;
+  --surface: #ffffff;
+  --surface-sunken: #eff1f5;
+  --surface-raised: #ffffff;
+  --line: #e4e6ec;
+  --line-control: #82889a;
+  --ink: #13151c;
+  --ink-muted: #585e70;
+  --brand: #2b47d0;
+  --brand-hover: #2239b0;
+  --brand-tint: #edf0fd;
+  --on-brand: #ffffff;
+  --agent: #6a4bc9;
+  --agent-tint: #f2effc;
+  --on-agent: #ffffff;
+  --success: #1d7348;
+  --success-tint: #e9f5ee;
+  --warning: #8f5600;
+  --warning-tint: #fbf2e3;
+  --danger: #b8304a;
+  --danger-tint: #fbecef;
+  --on-danger: #ffffff;
+  --focus: var(--brand);
+  /* Categorical series for charts (one per channel, fixed by entity: WhatsApp, Instagram, Llamadas).
+     Validated with the dataviz validator against surface #ffffff: band, chroma, CVD ΔE ≥10, 3:1 contrast. */
+  --series-1: #2b47d0;
+  --series-2: #c8622f;
+  --series-3: #16917a;
+  --shadow-sm: 0 1px 2px rgba(19, 21, 28, 0.06);
+  --shadow-md: 0 12px 32px -12px rgba(19, 21, 28, 0.22), 0 0 0 1px rgba(19, 21, 28, 0.06);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --canvas: #0d0e13;
+  --surface: #15171e;
+  --surface-sunken: #1b1e27;
+  --surface-raised: #1e212b;
+  --line: #262a35;
+  --line-control: #646a7d;
+  --ink: #eceef3;
+  --ink-muted: #9aa0b2;
+  --brand: #8fa2ff;
+  --brand-hover: #a9b8ff;
+  --brand-tint: #1c2240;
+  --on-brand: #0d0e13;
+  --agent: #b5a3ff;
+  --agent-tint: #231d3d;
+  --on-agent: #0d0e13;
+  --success: #5fcf93;
+  --success-tint: #13261c;
+  --warning: #e8b25a;
+  --warning-tint: #2a2113;
+  --danger: #ff8b9c;
+  --danger-tint: #2d161b;
+  --on-danger: #0d0e13;
+  /* Dark steps of the same series, validated against surface #15171e (not a flip of the light ones). */
+  --series-1: #7489ee;
+  --series-2: #d4733f;
+  --series-3: #25a387;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  color-scheme: dark;
+}
+
+/*
+ * shadcn/ui bridge. shadcn components read these semantic names; each one points at a NEXORA token,
+ * so `npx shadcn add` output is on-brand with no edits. Declared on :root (where data-theme lives).
+ */
+:root {
+  --background: var(--surface);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface-raised);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: var(--on-brand);
+  --secondary: var(--surface-sunken);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-sunken);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--surface-sunken);
+  --accent-foreground: var(--ink);
+  --destructive: var(--danger);
+  --border: var(--line);
+  --input: var(--line-control);
+  --ring: var(--focus);
+  --chart-1: var(--brand);
+  --chart-2: var(--agent);
+  --chart-3: var(--success);
+  --chart-4: var(--warning);
+  --chart-5: var(--ink-muted);
+  --sidebar: var(--canvas);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--on-brand);
+  --sidebar-accent: var(--surface-sunken);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--focus);
+  --radius: 10px;
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-raised: var(--surface-raised);
+  --color-line: var(--line);
+  --color-line-control: var(--line-control);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-tint: var(--brand-tint);
+  --color-on-brand: var(--on-brand);
+  --color-agent: var(--agent);
+  --color-agent-tint: var(--agent-tint);
+  --color-on-agent: var(--on-agent);
+  --color-success: var(--success);
+  --color-success-tint: var(--success-tint);
+  --color-warning: var(--warning);
+  --color-warning-tint: var(--warning-tint);
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
+  --color-on-danger: var(--on-danger);
+  --color-focus: var(--focus);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+
+  --text-display: 40px;
+  --text-display--line-height: 44px;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 600;
+  --text-title: 22px;
+  --text-title--line-height: 28px;
+  --text-title--letter-spacing: -0.01em;
+  --text-title--font-weight: 600;
+  --text-heading: 15px;
+  --text-heading--line-height: 22px;
+  --text-heading--font-weight: 600;
+  --text-body: 14px;
+  --text-body--line-height: 21px;
+  --text-label: 13px;
+  --text-label--line-height: 18px;
+  --text-label--font-weight: 500;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 500;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --animate-message-in: message-in 320ms var(--ease-out) both;
+
+  @keyframes message-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+  html {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-size: 14px;
+    line-height: 21px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 120ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+  }
+}
+
+/* /experiencia: voice waveform on the call mockup (only while its slide is active; motion-safe). */
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.55); }
+  50% { transform: scaleY(1); }
+}

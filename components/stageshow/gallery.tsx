@@ -1,0 +1,158 @@
+"use client";
+
+import { X } from "lucide-react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { toComponentId, toDomId } from "@/lib/review/spec/ids";
+import { SHOWS, type Show } from "./catalog";
+import { StillContext } from "./kit/reduced-motion";
+
+const LAYOUT = "stageshows";
+const MORPH = { type: "spring", bounce: 0.14, visualDuration: 0.42 } as const;
+
+/**
+ * What makes a show a card of the review shell (components/review/reviewable.tsx): notes left on it are grouped under
+ * it and follow it. Written out rather than with the Reviewable component, whose build check needs literal ids.
+ */
+const reviewable = (show: Show) => ({
+  id: toDomId(LAYOUT, show.id),
+  "data-ob-id": toComponentId(LAYOUT, show.id),
+  "data-ob-component": show.screen,
+});
+
+/** One show on its own page, at its design width. `still` holds the poster (film's `--still`). */
+export function StageshowSolo({ id, still }: { id: string; still?: boolean }) {
+  const show = SHOWS.find((s) => s.id === id);
+  // Mounted on the client only: film instruments the stage before React hydrates it.
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+  if (!show) return null;
+  return (
+    <div className="min-h-dvh bg-canvas p-4">
+      <div id="example" className="mx-auto max-w-[720px]">
+        {mounted ? (
+          <StillContext.Provider value={!!still}>
+            <show.Demo />
+          </StillContext.Provider>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+/** A show taken out of the grid: it grows from its card to the middle of the screen, over a blurred page. */
+function Spotlight({ show, onClose }: { show: Show; onClose: () => void }) {
+  const close = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    close.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      // One control inside: keep the focus on it.
+      if (e.key === "Tab") {
+        e.preventDefault();
+        close.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    const root = document.documentElement;
+    const overflow = root.style.overflow;
+    root.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      root.style.overflow = overflow;
+    };
+  }, [onClose]);
+  const ratio = show.ratio ?? 720 / 440;
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-center overflow-y-auto overscroll-contain p-4 md:p-10" role="dialog" aria-modal="true" aria-labelledby="ss-spot-title">
+      <motion.div className="fixed inset-0 bg-canvas/70 backdrop-blur-md" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} onClick={onClose} />
+      {/* As wide as the screen allows without the stage running past its height. */}
+      <div className="relative grid w-full gap-4" style={{ maxWidth: `min(1200px, calc((100dvh - 200px) * ${ratio}))` }}>
+        <motion.div layoutId={`show-${show.id}`} transition={MORPH} className="overflow-hidden rounded-2xl shadow-md" data-ss-fill {...reviewable(show)}>
+          <show.Demo />
+        </motion.div>
+        {/* On a phone the title and "Cerrar" come first: the stage can be taller than the screen. */}
+        <motion.div className="order-first flex items-start justify-between gap-6 md:order-none" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25, delay: 0.12 }}>
+          <div className="grid gap-0.5">
+            <h2 id="ss-spot-title" className="text-heading">
+              {show.screen}
+            </h2>
+            <p className="text-body text-ink-muted">{show.story}</p>
+          </div>
+          <button
+            ref={close}
+            type="button"
+            onClick={onClose}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-label text-ink transition-colors hover:bg-surface-sunken focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          >
+            <X className="size-4" strokeWidth={1.75} aria-hidden />
+            Cerrar
+          </button>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+/** Every show in journey order, each under the step it animates. Click one to see it on its own. */
+export function StageshowGallery() {
+  const [openId, setOpenId] = useState<string | null>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const open = SHOWS.find((s) => s.id === openId) ?? null;
+  const close = () => {
+    setOpenId(null);
+    opener.current?.focus();
+  };
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-dvh bg-canvas">
+        <main className="mx-auto grid max-w-[1520px] gap-12 px-4 py-8 md:px-10 md:py-12" inert={open ? true : undefined}>
+          <h1 className="text-title">Demo</h1>
+          <div className="grid gap-x-8 gap-y-10 xl:grid-cols-2">
+            {SHOWS.map((show) => (
+              <figure key={show.id} className="grid content-start gap-3">
+                {/* While a show is out, only that one answers to the review shell: the notes on the others would float over the blur. */}
+                <motion.div
+                  layoutId={`show-${show.id}`}
+                  transition={MORPH}
+                  role="button"
+                  tabIndex={0}
+                  aria-haspopup="dialog"
+                  aria-label={`Ver ${show.screen} en grande`}
+                  className="cursor-zoom-in overflow-hidden rounded-2xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-focus"
+                  style={{ visibility: openId === show.id ? "hidden" : undefined }}
+                  onClick={(e) => {
+                    // A script pressing a real control inside the show is not someone asking to open it.
+                    if (!e.nativeEvent.isTrusted) return;
+                    opener.current = e.currentTarget;
+                    setOpenId(show.id);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      opener.current = e.currentTarget;
+                      setOpenId(show.id);
+                    }
+                  }}
+                  {...(open ? {} : reviewable(show))}
+                >
+                  <show.Demo />
+                </motion.div>
+                <figcaption className="grid gap-0.5">
+                  <span className="text-label font-semibold">
+                    {show.screen} <span className="font-normal text-ink-muted">· {show.side}</span>
+                  </span>
+                  <span className="text-body text-ink-muted">{show.story}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </main>
+        <AnimatePresence>{open ? <Spotlight key={open.id} show={open} onClose={close} /> : null}</AnimatePresence>
+      </div>
+    </MotionConfig>
+  );
+}

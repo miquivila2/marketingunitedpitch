@@ -1,0 +1,204 @@
+/*
+ * The NEXORA look for Stageshow (.claude/skills/stageshow, references/looks.md): the kit's tokens point at the
+ * product's own (app/globals.css), so every stage follows light and dark with the page. One look for every show.
+ * Everything here is scoped under .nx-show; each show adds its own file under shows/.
+ */
+.nx-show {
+  & .ss-stage {
+    --ss-canvas: var(--canvas);
+    --ss-surface: var(--surface);
+    --ss-chrome: var(--surface);
+    --ss-well: var(--surface-sunken);
+    --ss-raised: var(--surface-raised);
+    --ss-line: var(--line);
+    --ss-line-faint: color-mix(in srgb, var(--line) 60%, transparent);
+    --ss-text-strong: var(--ink);
+    --ss-text: var(--ink-muted);
+    --ss-text-faint: color-mix(in srgb, var(--ink-muted) 70%, var(--surface));
+    --ss-icon: var(--ink-muted);
+    --ss-accent: var(--brand);
+    --ss-accent-2: var(--brand);
+    --ss-accent-soft: var(--brand-tint);
+    --ss-accent-text: var(--brand);
+    --ss-success: var(--success);
+    --ss-success-soft: var(--success-tint);
+    --ss-success-text: var(--success);
+    --ss-warning: var(--warning);
+    --ss-warning-soft: var(--warning-tint);
+    --ss-warning-text: var(--warning);
+    --ss-danger: var(--danger);
+    --ss-danger-soft: var(--danger-tint);
+    --ss-danger-text: var(--danger);
+    --ss-font: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+    --ss-radius-sm: 6px;
+    --ss-radius-md: 10px;
+    --ss-radius-lg: 14px;
+    --ss-radius-window: 14px;
+    --ss-control: 36px;
+    --nx-gutter: 36px;
+    --nx-arrive: cubic-bezier(0.25, 0.8, 0.25, 1);
+    --nx-travel: cubic-bezier(0.45, 0, 0.1, 1);
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--surface-sunken);
+    font: 12px/1.4 var(--ss-font);
+    color: var(--ink);
+  }
+  & .ss-stage[data-layout="compact"] {
+    --nx-gutter: 16px;
+  }
+
+  /* ---- The product window: pinned top and left, off the right and the bottom ---- */
+  .nx-win {
+    position: absolute;
+    top: var(--nx-gutter);
+    left: var(--nx-gutter);
+    width: 760px;
+    height: 520px;
+    background: var(--surface);
+    box-shadow: var(--ss-shadow-hero);
+  }
+  .nx-app {
+    display: flex;
+    height: 100%;
+    min-height: 0;
+  }
+  .nx-side {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 2px;
+    width: 160px;
+    padding: 14px 10px;
+    border-right: 1px solid var(--line);
+    background: var(--canvas);
+  }
+  .nx-brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 26px;
+    margin-bottom: 10px;
+    padding: 0 6px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .nx-brand svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+  .nx-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 28px;
+    padding: 0 6px;
+    border-radius: 6px;
+    color: var(--ink-muted);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .nx-nav svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
+  }
+  .nx-nav[data-on] {
+    background: var(--surface-sunken);
+    color: var(--ink);
+    font-weight: 500;
+  }
+  /* The page inside the window. It fades and rises as a page does when it opens: that is every loop's reset. */
+  .nx-main {
+    flex: 1;
+    min-width: 0;
+    padding: 18px 22px;
+    transition:
+      opacity 0.2s ease,
+      translate 0.2s ease;
+  }
+  .nx-main[data-out] {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  .nx-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 32px;
+    margin-bottom: 14px;
+  }
+  .nx-title {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .nx-muted {
+    color: var(--ink-muted);
+  }
+  .nx-strong {
+    font-weight: 600;
+  }
+  .nx-num {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Violet means the AI is speaking or acted (DESIGN.md): never decoration. */
+  .nx-agent {
+    color: var(--agent);
+  }
+
+  /* Kit parts in the product's shape: its buttons are 32px with a 10px radius, its primary is the brand. */
+  .ss-button {
+    --ss-button-height: 30px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .ss-button[data-size="small"] {
+    --ss-button-height: 26px;
+    border-radius: 7px;
+    font-size: 12px;
+  }
+  .ss-button[data-variant="primary"] {
+    background: var(--brand);
+    color: var(--on-brand);
+    box-shadow: none;
+  }
+  .ss-button[data-variant="primary"][data-hover] {
+    background: var(--brand-hover);
+  }
+  .ss-button svg {
+    width: 13px;
+    height: 13px;
+  }
+  .ss-badge svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  /* A real product component inside a stage (components/ui, Kokonut's picker): it is styled by Tailwind, whose rules are
+     layered, and the kit's guards against host CSS are not, so they would strip its padding, borders and buttons.
+     This hands every property in the subtree back to the layers. Wrap the component in .nx-real. */
+  .nx-real,
+  .nx-real *,
+  .nx-real ::before,
+  .nx-real ::after {
+    all: revert-layer;
+  }
+
+  /* Compact: the sidebar goes, as it does on a phone (the product uses a tab bar there). */
+  & .ss-stage[data-layout="compact"] {
+    .nx-side {
+      display: none;
+    }
+    .nx-win {
+      width: 420px;
+    }
+    .nx-main {
+      padding: 14px 16px;
+    }
+  }
+}
