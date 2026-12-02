@@ -7,7 +7,7 @@ import "../look.css";
 import "./propuesta.css";
 
 /**
- * 2 · Armar propuesta (Equipo). Valeria prices the last line of the quote. As soon as the price is in, the totals
+ * 2 · Propuesta (Equipo). Valeria prices the last line of the quote. As soon as the price is in, the totals
  * add it up: price before VAT, profit and its margin, and what the client sees with VAT. Then she sends it.
  * Buildable as is: a table that sums its columns. The numbers are the Paper's "Equipo 2" board.
  * Reset: the page fades as a page reopening does.

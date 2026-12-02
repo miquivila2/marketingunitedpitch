@@ -20,8 +20,3 @@ export function leg(i: number, lanes: Lane[]) {
   const mid = (a.x + b.x) / 2;
   return `M ${a.x} ${a.y} C ${mid} ${a.y}, ${mid} ${b.y}, ${b.x} ${b.y}`;
 }
-
-/** How many times the work changes hands between the client and the team. */
-export function handoffs(lanes: Lane[]) {
-  return lanes.slice(1).filter((lane, i) => lane !== lanes[i]).length;
-}

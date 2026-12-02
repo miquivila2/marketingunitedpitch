@@ -2,7 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
-import { ROAD, handoffs, leg, stop, type Lane } from "@/lib/journey";
+import { ROAD, leg, stop, type Lane } from "@/lib/journey";
 import { SHOWS, type Show } from "./catalog";
 
 const LANES: Lane[] = SHOWS.map((s) => (s.side === "Cliente" ? 0 : 1));
@@ -45,7 +45,7 @@ export function JourneyRoad({ onOpen }: { onOpen: (id: string, from: HTMLElement
       <div className="grid gap-0.5">
         <h2 className="text-heading">Cómo funciona una campaña</h2>
         <p className="text-body text-ink-muted">
-          {SHOWS.length} pasos; la marca y el equipo se pasan el trabajo {handoffs(LANES)} veces, y cada uno ve lo del otro al momento.
+          {SHOWS.length} pasos, de la solicitud al pago final. Marca y equipo trabajan sobre la misma información, siempre actualizada.
         </p>
       </div>
 
@@ -122,9 +122,9 @@ export function JourneyRoad({ onOpen }: { onOpen: (id: string, from: HTMLElement
               </span>
               {/* Each step's name sits outside the road: above the client's lane, below the team's. */}
               <span
-                className={`absolute hidden whitespace-nowrap text-caption md:block ${client ? "bottom-[calc(100%+8px)]" : "top-[calc(100%+8px)]"} ${
-                  i === at ? "font-semibold text-ink" : "text-ink-muted"
-                }`}
+                className={`absolute hidden whitespace-nowrap text-label text-ink md:block ${client ? "bottom-[calc(100%+8px)]" : "top-[calc(100%+8px)]"} ${
+                  i === at ? "font-semibold" : ""
+                } ${i === SHOWS.length - 1 ? "right-0" : ""}`}
               >
                 {name(s)}
               </span>

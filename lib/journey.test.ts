@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ROAD, handoffs, leg, stop, type Lane } from "./journey";
+import { ROAD, leg, stop, type Lane } from "./journey";
 
 // The real journey: Solicitud, Propuesta, Anticipo, Plan, En plaza, En vivo, Cobro, Reporte.
 const LANES: Lane[] = [0, 1, 0, 1, 1, 0, 1, 0];
@@ -18,11 +18,5 @@ describe("leg", () => {
 
   it("curves across the lanes when the work changes hands", () => {
     expect(leg(0, LANES)).toBe("M 50 60 C 100 60, 100 140, 150 140");
-  });
-});
-
-describe("handoffs", () => {
-  it("counts every change of hands", () => {
-    expect(handoffs(LANES)).toBe(6);
   });
 });

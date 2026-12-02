@@ -9,8 +9,8 @@ from the brand's request to the final report. The source of truth for the screen
 | # | Step | Whose screen | What happens |
 |---|---|---|---|
 | 1 | Solicitud | Cliente | The brand asks for an activation: product, cities, goal. |
-| 2 | Armar propuesta | Equipo | Marketing United prices the staff, stands and product and sends a proposal. |
-| 3 | Aceptar y anticipo | Cliente | The brand accepts and pays 50% up front. |
+| 2 | Propuesta | Equipo | Marketing United prices the staff, stands and product and sends a proposal. |
+| 3 | Aceptación y anticipo | Cliente | The brand accepts and pays 50% up front. |
 | 4 | Plan | Equipo | Plazas, dates and people per city. |
 | 5 | En plaza | Equipo (phone) | Each promoter counts tastings and takes photos in the street. |
 | 6 | En vivo | Cliente | The brand watches the count and the photos arrive live. |
@@ -23,7 +23,7 @@ Café Lumbre launches Lumbre Frío. Saturday 6 and Sunday 7 March 2027, in CDMX,
 Goal 9,600 tastings; result 10,050 (105%): CDMX 3,420, Guadalajara 2,610, Monterrey 2,380, Puebla 1,640. 16 people,
 4 stands, 96 photos. Price $480,000 + IVA = $556,800; 50% up front, $278,400.
 
-The team's screens show cost and profit (Armar propuesta, Cierre y cobro), as the Paper does: every number in the pitch is the fictional example campaign, never a real client's.
+The team's screens show cost and profit (Propuesta, Cierre y cobro), as the Paper does: every number in the pitch is the fictional example campaign, never a real client's.
 
 ## Words
 

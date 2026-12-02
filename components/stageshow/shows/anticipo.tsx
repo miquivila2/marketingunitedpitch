@@ -7,7 +7,7 @@ import "../look.css";
 import "./anticipo.css";
 
 /**
- * 3 · Aceptar y anticipo (Cliente). Renata reads the proposal with VAT and accepts it by paying the 50% deposit.
+ * 3 · Aceptación y anticipo (Cliente). Renata reads the proposal with VAT and accepts it by paying the 50% deposit.
  * The payment goes through, the bar says so, and the campaign moves on to its next step, the plan.
  * Buildable as is: an accept button that starts a card payment with a payment provider and marks the deposit paid.
  * Reset: the page fades as a page reopening does.

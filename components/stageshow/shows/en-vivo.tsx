@@ -67,7 +67,7 @@ export default function EnVivo() {
                 <span className="ev-total__num mu-num mu-display-num">
                   <Roll>{n(total)}</Roll>
                 </span>
-                <span className="mu-muted">degustaciones hoy</span>
+                <span className="mu-muted">degustaciones hoy · actualizado hace segundos</span>
               </span>
               {PINS.map((p) => (
                 <span key={p.id}>
