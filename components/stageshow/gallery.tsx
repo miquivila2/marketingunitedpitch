@@ -5,6 +5,7 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { toComponentId, toDomId } from "@/lib/review/spec/ids";
 import { SHOWS, type Show } from "./catalog";
+import { JourneyRoad } from "./journey-road";
 import { StillContext } from "./kit/reduced-motion";
 
 const LAYOUT = "stageshows";
@@ -111,6 +112,12 @@ export function StageshowGallery() {
       <div className="min-h-dvh bg-canvas">
         <main className="mx-auto grid max-w-[1520px] gap-12 px-4 py-8 md:px-10 md:py-12" inert={open ? true : undefined}>
           <h1 className="text-title">Demo</h1>
+          <JourneyRoad
+            onOpen={(id, from) => {
+              opener.current = from;
+              setOpenId(id);
+            }}
+          />
           <div className="grid gap-x-8 gap-y-10 xl:grid-cols-2">
             {SHOWS.map((show) => (
               <figure key={show.id} className="grid content-start gap-3">
