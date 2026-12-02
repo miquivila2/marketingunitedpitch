@@ -128,7 +128,7 @@ export function JourneyRoad({
                 style={{ left: `${((i + 0.5) / SHOWS.length) * 100}%`, top: ROAD.laneY[LANES[i]] }}
               >
                 <span
-                  className={`grid size-7 place-items-center rounded-full text-caption font-semibold tabular-nums transition-[background-color,color,box-shadow,scale] duration-300 group-hover:scale-110 md:size-10 md:text-heading ${
+                  className={`grid size-6 place-items-center rounded-full text-caption font-semibold tabular-nums transition-[background-color,color,box-shadow,scale] duration-300 group-hover:scale-110 md:size-10 md:text-heading ${
                     !done
                       ? "bg-surface text-ink-muted shadow-[inset_0_0_0_1.5px_var(--line)]"
                       : client

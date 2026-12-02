@@ -48,7 +48,7 @@ export function ShowCarousel({
         if (e.key === "ArrowLeft") go(-1);
       }}
     >
-      <div className="mx-auto flex w-full max-w-[720px] items-end justify-between gap-6">
+      <div className="mx-auto flex w-full max-w-[720px] flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <figure aria-live="polite">{header(shows[at])}</figure>
         <div className="flex shrink-0 items-center gap-2">
           <button type="button" className={arrow} aria-label="Paso anterior" onClick={() => go(-1)}>
@@ -83,10 +83,11 @@ export function ShowCarousel({
           return (
             <motion.div
               key={show.id}
-              className={`col-start-1 row-start-1 mx-auto w-[min(720px,80%)] md:w-[min(720px,62%)] ${near ? "cursor-pointer" : ""}`}
+              className={`col-start-1 row-start-1 mx-auto w-[min(720px,76%)] md:w-[min(720px,62%)] ${near ? "cursor-pointer" : ""}`}
               initial={false}
               animate={{
-                x: `${off * 106}%`,
+                // A little less than a width apart: scaled down, each neighbor peeks past the edge with a gap to the front one.
+                x: `${off * 98}%`,
                 scale: front ? 1 : 0.86,
                 opacity: front ? 1 : near ? 0.4 : 0,
                 filter: front ? "blur(0px)" : "blur(3px)",
