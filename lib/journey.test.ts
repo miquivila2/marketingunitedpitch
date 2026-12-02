@@ -19,4 +19,8 @@ describe("leg", () => {
   it("curves across the lanes when the work changes hands", () => {
     expect(leg(0, LANES)).toBe("M 50 60 C 100 60, 100 140, 150 140");
   });
+
+  it("ends on the stops of a road of any width", () => {
+    expect(leg(3, LANES, 1600)).toBe("M 700 140 L 900 140");
+  });
 });

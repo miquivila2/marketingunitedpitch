@@ -1,8 +1,8 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { useEffect, useState } from "react";
-import { ROAD, leg, stop, type Lane } from "@/lib/journey";
+import { useEffect, useRef, useState } from "react";
+import { ROAD, leg, type Lane } from "@/lib/journey";
 import { SHOWS, type Show } from "./catalog";
 
 const LANES: Lane[] = SHOWS.map((s) => (s.side === "Cliente" ? 0 : 1));
@@ -15,7 +15,6 @@ const STEP_MS = 2600;
 const LABEL_W = "var(--lw)";
 
 const name = (show: Show) => show.screen.replace(/^\d+ · /, "");
-const left = (i: number) => `calc(${LABEL_W} + (100% - ${LABEL_W}) * ${(i + 0.5) / SHOWS.length})`;
 
 /**
  * The campaign on one road: the client's steps on the top lane, Marketing United's below, joined in order. A marker
@@ -37,6 +36,17 @@ export function JourneyRoad({
   const [paused, setPaused] = useState(false);
   const tied = tiedAt !== undefined;
   const at = tied ? tiedAt : ownAt;
+  // The road's width in pixels, measured: the lines are drawn at it rather than stretched to it.
+  const track = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(0);
+
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     if (tied || paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -62,89 +72,88 @@ export function JourneyRoad({
       </div>
 
       <div className="relative h-[200px] [--lw:76px] md:[--lw:168px]">
-        {/* The two lanes, as bands across the whole road. */}
+        {/* The lane names in the left column; the client's in its own color. */}
         {LANE_NAMES.map((lane, i) => (
-          <div
-            key={lane.who}
-            className="absolute inset-x-0 flex h-14 -translate-y-1/2 md:h-16 items-center rounded-xl bg-surface-sunken px-3 md:px-4"
-            style={{ top: ROAD.laneY[i] }}
-          >
-            <span className="grid leading-tight">
-              <span className={`text-label font-semibold md:text-heading ${i === 0 ? "text-client" : ""}`}>
-                <span className="md:hidden">{lane.short}</span>
-                <span className="hidden md:inline">{lane.who}</span>
-              </span>
-              <span className="hidden text-label text-ink-muted md:block">{lane.what}</span>
+          <span key={lane.who} className="absolute left-0 grid -translate-y-1/2 leading-tight" style={{ top: ROAD.laneY[i] }}>
+            <span className={`text-label font-semibold md:text-heading ${i === 0 ? "text-client" : "text-ink"}`}>
+              <span className="md:hidden">{lane.short}</span>
+              <span className="hidden md:inline">{lane.who}</span>
             </span>
-          </div>
+            <span className="hidden text-label text-ink-muted md:block">{lane.what}</span>
+          </span>
         ))}
 
-        <svg
-          className="pointer-events-none absolute top-0 h-[200px]"
-          style={{ left: LABEL_W, width: `calc(100% - ${LABEL_W})` }}
-          viewBox={`0 0 ${ROAD.width} ${ROAD.height}`}
-          preserveAspectRatio="none"
-          aria-hidden
-        >
-          {LANES.slice(1).map((_, i) => (
-            <g key={i}>
-              <path d={leg(i, LANES)} className="fill-none stroke-line" strokeWidth={2} vectorEffect="non-scaling-stroke" />
-              {/* The road travelled so far draws itself in, one leg per step. */}
-              <path
-                d={leg(i, LANES)}
-                pathLength={1}
-                className="fill-none stroke-ink"
-                strokeWidth={2.5}
-                strokeDasharray="1 1"
-                strokeDashoffset={i < at ? 0 : 1}
-                vectorEffect="non-scaling-stroke"
-                // Hidden until drawn: stretched by the viewBox, Chrome leaves slivers of the dash pattern on an undrawn leg.
-                style={{ opacity: i < at ? 1 : 0, transition: `stroke-dashoffset ${i < at ? 0.7 : 0.3}s ease, opacity ${i < at ? 0 : 0.3}s` }}
-              />
-            </g>
-          ))}
-        </svg>
+        {/* The road itself, drawn at its measured width so every line ends on the centre of its stops. */}
+        <div ref={track} className="absolute inset-y-0 right-0" style={{ left: LABEL_W }}>
+          {width ? (
+            <svg className="pointer-events-none absolute inset-0" width={width} height={ROAD.height} aria-hidden>
+              {ROAD.laneY.map((y, i) => (
+                <line key={i} x1={0} x2={width} y1={y} y2={y} className={i === 0 ? "stroke-client/25" : "stroke-line"} strokeWidth={1} strokeDasharray="3 5" />
+              ))}
+              {LANES.slice(1).map((_, i) => (
+                <g key={i}>
+                  <path d={leg(i, LANES, width)} className="fill-none stroke-line" strokeWidth={2} />
+                  {/* The road travelled so far draws itself in, one leg per step. */}
+                  <path
+                    d={leg(i, LANES, width)}
+                    pathLength={1}
+                    className="fill-none stroke-ink"
+                    strokeWidth={2.5}
+                    strokeLinecap="round"
+                    strokeDasharray="1 1"
+                    strokeDashoffset={i < at ? 0 : 1}
+                    style={{ transition: `stroke-dashoffset ${i < at ? 0.6 : 0.3}s ease` }}
+                  />
+                </g>
+              ))}
+            </svg>
+          ) : null}
 
-        {SHOWS.map((s, i) => {
-          const p = stop(i, SHOWS.length, LANES[i]);
-          const done = i <= at;
-          const client = LANES[i] === 0;
-          return (
-            <button
-              key={s.id}
-              type="button"
-              aria-label={`${s.screen}, ${s.side}: ${onPick ? "ir a este paso" : "ver la animación"}`}
-              aria-current={i === at ? "step" : undefined}
-              onClick={(e) => {
-                if (onPick) return onPick(i);
-                setAt(i);
-                onOpen(s.id, e.currentTarget);
-              }}
-              className="group absolute grid -translate-x-1/2 -translate-y-1/2 justify-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
-              style={{ left: left(i), top: p.y }}
-            >
-              <span
-                className={`grid size-6 place-items-center rounded-full text-caption md:size-9 md:text-heading font-semibold tabular-nums transition-[background-color,color,box-shadow,scale] duration-300 group-hover:scale-110 ${
-                  done
-                    ? client
-                      ? "bg-client-tint text-client shadow-[inset_0_0_0_2px_var(--client)]"
-                      : "bg-brand text-on-brand"
-                    : "bg-surface text-ink-muted shadow-[inset_0_0_0_1px_var(--line)]"
-                } ${i === at ? "scale-125" : ""}`}
+          {SHOWS.map((s, i) => {
+            const done = i <= at;
+            const now = i === at;
+            const client = LANES[i] === 0;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                aria-label={`${s.screen}, ${s.side}: ${onPick ? "ir a este paso" : "ver la animación"}`}
+                aria-current={now ? "step" : undefined}
+                onClick={(e) => {
+                  if (onPick) return onPick(i);
+                  setAt(i);
+                  onOpen(s.id, e.currentTarget);
+                }}
+                className="group absolute grid -translate-x-1/2 -translate-y-1/2 justify-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+                style={{ left: `${((i + 0.5) / SHOWS.length) * 100}%`, top: ROAD.laneY[LANES[i]] }}
               >
-                {i + 1}
-              </span>
-              {/* Each step's name sits outside the road: above the client's lane, below the team's. */}
-              <span
-                className={`absolute hidden whitespace-nowrap text-heading text-ink md:block ${client ? "bottom-[calc(100%+8px)]" : "top-[calc(100%+8px)]"} ${
-                  i === at ? "font-semibold" : ""
-                } ${i === SHOWS.length - 1 ? "right-0" : ""}`}
-              >
-                {name(s)}
-              </span>
-            </button>
-          );
-        })}
+                <span
+                  className={`grid size-7 place-items-center rounded-full text-caption font-semibold tabular-nums transition-[background-color,color,box-shadow,scale] duration-300 group-hover:scale-110 md:size-10 md:text-heading ${
+                    !done
+                      ? "bg-surface text-ink-muted shadow-[inset_0_0_0_1.5px_var(--line)]"
+                      : client
+                        ? now
+                          ? "bg-client-tint text-client shadow-[inset_0_0_0_2px_var(--client),0_0_0_6px_color-mix(in_srgb,var(--client)_22%,transparent)]"
+                          : "bg-client-tint text-client shadow-[inset_0_0_0_2px_var(--client)]"
+                        : now
+                          ? "bg-brand text-on-brand shadow-[0_0_0_6px_color-mix(in_srgb,var(--ink)_14%,transparent)]"
+                          : "bg-brand text-on-brand"
+                  } ${now ? "scale-110" : ""}`}
+                >
+                  {i + 1}
+                </span>
+                {/* Each step's name sits outside the road: above the client's lane, below the team's. */}
+                <span
+                  className={`absolute hidden whitespace-nowrap text-heading transition-colors md:block ${client ? "bottom-[calc(100%+10px)]" : "top-[calc(100%+10px)]"} ${
+                    now ? "font-semibold text-ink" : "text-ink-muted"
+                  } ${i === SHOWS.length - 1 ? "right-0" : ""}`}
+                >
+                  {name(s)}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4" aria-live="polite">
