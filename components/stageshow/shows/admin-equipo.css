@@ -1,0 +1,303 @@
+/*
+ * Panel admin · Equipo. The office's window (pinned top-left, off the right and the bottom): the city filters, then the
+ * week card, one row per person and one column per day, running off the bottom. Shifts are bars laid over the day
+ * cells: black on the activation's days, gray for set-up, dashed when the person is not available.
+ */
+.eq {
+  --eq-person: 174px;
+  --eq-col: 64px;
+  --eq-row: 36px;
+  /* The first day shown: 0 wide, Friday (4) in the compact column. */
+  --eq-first: 0;
+
+  .eq-title {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: 622px;
+    height: 40px;
+  }
+  /* ---- The week ---- */
+  /* It runs off the bottom: Andrés's row, under Carla's, is the one the stage cuts. */
+  .eq-table {
+    width: 622px;
+    height: 360px;
+    margin-top: 12px;
+    padding: 0 6px;
+  }
+  .eq-row {
+    position: relative;
+    display: flex;
+    height: var(--eq-row);
+    border-bottom: 1px solid var(--ss-line-faint);
+  }
+  .eq-row--head {
+    height: 28px;
+    align-items: center;
+    border-bottom-color: var(--line);
+  }
+  .eq-row--carla {
+    border-bottom: 0;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--surface-sunken) 55%, var(--surface));
+  }
+  .eq-row[data-raised] {
+    z-index: 3;
+  }
+  .eq-person {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    width: var(--eq-person);
+    padding-left: 6px;
+    font-size: 10.5px;
+  }
+  .eq-row--head .eq-person {
+    padding-left: 8px;
+  }
+  .eq-cell {
+    flex: none;
+    width: var(--eq-col);
+    border-left: 1px solid var(--ss-line-faint);
+  }
+  .eq-day {
+    padding-left: 7px;
+    color: var(--ink-muted);
+    font-size: 10.5px;
+    line-height: 28px;
+  }
+  .eq-day[data-weekend] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .eq-ini {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: var(--surface-sunken);
+    font-size: 9.5px;
+    font-weight: 600;
+  }
+  .eq-ini--on {
+    background: var(--ink);
+    color: var(--canvas);
+  }
+  .eq-who {
+    display: grid;
+    gap: 1px;
+    min-width: 0;
+    white-space: nowrap;
+    line-height: 1.3;
+  }
+  .eq-name {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .eq-tag {
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: var(--surface-sunken);
+    color: var(--ink-muted);
+    font-size: 8.5px;
+    font-weight: 600;
+  }
+
+  /* A shift: laid over its days, 2px in from the cell lines. */
+  .eq-bar,
+  .eq-assign {
+    position: absolute;
+    top: 6px;
+    left: calc(var(--eq-person) + (var(--from) - var(--eq-first)) * var(--eq-col) + 2px);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: calc(var(--span) * var(--eq-col) - 4px);
+    height: calc(var(--eq-row) - 12px);
+    padding: 0 8px;
+    overflow: hidden;
+    border-radius: 7px;
+    background: var(--ink);
+    color: var(--canvas);
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .eq-bar__meta {
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 400;
+    text-overflow: ellipsis;
+    opacity: 0.6;
+  }
+  .eq-bar[data-kind="soft"] {
+    background: var(--surface-sunken);
+    color: var(--ink);
+  }
+  .eq-bar[data-kind="off"] {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--line-control);
+    color: var(--ink-muted);
+    font-weight: 400;
+    border-radius: 7px;
+  }
+  .eq-assign {
+    gap: 4px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+    color: var(--ink);
+    transition:
+      opacity 0.2s ease,
+      scale 0.15s ease;
+  }
+  .eq-assign[data-pressed] {
+    scale: 0.97;
+  }
+  .eq-assign:not([data-on]) {
+    opacity: 0;
+  }
+  /* The new bar lands: it grows from the left edge of Saturday, as a bar drawn across its days. */
+  .eq-land .eq-bar {
+    clip-path: inset(0 100% 0 0 round 7px);
+    transition: clip-path 0.45s var(--nx-arrive);
+  }
+  .eq-land[data-on] .eq-bar {
+    clip-path: inset(0 0 0 0 round 7px);
+  }
+
+  /* ---- The plaza picker, over Saturday and Sunday ---- */
+  .eq-pick {
+    position: absolute;
+    right: 0;
+    bottom: calc(var(--eq-row) + 4px);
+    display: grid;
+    gap: 6px;
+    width: 236px;
+    padding: 10px;
+  }
+  .eq-pick__label {
+    padding-left: 2px;
+    font-size: 10.5px;
+  }
+  .eq-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px;
+    border-radius: 10px;
+    background: var(--surface-sunken);
+    font-size: 10px;
+  }
+  .eq-option__photo {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+  }
+  .eq-option__name {
+    font-family: var(--mu-display);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* ---- Carla's card, over the first days of the week ---- */
+  .eq-card {
+    position: absolute;
+    left: calc(var(--eq-person) - 14px);
+    bottom: 10px;
+    display: grid;
+    gap: 9px;
+    width: 220px;
+    padding: 12px;
+    font-size: 10.5px;
+  }
+  .eq-card__head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .eq-card__head .eq-ini {
+    width: 28px;
+    height: 28px;
+  }
+  .eq-phone {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 5px 5px 10px;
+    border-radius: 10px;
+    background: var(--surface-sunken);
+    font-size: 11px;
+  }
+  .eq-wa {
+    background: var(--surface);
+  }
+  .eq-card__label {
+    margin-bottom: -4px;
+  }
+  .eq-role {
+    --ss-row: 24px;
+    border-radius: 999px;
+  }
+  .eq-role .ss-seg__thumb {
+    border-radius: 999px;
+    background: var(--ink);
+  }
+  .eq-role .ss-seg__option {
+    font-size: 10.5px;
+  }
+  .eq-role .ss-seg__option[data-on] {
+    color: var(--canvas);
+    font-weight: 600;
+  }
+  .eq-card__note {
+    line-height: 1.35;
+  }
+
+  /* Compact: Friday to Sunday only, under the person column; the city filters go, the week stays. */
+  & .ss-stage[data-layout="compact"] {
+    --eq-person: 136px;
+    --eq-col: 58px;
+    --eq-row: 44px;
+    --eq-first: 4;
+
+    .eq-title,
+    .eq-table {
+      width: 310px;
+    }
+    .eq-table {
+      height: 560px;
+      padding: 0 4px;
+    }
+    .eq-cell[data-day="0"],
+    .eq-cell[data-day="1"],
+    .eq-cell[data-day="2"],
+    .eq-cell[data-day="3"],
+    .eq-bar[data-from="0"],
+    .eq-bar__meta {
+      display: none;
+    }
+    /* Name over role tag; the job and city go. */
+    .eq-name {
+      display: grid;
+      gap: 3px;
+      justify-items: start;
+    }
+    .eq-person .eq-who > .mu-muted {
+      display: none;
+    }
+    .eq-row--head .eq-person {
+      padding-left: 6px;
+    }
+    .eq-card {
+      left: 8px;
+      bottom: calc(var(--eq-row) + 4px);
+    }
+  }
+}

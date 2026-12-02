@@ -1,0 +1,248 @@
+/*
+ * App del trabajador · Mis turnos. Three phones in a row at one height, as the Paper board lays the screens out: the
+ * one in use centered a gutter from the top, its neighbors cut by the stage's sides and set back. The row slides one
+ * phone at a time. The screens keep the Paper's own light gray in both themes: it is the phone app, not the page.
+ * Everything inside a phone is in the screen's own points (402 wide), as iOS draws it; the Phone scales it.
+ */
+.tt {
+  --tt-app: #e8e8ea;
+  --tt-ink: #111111;
+  --tt-muted: #585e70;
+  --tt-line: #e8e8ea;
+
+  .tt-row {
+    position: absolute;
+    inset: 0;
+    transition: opacity 0.2s ease;
+  }
+  .tt-row[data-out] {
+    opacity: 0;
+  }
+  .tt-slot {
+    position: absolute;
+    top: var(--nx-gutter);
+    left: 0;
+    translate: var(--x) 0;
+    scale: 0.94;
+    opacity: 0.5;
+    transform-origin: 50% 0;
+    transition:
+      translate 0.6s var(--nx-travel),
+      scale 0.6s var(--nx-travel),
+      opacity 0.6s var(--nx-travel);
+  }
+  .tt-slot[data-on] {
+    scale: 1;
+    opacity: 1;
+    z-index: 1;
+  }
+  .tt-phone {
+    box-shadow: var(--ss-shadow-satellite), 0 30px 50px -20px rgba(0, 0, 0, 0.35);
+  }
+
+  .tt-app {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 70px 22px 0;
+    background: var(--tt-app);
+    color: var(--tt-ink);
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .tt-muted {
+    color: var(--tt-muted);
+  }
+  .tt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .tt-title {
+    font-family: var(--mu-display);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 34px;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .tt-who {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .tt-tag {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--tt-muted);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+  }
+  .tt-lede {
+    color: var(--tt-muted);
+  }
+
+  /* ---- Mis turnos ---- */
+  .tt-shift {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    border-radius: 24px;
+    background: #fff;
+    transition: scale 0.15s ease;
+  }
+  .tt-shift[data-kind="next"] {
+    outline: 3px solid var(--tt-ink);
+  }
+  .tt-shift[data-kind="open"] {
+    background: transparent;
+    outline: 2px dashed #a3a9b6;
+  }
+  .tt-shift[data-pressed],
+  .tt-cta[data-pressed] {
+    scale: 0.97;
+  }
+  .tt-date {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    width: 56px;
+  }
+  .tt-date__small {
+    color: var(--tt-muted);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.06em;
+  }
+  .tt-date__num {
+    font-family: var(--mu-display);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 34px;
+    letter-spacing: -0.03em;
+  }
+  .tt-shift__text {
+    display: grid;
+    gap: 3px;
+  }
+  .tt-shift__name {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 22px;
+  }
+  .tt-done {
+    margin-top: 14px;
+    margin-bottom: -8px;
+    color: #82889a;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.08em;
+  }
+  .tt-done__row {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid #d4d6dc;
+  }
+
+  /* ---- Turno del día ---- */
+  .tt-back {
+    font-weight: 500;
+  }
+  .tt-photo {
+    flex: none;
+    height: 170px;
+    border-radius: 32px;
+    background: #d8d8d6 center / cover no-repeat;
+  }
+  .tt-facts {
+    display: grid;
+    padding: 6px 18px;
+    border-radius: 24px;
+    background: #fff;
+  }
+  .tt-fact {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--tt-line);
+  }
+  .tt-fact:last-child {
+    border-bottom: 0;
+  }
+  .tt-fact strong {
+    font-weight: 600;
+  }
+  .tt-cta {
+    display: grid;
+    flex: none;
+    place-items: center;
+    height: 64px;
+    border-radius: 32px;
+    background: var(--tt-ink);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    transition: scale 0.15s ease;
+  }
+
+  /* ---- En plaza ---- */
+  .tt-photo--tall {
+    position: relative;
+    height: 290px;
+    background-position: center 35%;
+  }
+  .tt-shoot {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    translate: -50% 0;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .tt-counter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tt-round {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    font-size: 22px;
+  }
+  .tt-count {
+    display: grid;
+    justify-items: center;
+    font-family: var(--mu-display);
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 52px;
+    letter-spacing: -0.03em;
+  }
+  .tt-count .tt-muted {
+    font-family: var(--ss-font);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 16px;
+    letter-spacing: 0;
+  }
+}

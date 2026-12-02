@@ -4,8 +4,9 @@ import { X } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { toComponentId, toDomId } from "@/lib/review/spec/ids";
-import { ALL_SHOWS, type Show } from "./catalog";
+import { ALL_SHOWS, type Panel, type Show } from "./catalog";
 import { JourneyRoad } from "./journey-road";
+import { PanelIntro } from "./panel-intro";
 import { StillContext } from "./kit/reduced-motion";
 
 const MORPH = { type: "spring", bounce: 0.14, visualDuration: 0.42 } as const;
@@ -102,9 +103,22 @@ export type Group = { id: string; name?: string; story?: string; shows: Show[] }
 
 /**
  * A page of stageshows, each under its step header; click one to see it on its own. `layout` is the review layout the
- * cards are filed under (stable: notes are kept under it). `road` puts the journey road above the first group.
+ * cards are filed under (stable: notes are kept under it). `road` puts the journey road above the first group; a panel
+ * group opens with its intro card. `lead` is a line under the title.
  */
-export function StageshowGallery({ title, layout, groups, road }: { title: string; layout: string; groups: Group[]; road?: boolean }) {
+export function StageshowGallery({
+  title,
+  lead,
+  layout,
+  groups,
+  road,
+}: {
+  title: string;
+  lead?: string;
+  layout: string;
+  groups: (Group | Panel)[];
+  road?: boolean;
+}) {
   const [openId, setOpenId] = useState<string | null>(null);
   const opener = useRef<HTMLElement | null>(null);
   const open = groups.flatMap((g) => g.shows).find((s) => s.id === openId) ?? null;
@@ -112,22 +126,24 @@ export function StageshowGallery({ title, layout, groups, road }: { title: strin
     setOpenId(null);
     opener.current?.focus();
   };
+  const openFrom = (id: string, from: HTMLElement) => {
+    opener.current = from;
+    setOpenId(id);
+  };
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-dvh bg-canvas">
         <main className="mx-auto grid max-w-[1520px] gap-12 px-4 py-8 md:px-10 md:py-12" inert={open ? true : undefined}>
-          <h1 className="text-title">{title}</h1>
-          {road ? (
-            <JourneyRoad
-              onOpen={(id, from) => {
-                opener.current = from;
-                setOpenId(id);
-              }}
-            />
-          ) : null}
+          <div className="grid gap-0.5">
+            <h1 className="text-title">{title}</h1>
+            {lead ? <p className="text-body text-ink-muted md:text-heading md:font-normal">{lead}</p> : null}
+          </div>
+          {road ? <JourneyRoad onOpen={openFrom} /> : null}
           {groups.map((group) => (
             <section key={group.id} className="grid gap-6" aria-label={group.name}>
-              {group.name ? (
+              {"stops" in group ? (
+                <PanelIntro panel={group} onOpen={openFrom} />
+              ) : group.name ? (
                 <div className="grid gap-0.5">
                   <h2 className="text-heading font-semibold">{group.name}</h2>
                   {group.story ? <p className="text-body text-ink-muted">{group.story}</p> : null}
@@ -137,7 +153,7 @@ export function StageshowGallery({ title, layout, groups, road }: { title: strin
                 {group.shows.map((show) => (
                   // Capped at the shows' design width (720), which they stop growing at: the header then starts where the demo does.
                   <figure key={show.id} className="mx-auto grid w-full max-w-[720px] content-start gap-3">
-                    <StepHeader show={show} />
+                    <StepHeader show={show} who={"stops" in group ? group.name : undefined} />
                     {/* While a show is out, only that one answers to the review shell: the notes on the others would float over the blur. */}
                     <motion.div
                       layoutId={`show-${show.id}`}
@@ -183,13 +199,14 @@ const stepName = (show: Show) => show.screen.split(" · ")[1];
 const isClient = (show: Show) => show.side === "Cliente";
 const sideName = (show: Show) => (isClient(show) ? "Cliente" : "Marketing United");
 
-function StepHeader({ show }: { show: Show }) {
-  const client = isClient(show);
+/** `who` replaces the side's name: a panel's shows say which panel they are in. */
+function StepHeader({ show, who }: { show: Show; who?: string }) {
+  const client = isClient(show) && !who;
   return (
     <figcaption className="grid gap-1">
       <span className={`flex items-baseline gap-2.5 ${client ? "text-client" : "text-ink"}`}>
         <span className="text-title font-semibold tabular-nums">{stepNumber(show).padStart(2, "0")}</span>
-        <span className="text-caption font-semibold tracking-wider uppercase">{sideName(show)}</span>
+        <span className="text-caption font-semibold tracking-wider uppercase">{who ?? sideName(show)}</span>
       </span>
       <span className="text-heading font-semibold">{stepName(show)}</span>
       <span className="text-body text-ink-muted">{show.story}</span>

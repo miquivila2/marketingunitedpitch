@@ -1,0 +1,241 @@
+/*
+ * Panel admin · Cobros. The office's window (pinned top-left, off the right and the bottom): four totals beside the
+ * title, the filters, then the list of charges and the profit card side by side, the list running off the bottom.
+ */
+.co {
+  .co-title {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: 622px;
+    height: 40px;
+  }
+  .co-stats {
+    gap: 18px;
+  }
+  .co-collected {
+    min-width: 92px;
+    color: var(--success);
+  }
+  .co-chips {
+    display: flex;
+    gap: 5px;
+    margin-top: 10px;
+  }
+  .co-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .co-chip[data-on] {
+    background: var(--ink);
+    color: var(--canvas);
+  }
+  .co-chip__n {
+    font-weight: 400;
+    opacity: 0.6;
+    font-variant-numeric: tabular-nums;
+  }
+  .co-main {
+    display: grid;
+    grid-template-columns: 404px 206px;
+    align-items: start;
+    gap: 12px;
+    width: 622px;
+    margin-top: 10px;
+  }
+
+  /* ---- The charges ---- */
+  .co-list {
+    padding: 0 14px;
+  }
+  .co-head,
+  .co-row {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) 68px 92px;
+    align-items: center;
+    gap: 9px;
+  }
+  .co-head {
+    grid-template-columns: minmax(0, 1fr) 68px 92px;
+    height: 28px;
+    border-bottom: 1px solid var(--line);
+    font-size: 10.5px;
+  }
+  .co-row {
+    height: 46px;
+    border-bottom: 1px solid var(--ss-line-faint);
+    font-size: 10.5px;
+  }
+  .co-photo {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+  .co-name {
+    display: grid;
+    gap: 1px;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .co-name__title {
+    overflow: hidden;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+  }
+  .co-amount {
+    text-align: right;
+  }
+  .co-row .co-amount {
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .co-status {
+    display: grid;
+    justify-items: start;
+  }
+  .co-pill {
+    grid-area: 1 / 1;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--surface-sunken);
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      opacity 0.25s ease,
+      scale 0.3s var(--nx-arrive);
+  }
+  .co-pill--paid {
+    background: var(--success-tint);
+    color: var(--success);
+  }
+  .co-pill:not([data-on]) {
+    opacity: 0;
+    scale: 0.9;
+  }
+
+  /* The payment landing: the row lights up in the success tint, then settles. */
+  .co-row--brio {
+    margin-inline: -14px;
+    padding-inline: 14px;
+    transition: background-color 0.8s ease;
+  }
+  .co-row--brio[data-flash] {
+    background: var(--success-tint);
+    transition-duration: 0.15s;
+  }
+
+  /* ---- Profit by campaign, running off the bottom ---- */
+  .co-side {
+    display: grid;
+    align-content: start;
+    height: 320px;
+    padding: 14px;
+    font-size: 10.5px;
+  }
+  .co-profit {
+    margin-top: 2px;
+    font-family: var(--mu-display);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .co-bars {
+    display: grid;
+    gap: 9px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .co-bar {
+    display: grid;
+    gap: 5px;
+  }
+  .co-bar__line {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .co-bar__line strong {
+    font-weight: 600;
+  }
+  .co-bar__track {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--surface-sunken);
+  }
+  .co-bar__fill {
+    display: block;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--ink);
+  }
+
+  /* Compact: two totals (collected, pending) and the list of charges running off the bottom; the profit card goes. */
+  & .ss-stage[data-layout="compact"] {
+    .co-title,
+    .co-main {
+      width: 310px;
+    }
+    .co-title {
+      display: grid;
+      gap: 8px;
+      height: auto;
+    }
+    .ad-stats.co-stats {
+      display: flex;
+    }
+    .co-stat--more {
+      display: none;
+    }
+    .co-main {
+      grid-template-columns: 1fr;
+    }
+    .co-list {
+      padding: 0 12px;
+    }
+    .co-row--brio {
+      margin-inline: -12px;
+      padding-inline: 12px;
+    }
+    .co-head,
+    .co-row {
+      grid-template-columns: 30px minmax(0, 1fr) auto;
+    }
+    .co-head {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .co-head > :last-child {
+      display: none;
+    }
+    /* The status goes under the amount. */
+    .co-row {
+      grid-template-rows: auto auto;
+      row-gap: 4px;
+      height: 62px;
+      align-content: center;
+    }
+    .co-photo,
+    .co-name {
+      grid-row: span 2;
+    }
+    .co-status {
+      grid-column: 3;
+      justify-items: end;
+    }
+    .co-side {
+      display: none;
+    }
+  }
+}

@@ -3,7 +3,14 @@ import { PANELS } from "@/components/stageshow/catalog";
 
 export const metadata = { title: "Paneles" };
 
-/** The product's panels, each screen as a stageshow. Framed by the OBLIVION shell's Paneles tab. */
+/** The product's two panels, each with its intro and its screens as stageshows. Framed by the OBLIVION shell's Paneles tab. */
 export default function PanelesPage() {
-  return <StageshowGallery title="Paneles" layout="panels" groups={PANELS} />;
+  return (
+    <StageshowGallery
+      title="Paneles"
+      lead="El producto tiene dos paneles: la oficina trabaja en la web y la gente en plaza usa una app en el móvil."
+      layout="panels"
+      groups={PANELS}
+    />
+  );
 }

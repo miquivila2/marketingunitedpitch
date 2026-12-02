@@ -1,6 +1,8 @@
 import type { ComponentType } from "react";
 import AdminCalendario from "./shows/admin-calendario";
 import AdminCampanas from "./shows/admin-campanas";
+import AdminCobros from "./shows/admin-cobros";
+import AdminEquipo from "./shows/admin-equipo";
 import Anticipo from "./shows/anticipo";
 import Cobro from "./shows/cobro";
 import EnPlaza from "./shows/en-plaza";
@@ -9,6 +11,7 @@ import Plan from "./shows/plan";
 import Propuesta from "./shows/propuesta";
 import Reporte from "./shows/reporte";
 import Solicitud from "./shows/solicitud";
+import TrabajadorTurnos from "./shows/trabajador-turnos";
 
 export type Show = {
   id: string;
@@ -83,18 +86,45 @@ export const SHOWS: Show[] = [
   },
 ];
 
-/** One of the product's panels (who signs in and what they see), with its screens as stageshows. */
-export type Panel = { id: string; name: string; story: string; shows: Show[] };
+/** One of a panel's tabs or screens, as a stop on its intro: what it answers, and the show that animates it. */
+export type PanelStop = { name: string; line: string; show: string };
 
 /**
- * The product's panels, for the Paneles tab. The admin panel is the office's web app; the worker's panel ("panel de
- * usuario", the phone app) goes after it once its Paper screens are drawn. A show's `screen` numbers it in its panel.
+ * One of the product's panels: who signs in, on what device, and what they see. Its intro lists the tabs or screens
+ * as stops; under it go its shows. A show's `screen` numbers it in its panel.
  */
+export type Panel = {
+  id: string;
+  name: string;
+  device: "web" | "mobile";
+  /** The pill beside the name: where and on what it is used. */
+  where: string;
+  /** Who uses it, in one line. */
+  who: string;
+  /** What the stops are, as the row's label: the tabs of a web app, the screens of a phone app in order. */
+  stopsAre: string;
+  stops: PanelStop[];
+  shows: Show[];
+};
+
+// The worker's third screen is the journey's step 5: the same show, numbered in its panel.
+const enPlaza = SHOWS.find((s) => s.id === "en-plaza")!;
+
+/** The product's two panels, for the Paneles tab: the office's web app, then the phone app the people in plaza use. */
 export const PANELS: Panel[] = [
   {
     id: "admin",
     name: "Panel admin",
-    story: "La oficina de Marketing United: Campañas, Calendario, Equipo y Cobros en una sola app web.",
+    device: "web",
+    where: "Web · oficina",
+    who: "La oficina de Marketing United, en la computadora. Ve todas las campañas, la gente y el dinero.",
+    stopsAre: "Sus cuatro pestañas",
+    stops: [
+      { name: "Campañas", line: "¿En qué paso va cada campaña y cuántas degustaciones lleva hoy?", show: "admin-campanas" },
+      { name: "Calendario", line: "¿Qué pasa cada día del mes y qué plaza no tiene responsable?", show: "admin-calendario" },
+      { name: "Equipo", line: "¿Quién trabaja qué día, en qué plaza, y quién está libre?", show: "admin-equipo" },
+      { name: "Cobros", line: "¿Qué se cobró, qué falta por cobrar y cuánto se gana?", show: "admin-cobros" },
+    ],
     shows: [
       {
         id: "admin-campanas",
@@ -109,6 +139,47 @@ export const PANELS: Panel[] = [
         side: "Equipo",
         story: "El mes con cada campaña en sus días. El día abierto lista sus plazas y responsables, y la plaza que falta se asigna ahí mismo.",
         Demo: AdminCalendario,
+      },
+      {
+        id: "admin-equipo",
+        screen: "3 · Equipo",
+        side: "Equipo",
+        story: "La semana de cada persona, con su rol. A Carla se le asigna Angelópolis el fin de semana, y su ficha muestra su teléfono y que es Trabajador: solo entra a la app de plaza.",
+        Demo: AdminEquipo,
+      },
+      {
+        id: "admin-cobros",
+        screen: "4 · Cobros",
+        side: "Equipo",
+        story: "Lo cobrado y lo pendiente de todas las campañas. Se le recuerda el pago a Motos Brío; cuando paga en línea, su cobro pasa a Pagado y los totales se actualizan solos.",
+        Demo: AdminCobros,
+      },
+    ],
+  },
+  {
+    id: "trabajador",
+    name: "App del trabajador",
+    device: "mobile",
+    where: "Móvil · en plaza",
+    who: "La gente en plaza, solo en el móvil. Ve únicamente sus turnos: nunca cobros, montos ni márgenes.",
+    stopsAre: "Sus tres pantallas, en orden",
+    stops: [
+      { name: "Mis turnos", line: "Sus próximas activaciones: día, plaza y horario.", show: "trabajador-turnos" },
+      { name: "Turno del día", line: "El detalle del turno y el botón para empezarlo.", show: "trabajador-turnos" },
+      { name: "En plaza", line: "Cuenta degustaciones y toma fotos; la marca las ve al momento.", show: "en-plaza" },
+    ],
+    shows: [
+      {
+        id: "trabajador-turnos",
+        screen: "1 · Mis turnos",
+        side: "Equipo",
+        story: "Mariana ve solo sus turnos. Toca el sábado, ve plaza, horario y equipo, y con «Empezar turno» llega a la pantalla de plaza.",
+        Demo: TrabajadorTurnos,
+      },
+      {
+        ...enPlaza,
+        screen: "2 · En plaza",
+        story: "En plaza cuenta cada degustación y toma fotos desde el móvil. La marca lo ve en su página en segundos.",
       },
     ],
   },
