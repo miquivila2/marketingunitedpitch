@@ -44,3 +44,31 @@ export function MuPage({
     </Window>
   );
 }
+
+const ADMIN_TABS = ["Campañas", "Calendario", "Equipo", "Cobros"] as const;
+
+/**
+ * The office's web app (the admin panel) in a browser window, with the header of the Paper's "J · Admin" boards: the
+ * brand, the four tabs with the open one on a white pill, and Valeria Ortiz signed in. `out` fades the page as
+ * MuPage's does: that is every loop's reset.
+ */
+export function AdminPage({ tab, out, className, children }: { tab: (typeof ADMIN_TABS)[number]; out?: boolean; className?: string; children: ReactNode }) {
+  return (
+    <Window className={`mu-win${className ? ` ${className}` : ""}`}>
+      <div className="mu-page" data-out={out || undefined}>
+        <div className="mu-top ad-top">
+          <span className="mu-top__brand">Marketing United</span>
+          <span className="ad-tabs">
+            {ADMIN_TABS.map((t) => (
+              <span key={t} className="ad-tab" data-on={t === tab || undefined}>
+                {t}
+              </span>
+            ))}
+          </span>
+          <span className="ad-who">Valeria Ortiz</span>
+        </div>
+        {children}
+      </div>
+    </Window>
+  );
+}

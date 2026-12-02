@@ -1,4 +1,6 @@
 import type { ComponentType } from "react";
+import AdminCalendario from "./shows/admin-calendario";
+import AdminCampanas from "./shows/admin-campanas";
 import Anticipo from "./shows/anticipo";
 import Cobro from "./shows/cobro";
 import EnPlaza from "./shows/en-plaza";
@@ -80,3 +82,37 @@ export const SHOWS: Show[] = [
     Demo: Reporte,
   },
 ];
+
+/** One of the product's panels (who signs in and what they see), with its screens as stageshows. */
+export type Panel = { id: string; name: string; story: string; shows: Show[] };
+
+/**
+ * The product's panels, for the Paneles tab. The admin panel is the office's web app; the worker's panel ("panel de
+ * usuario", the phone app) goes after it once its Paper screens are drawn. A show's `screen` numbers it in its panel.
+ */
+export const PANELS: Panel[] = [
+  {
+    id: "admin",
+    name: "Panel admin",
+    story: "La oficina de Marketing United: Campañas, Calendario, Equipo y Cobros en una sola app web.",
+    shows: [
+      {
+        id: "admin-campanas",
+        screen: "1 · Campañas",
+        side: "Equipo",
+        story: "Todas las campañas con su paso del recorrido. Una solicitud nueva entra arriba y cada campaña abre su ficha con las degustaciones del día por plaza.",
+        Demo: AdminCampanas,
+      },
+      {
+        id: "admin-calendario",
+        screen: "2 · Calendario",
+        side: "Equipo",
+        story: "El mes con cada campaña en sus días. El día abierto lista sus plazas y responsables, y la plaza que falta se asigna ahí mismo.",
+        Demo: AdminCalendario,
+      },
+    ],
+  },
+];
+
+/** Every stageshow on the site, journey and panels: for the solo pages. */
+export const ALL_SHOWS: Show[] = [...SHOWS, ...PANELS.flatMap((p) => p.shows)];

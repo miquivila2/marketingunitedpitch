@@ -2,7 +2,7 @@ import { ShellLoader } from "@/components/oblivion/shell-loader";
 
 export const metadata = { title: { absolute: "Pitch · Marketing United" } };
 
-/** OBLIVION's review shell for team and client: Demo and Wireframes. */
+/** OBLIVION's review shell for team and client: Recorrido, Paneles and Wireframe. */
 export default function ReviewPage() {
   return (
     <>

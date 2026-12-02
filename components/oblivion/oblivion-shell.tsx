@@ -21,10 +21,11 @@ declare global {
 }
 
 type Page = { id: string; label: string; path: string; src: string; /** The name on a phone's single tab, when the full one does not fit beside the buttons. */ short?: string };
-/** What Marketing United sees: the demos and the wireframe. Ids are stable: review notes are filed under them. */
+/** What Marketing United sees: the campaign journey, the product's panels and the wireframe. Ids are stable: review notes are filed under them. */
 const PAGES: Page[] = [
-  { id: "stageshows", label: "Demo", path: "/stageshows", src: "/stageshows" },
-  { id: "wireframes", label: "Wireframes", path: "/wireframes", src: "/wireframes" },
+  { id: "stageshows", label: "Recorrido", path: "/stageshows", src: "/stageshows" },
+  { id: "panels", label: "Paneles", path: "/paneles", src: "/paneles" },
+  { id: "wireframes", label: "Wireframe", path: "/wireframes", src: "/wireframes" },
 ];
 /**
  * The pages' ground in a theme (the `canvas` token of app/globals.css), read off a probe: what the shell wears until a

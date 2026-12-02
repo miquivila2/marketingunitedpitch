@@ -288,6 +288,59 @@
     box-shadow: var(--ss-shadow-satellite), 0 24px 48px -20px rgba(0, 0, 0, 0.3);
   }
 
+  /* ---- The admin panel's header (AdminPage): the four tabs between the brand and the person, the open one on a
+     white pill, the others at half ink, as on the Paper's "J · Admin" boards. ---- */
+  .ad-tabs {
+    display: flex;
+    gap: 2px;
+  }
+  .ad-tab {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 11px;
+    border-radius: 999px;
+    color: color-mix(in srgb, var(--ink) 50%, transparent);
+    font-family: var(--mu-display);
+    font-weight: 500;
+  }
+  .ad-tab[data-on] {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  /* A stat beside a page title: the figure over its label. */
+  .ad-stats {
+    display: flex;
+    gap: 22px;
+  }
+  .ad-stat {
+    display: grid;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+  .ad-stat__num {
+    color: var(--ink);
+    font-family: var(--mu-display);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  /* One view of a page swapped for another in the same window: the old fades, the new rises 8px as it comes in. */
+  .ad-view {
+    position: absolute;
+    inset: 0;
+    transition:
+      opacity 0.2s ease,
+      translate 0.2s ease;
+  }
+  .ad-view[data-off] {
+    opacity: 0;
+    translate: 0 8px;
+    pointer-events: none;
+  }
+
   /* Compact (a phone column, 358 wide): the Marketing United window stays pinned top-left and runs off the right and
      the bottom; each show stacks its two columns into one under the header. */
   & .ss-stage[data-layout="compact"] {
@@ -300,6 +353,25 @@
     }
     .mu-top {
       width: 310px;
+    }
+    /* The admin header on two lines: brand and person, then the four tabs. */
+    .ad-top {
+      flex-wrap: wrap;
+      row-gap: 6px;
+      height: auto;
+      margin-bottom: 14px;
+    }
+    .ad-tabs {
+      order: 3;
+      width: 100%;
+    }
+    .ad-tab {
+      height: 24px;
+      padding: 0 9px;
+      font-size: 11.5px;
+    }
+    .ad-stats {
+      display: none;
     }
   }
 

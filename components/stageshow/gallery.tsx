@@ -4,26 +4,25 @@ import { X } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { toComponentId, toDomId } from "@/lib/review/spec/ids";
-import { SHOWS, type Show } from "./catalog";
+import { ALL_SHOWS, type Show } from "./catalog";
 import { JourneyRoad } from "./journey-road";
 import { StillContext } from "./kit/reduced-motion";
 
-const LAYOUT = "stageshows";
 const MORPH = { type: "spring", bounce: 0.14, visualDuration: 0.42 } as const;
 
 /**
  * What makes a show a card of the review shell (components/review/reviewable.tsx): notes left on it are grouped under
  * it and follow it. Written out rather than with the Reviewable component, whose build check needs literal ids.
  */
-const reviewable = (show: Show) => ({
-  id: toDomId(LAYOUT, show.id),
-  "data-ob-id": toComponentId(LAYOUT, show.id),
+const reviewable = (layout: string, show: Show) => ({
+  id: toDomId(layout, show.id),
+  "data-ob-id": toComponentId(layout, show.id),
   "data-ob-component": show.screen,
 });
 
 /** One show on its own page, at its design width. `still` holds the poster (film's `--still`). */
 export function StageshowSolo({ id, still }: { id: string; still?: boolean }) {
-  const show = SHOWS.find((s) => s.id === id);
+  const show = ALL_SHOWS.find((s) => s.id === id);
   // Mounted on the client only: film instruments the stage before React hydrates it.
   const mounted = useSyncExternalStore(
     () => () => {},
@@ -45,7 +44,7 @@ export function StageshowSolo({ id, still }: { id: string; still?: boolean }) {
 }
 
 /** A show taken out of the grid: it grows from its card to the middle of the screen, over a blurred page. */
-function Spotlight({ show, onClose }: { show: Show; onClose: () => void }) {
+function Spotlight({ show, layout, onClose }: { show: Show; layout: string; onClose: () => void }) {
   const close = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     close.current?.focus();
@@ -72,7 +71,7 @@ function Spotlight({ show, onClose }: { show: Show; onClose: () => void }) {
       <motion.div className="fixed inset-0 bg-canvas/70 backdrop-blur-md" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} onClick={onClose} />
       {/* As wide as the screen allows without the stage running past its height. */}
       <div className="relative grid w-full gap-4" style={{ maxWidth: `min(1200px, calc((100dvh - 200px) * ${ratio}))` }}>
-        <motion.div layoutId={`show-${show.id}`} transition={MORPH} className="overflow-hidden rounded-2xl shadow-md" data-ss-fill {...reviewable(show)}>
+        <motion.div layoutId={`show-${show.id}`} transition={MORPH} className="overflow-hidden rounded-2xl shadow-md" data-ss-fill {...reviewable(layout, show)}>
           <show.Demo />
         </motion.div>
         {/* On a phone the title and "Cerrar" come first: the stage can be taller than the screen. */}
@@ -98,11 +97,17 @@ function Spotlight({ show, onClose }: { show: Show; onClose: () => void }) {
   );
 }
 
-/** Every show in journey order, each under the step it animates. Click one to see it on its own. */
-export function StageshowGallery() {
+/** A titled run of shows on a gallery page (a panel), or the shows alone when it has no name (the journey). */
+export type Group = { id: string; name?: string; story?: string; shows: Show[] };
+
+/**
+ * A page of stageshows, each under its step header; click one to see it on its own. `layout` is the review layout the
+ * cards are filed under (stable: notes are kept under it). `road` puts the journey road above the first group.
+ */
+export function StageshowGallery({ title, layout, groups, road }: { title: string; layout: string; groups: Group[]; road?: boolean }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const opener = useRef<HTMLElement | null>(null);
-  const open = SHOWS.find((s) => s.id === openId) ?? null;
+  const open = groups.flatMap((g) => g.shows).find((s) => s.id === openId) ?? null;
   const close = () => {
     setOpenId(null);
     opener.current?.focus();
@@ -111,50 +116,62 @@ export function StageshowGallery() {
     <MotionConfig reducedMotion="user">
       <div className="min-h-dvh bg-canvas">
         <main className="mx-auto grid max-w-[1520px] gap-12 px-4 py-8 md:px-10 md:py-12" inert={open ? true : undefined}>
-          <h1 className="text-title">Demo</h1>
-          <JourneyRoad
-            onOpen={(id, from) => {
-              opener.current = from;
-              setOpenId(id);
-            }}
-          />
-          <div className="grid gap-x-8 gap-y-10 xl:grid-cols-2">
-            {SHOWS.map((show) => (
-              // Capped at the shows' design width (720), which they stop growing at: the header then starts where the demo does.
-              <figure key={show.id} className="mx-auto grid w-full max-w-[720px] content-start gap-3">
-                <StepHeader show={show} />
-                {/* While a show is out, only that one answers to the review shell: the notes on the others would float over the blur. */}
-                <motion.div
-                  layoutId={`show-${show.id}`}
-                  transition={MORPH}
-                  role="button"
-                  tabIndex={0}
-                  aria-haspopup="dialog"
-                  aria-label={`Ver ${show.screen} en grande`}
-                  className="cursor-zoom-in overflow-hidden rounded-2xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-focus"
-                  style={{ visibility: openId === show.id ? "hidden" : undefined }}
-                  onClick={(e) => {
-                    // A script pressing a real control inside the show is not someone asking to open it.
-                    if (!e.nativeEvent.isTrusted) return;
-                    opener.current = e.currentTarget;
-                    setOpenId(show.id);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      opener.current = e.currentTarget;
-                      setOpenId(show.id);
-                    }
-                  }}
-                  {...(open ? {} : reviewable(show))}
-                >
-                  <show.Demo />
-                </motion.div>
-              </figure>
-            ))}
-          </div>
+          <h1 className="text-title">{title}</h1>
+          {road ? (
+            <JourneyRoad
+              onOpen={(id, from) => {
+                opener.current = from;
+                setOpenId(id);
+              }}
+            />
+          ) : null}
+          {groups.map((group) => (
+            <section key={group.id} className="grid gap-6" aria-label={group.name}>
+              {group.name ? (
+                <div className="grid gap-0.5">
+                  <h2 className="text-heading font-semibold">{group.name}</h2>
+                  {group.story ? <p className="text-body text-ink-muted">{group.story}</p> : null}
+                </div>
+              ) : null}
+              <div className="grid gap-x-8 gap-y-10 xl:grid-cols-2">
+                {group.shows.map((show) => (
+                  // Capped at the shows' design width (720), which they stop growing at: the header then starts where the demo does.
+                  <figure key={show.id} className="mx-auto grid w-full max-w-[720px] content-start gap-3">
+                    <StepHeader show={show} />
+                    {/* While a show is out, only that one answers to the review shell: the notes on the others would float over the blur. */}
+                    <motion.div
+                      layoutId={`show-${show.id}`}
+                      transition={MORPH}
+                      role="button"
+                      tabIndex={0}
+                      aria-haspopup="dialog"
+                      aria-label={`Ver ${show.screen} en grande`}
+                      className="cursor-zoom-in overflow-hidden rounded-2xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-focus"
+                      style={{ visibility: openId === show.id ? "hidden" : undefined }}
+                      onClick={(e) => {
+                        // A script pressing a real control inside the show is not someone asking to open it.
+                        if (!e.nativeEvent.isTrusted) return;
+                        opener.current = e.currentTarget;
+                        setOpenId(show.id);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          opener.current = e.currentTarget;
+                          setOpenId(show.id);
+                        }
+                      }}
+                      {...(open ? {} : reviewable(layout, show))}
+                    >
+                      <show.Demo />
+                    </motion.div>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          ))}
         </main>
-        <AnimatePresence>{open ? <Spotlight key={open.id} show={open} onClose={close} /> : null}</AnimatePresence>
+        <AnimatePresence>{open ? <Spotlight key={open.id} show={open} layout={layout} onClose={close} /> : null}</AnimatePresence>
       </div>
     </MotionConfig>
   );

@@ -1,0 +1,232 @@
+/*
+ * Panel admin · Calendario. The office's window (pinned top-left, off the right and the bottom): the month grid card
+ * and the open day's card side by side, both running off the bottom, the day card a gutter in from the stage's right.
+ * Each campaign is a bar laid over its days' cells: black while it happens, gray for set-up and report days, dashed
+ * while it is not confirmed.
+ */
+.cl {
+  --cl-col: 54px;
+
+  .cl-title {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: 622px;
+    height: 40px;
+  }
+  .cl-main {
+    display: grid;
+    grid-template-columns: 392px 218px;
+    align-items: start;
+    gap: 12px;
+    width: 622px;
+    margin-top: 12px;
+  }
+
+  /* ---- The month ---- */
+  .cl-month {
+    height: 360px;
+    padding: 0 7px;
+    overflow: hidden;
+  }
+  .cl-week {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, var(--cl-col));
+    border-bottom: 1px solid var(--ss-line-faint);
+  }
+  .cl-week--head {
+    height: 28px;
+    align-items: center;
+    border-bottom-color: var(--line);
+  }
+  .cl-dayname {
+    padding-left: 6px;
+    color: var(--ink-muted);
+    font-size: 10.5px;
+  }
+  .cl-dayname[data-weekend] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .cl-cell {
+    height: 58px;
+    padding: 5px 6px;
+    border-left: 1px solid var(--ss-line-faint);
+  }
+  .cl-cell:first-child {
+    border-left: 0;
+  }
+  .cl-cell[data-weekend] {
+    background: color-mix(in srgb, var(--surface-sunken) 45%, var(--surface));
+  }
+  .cl-num {
+    display: inline-grid;
+    place-items: center;
+    min-width: 16px;
+    height: 16px;
+    font-family: var(--mu-display);
+    font-size: 10.5px;
+    font-weight: 500;
+  }
+  .cl-cell[data-later] .cl-num {
+    color: color-mix(in srgb, var(--ink-muted) 60%, transparent);
+  }
+  .cl-num[data-today] {
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--canvas);
+    font-weight: 600;
+  }
+  .cl-bar {
+    position: absolute;
+    top: calc(24px + var(--lane) * 17px);
+    left: calc(var(--from) * var(--cl-col) + 2px);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: calc(var(--span) * var(--cl-col) - 4px);
+    height: 15px;
+    padding: 0 5px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: var(--ink);
+    color: var(--canvas);
+    font-family: var(--mu-display);
+    font-size: 9px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .cl-bar__meta {
+    font-weight: 400;
+    opacity: 0.6;
+  }
+  .cl-bar--soft {
+    background: var(--surface-sunken);
+    color: var(--ink);
+  }
+  .cl-bar--dashed {
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line-control);
+    color: var(--ink);
+  }
+
+  /* ---- The open day ---- */
+  .cl-day {
+    display: grid;
+    height: 360px;
+    align-content: start;
+    padding: 14px 14px 0;
+    font-size: 11px;
+  }
+  .cl-day__title {
+    font-family: var(--mu-display);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .cl-group {
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+  .cl-line {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 20px;
+    white-space: nowrap;
+  }
+  .cl-line--open {
+    height: 28px;
+  }
+  .cl-line[data-raised] {
+    z-index: 3;
+  }
+  .cl-lead {
+    display: grid;
+    justify-items: end;
+  }
+  .cl-lead > * {
+    grid-area: 1 / 1;
+    align-self: center;
+    transition: opacity 0.2s ease;
+  }
+  .cl-lead > :not([data-on]) {
+    opacity: 0;
+  }
+  .cl-assign {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--ink);
+    font-size: 10.5px;
+    font-weight: 600;
+    transition:
+      opacity 0.2s ease,
+      scale 0.15s ease;
+  }
+  .cl-assign[data-pressed] {
+    scale: 0.96;
+  }
+  .cl-lead__name {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .cl-menu {
+    position: absolute;
+    right: 0;
+    bottom: 30px;
+    width: 160px;
+  }
+  .cl-option {
+    display: flex;
+    gap: 6px;
+  }
+  .cl-foot {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Compact: the first two weeks over the day card, which takes the column's width. Bars keep only the campaign's name. */
+  & .ss-stage[data-layout="compact"] {
+    --cl-col: 44px;
+
+    .cl-title,
+    .cl-main {
+      width: 310px;
+    }
+    .cl-main {
+      grid-template-columns: 1fr;
+      margin-top: 10px;
+    }
+    .cl-month {
+      height: auto;
+      padding: 0 1px;
+    }
+    .cl-week:nth-child(n + 4) {
+      display: none;
+    }
+    .cl-week:nth-child(3) {
+      border-bottom: 0;
+    }
+    .cl-cell {
+      height: 60px;
+    }
+    .cl-bar__meta {
+      display: none;
+    }
+    .cl-day {
+      height: auto;
+      padding-bottom: 14px;
+    }
+  }
+}

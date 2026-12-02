@@ -1,0 +1,292 @@
+/*
+ * Panel admin · Campañas. The office's window (pinned top-left, off the right and the bottom): the list of campaigns
+ * in a white card running off the bottom, then the campaign's page swapped in the same window, its plazas card and
+ * money card side by side, a gutter in from the stage's right edge.
+ */
+.ca {
+  .ca-body {
+    position: relative;
+    width: 622px;
+    height: 420px;
+  }
+  .ca-title {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 40px;
+  }
+
+  /* ---- The list ---- */
+  .ca-table {
+    margin-top: 12px;
+    padding: 0 14px;
+  }
+  .ca-head,
+  .ca-row {
+    display: grid;
+    align-items: center;
+    gap: 14px;
+  }
+  .ca-head {
+    height: 30px;
+    border-bottom: 1px solid var(--line);
+    font-size: 11px;
+  }
+  .ca-row {
+    height: 54px;
+    border-bottom: 1px solid var(--line);
+    font-size: 11px;
+    transition: background-color 0.15s ease;
+  }
+  .ca-row[data-hover] {
+    margin-inline: -14px;
+    padding-inline: 14px;
+    background: var(--canvas);
+  }
+  .ca-row {
+    grid-template-columns: 36px minmax(0, 1fr) 150px 110px;
+  }
+  .ca-head {
+    grid-template-columns: minmax(0, 1fr) 150px 110px;
+  }
+  .ca-photo {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+  .ca-name {
+    display: grid;
+    gap: 1px;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .ca-name__title {
+    overflow: hidden;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+  }
+  .ca-new {
+    color: var(--client);
+    font-weight: 600;
+  }
+  .ca-step {
+    display: grid;
+    gap: 5px;
+  }
+  .ca-step__label {
+    font-size: 11.5px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .ca-step__label[data-client] {
+    color: var(--client);
+  }
+  .ca-progress {
+    display: flex;
+    gap: 3px;
+  }
+  .ca-seg {
+    width: 15px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--surface-sunken);
+  }
+  .ca-seg[data-done="team"] {
+    background: var(--ink);
+  }
+  .ca-seg[data-done="client"] {
+    background: var(--client);
+  }
+  .ca-amount {
+    display: grid;
+    justify-items: end;
+    gap: 1px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .ca-amount__num {
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  /* ---- The campaign's page ---- */
+  .ca-fhead {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ca-fphoto {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+  .ca-fname {
+    display: grid;
+    gap: 2px;
+    font-size: 12px;
+  }
+  .ca-steps {
+    display: flex;
+    gap: 5px;
+    margin-top: 12px;
+  }
+  .ca-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    min-width: 24px;
+    justify-content: center;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--ink-muted);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .ca-dot[data-state="team"] {
+    background: var(--ink);
+    box-shadow: none;
+    color: var(--canvas);
+  }
+  .ca-dot[data-state="client"] {
+    background: var(--client-tint);
+    box-shadow: none;
+    color: var(--client);
+  }
+  .ca-dot[data-state="now"] {
+    padding: 0 12px 0 9px;
+    background: var(--ink);
+    box-shadow: none;
+    color: var(--canvas);
+  }
+  .ca-dot__label {
+    font-weight: 600;
+  }
+  .ca-cards {
+    display: grid;
+    grid-template-columns: 380px 230px;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .ca-plazas {
+    padding: 14px 16px 10px;
+  }
+  .ca-plazas__head {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ca-total {
+    font-family: var(--mu-display);
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .ca-total__label {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .ca-goal {
+    margin-left: auto;
+    font-size: 11.5px;
+  }
+  .ca-plaza {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    height: 46px;
+    border-bottom: 1px solid var(--line);
+    font-size: 11px;
+  }
+  .ca-plaza:last-child {
+    border-bottom: 0;
+  }
+  .ca-plaza__photo {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+  .ca-plaza__count {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .ca-money {
+    display: grid;
+    align-content: start;
+    gap: 9px;
+    padding: 14px 16px;
+    font-size: 11.5px;
+  }
+  .ca-money__title {
+    margin-bottom: 2px;
+    font-family: var(--mu-display);
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .ca-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .ca-line--profit {
+    padding-block: 8px;
+    border-block: 1px solid var(--line);
+  }
+  .ca-line--profit strong {
+    font-family: var(--mu-display);
+    font-size: 18px;
+    letter-spacing: -0.01em;
+  }
+  .ca-line--paid {
+    color: var(--client);
+  }
+
+  /* Compact: the list keeps each campaign's name and step, the amounts go; the campaign's page stacks its plazas
+     over the money card, which runs off the bottom. */
+  & .ss-stage[data-layout="compact"] {
+    .ca-body {
+      width: 310px;
+      height: 600px;
+    }
+    .ca-row {
+      grid-template-columns: 36px minmax(0, 1fr);
+      column-gap: 12px;
+      height: 64px;
+    }
+    .ca-head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ca-head .ca-step,
+    .ca-amount {
+      display: none;
+    }
+    /* The photo spans the name and, under it, the step's segments. */
+    .ca-row {
+      grid-template-rows: auto auto;
+      row-gap: 6px;
+      align-content: center;
+    }
+    .ca-photo {
+      grid-row: span 2;
+    }
+    .ca-row .ca-step__label {
+      display: none;
+    }
+    .ca-steps {
+      gap: 4px;
+    }
+    .ca-dot {
+      min-width: 22px;
+      height: 22px;
+    }
+    .ca-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+}
