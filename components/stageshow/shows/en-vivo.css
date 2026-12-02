@@ -148,4 +148,21 @@
     opacity: 0;
     scale: 0.92;
   }
+
+  /* Compact: the map scaled to the column (its pins with it), and Alameda Central under it, the photos off the bottom. */
+  & .ss-stage[data-layout="compact"] {
+    .ev-map {
+      left: 16px;
+      transform: scale(calc(310 / 380));
+      transform-origin: top left;
+    }
+    .ev-side {
+      top: 334px;
+      left: 16px;
+      width: 310px;
+    }
+    .ev-title {
+      font-size: 18px;
+    }
+  }
 }

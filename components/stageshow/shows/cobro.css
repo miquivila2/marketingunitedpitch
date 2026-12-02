@@ -74,4 +74,24 @@
     justify-content: center;
     margin-top: 10px;
   }
+
+  /* Compact: the result and its button, then the charge card with its own, both whole in the column. */
+  & .ss-stage[data-layout="compact"] {
+    .co-left {
+      width: 310px;
+    }
+    .co-photos {
+      height: 104px;
+      margin: 12px 0 10px;
+    }
+    .co-card {
+      position: static;
+      width: 310px;
+      margin-top: 12px;
+      padding: 14px 16px 16px;
+    }
+    .co-card .mu-row {
+      height: 27px;
+    }
+  }
 }

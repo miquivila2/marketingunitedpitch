@@ -91,7 +91,7 @@ export function ReviewLayer({
   panel?: HTMLElement | null;
   /** The panel's switch: show or hide the notes on the page. */
   onVisibleChange?: (visible: boolean) => void;
-  /** The name of the view on screen ("Cotización"), for the panel's own note box. */
+  /** The name of the view on screen ("Wireframes"), for the panel's own note box. */
   viewLabel?: string;
   /** A route's name in the shell ("/stageshows" → "Demo"), to group notes by where they were left. */
   pathLabel?: (path: string) => string;

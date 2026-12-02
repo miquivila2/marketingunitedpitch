@@ -83,4 +83,28 @@
   .pr-send {
     justify-content: center;
   }
+
+  /* Compact: the quote takes the column and the totals card follows it, its send button whole above the bottom. */
+  & .ss-stage[data-layout="compact"] {
+    .pr-title {
+      max-width: 310px;
+    }
+    .pr-table {
+      width: 310px;
+    }
+    .pr-line {
+      grid-template-columns: 1fr 68px 76px;
+    }
+    .pr-add {
+      display: none;
+    }
+    .pr-sum {
+      position: static;
+      width: 310px;
+      margin-top: 12px;
+    }
+    .pr-vat {
+      margin: 6px 0 12px;
+    }
+  }
 }

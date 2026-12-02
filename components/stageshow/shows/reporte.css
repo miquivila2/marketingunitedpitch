@@ -64,4 +64,17 @@
     font-size: 11px;
     font-weight: 600;
   }
+
+  /* Compact: the result, the cities and the payment take the column; the photos follow, off the bottom. */
+  & .ss-stage[data-layout="compact"] {
+    .re-left {
+      width: 310px;
+    }
+    .re-photos {
+      position: static;
+      grid-template-columns: repeat(2, 151px);
+      grid-auto-rows: 140px;
+      margin-top: 14px;
+    }
+  }
 }

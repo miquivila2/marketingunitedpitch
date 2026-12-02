@@ -129,4 +129,26 @@
     font-size: 12.5px;
     font-weight: 600;
   }
+
+  /* Compact: the form takes the column (the dates and the goal one under the other, the cities on two lines), the
+     photo goes, and the team's list comes in under the form, off the bottom. */
+  & .ss-stage[data-layout="compact"] {
+    .so-form {
+      width: 310px;
+    }
+    .so-pair {
+      grid-template-columns: 1fr;
+    }
+    .so-chips {
+      flex-wrap: wrap;
+    }
+    .so-photo {
+      display: none;
+    }
+    .so-team {
+      top: 516px;
+      left: 32px;
+      width: 294px;
+    }
+  }
 }

@@ -81,4 +81,38 @@
   .ss-button[data-off] {
     opacity: 0.35;
   }
+
+  /* Compact: the four plazas one under the other, the summary over a full-width confirm button. */
+  & .ss-stage[data-layout="compact"] {
+    .pl-grid,
+    .pl-foot {
+      width: 310px;
+    }
+    .pl-grid {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .pl-card {
+      height: 74px;
+    }
+    .pl-card__photo {
+      width: 54px;
+      height: 54px;
+    }
+    .pl-menu {
+      top: 66px;
+      left: 74px;
+    }
+    .pl-foot {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 16px;
+    }
+    .pl-foot__sum {
+      padding-left: 6px;
+    }
+  }
 }

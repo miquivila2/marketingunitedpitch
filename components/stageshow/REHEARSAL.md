@@ -31,5 +31,5 @@ Only what the Paper shows and can be built: forms, sums, a select, buttons that 
 
 - `film.mjs --gate`: `playwright-core` is not installed, so the gate has not run.
 - The live loop of the seven new shows: the in-app browser pane was hidden while they were built, so the page never ran its scripts. Watch each one before showing the pitch.
-- The compact (358) design: only `en-plaza` has one; the other seven scale down to fit.
+- The compact (358) design: all eight have one, switched on below 600. The seven window shows stack their two columns under the header; their posters were checked at 375, and the `plan` and `solicitud` loops watched there, not the other five.
 - Real devices and touch input; Safari and Firefox.

@@ -57,11 +57,12 @@ export default function Cobro() {
     <Stage<S>
       width={720}
       height={440}
+      compact={{ below: 600, width: 358, height: 640 }}
       initial={initial}
       poster={poster}
       script={script}
       theme={theme}
-      cursor={{ at: REST }}
+      cursor={{ at: { wide: REST, compact: { x: 300, y: 610 } } }}
       className="mu-show co"
     >
       {(s) => (

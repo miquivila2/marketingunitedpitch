@@ -52,4 +52,24 @@
     font-size: 15px;
     font-weight: 600;
   }
+
+  /* Compact: the photo goes and the quote takes the column; the amount sits over a full-width pay button. */
+  & .ss-stage[data-layout="compact"] {
+    .an-photo {
+      display: none;
+    }
+    .an-quote {
+      left: 16px;
+      width: 310px;
+    }
+    .an-pay {
+      display: grid;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 16px;
+    }
+    .an-pay__amount {
+      padding-left: 6px;
+    }
+  }
 }

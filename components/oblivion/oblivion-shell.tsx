@@ -21,11 +21,10 @@ declare global {
 }
 
 type Page = { id: string; label: string; path: string; src: string; /** The name on a phone's single tab, when the full one does not fit beside the buttons. */ short?: string };
-/** What Marketing United sees: the demos, the wireframe and the quote. Ids are stable: review notes are filed under them. */
+/** What Marketing United sees: the demos and the wireframe. Ids are stable: review notes are filed under them. */
 const PAGES: Page[] = [
   { id: "stageshows", label: "Demo", path: "/stageshows", src: "/stageshows" },
   { id: "wireframes", label: "Wireframes", path: "/wireframes", src: "/wireframes" },
-  { id: "cotizacion", label: "Cotización", path: "/cotizacion", src: "/cotizacion" },
 ];
 /**
  * The pages' ground in a theme (the `canvas` token of app/globals.css), read off a probe: what the shell wears until a
@@ -71,7 +70,7 @@ function useOblivion() {
 }
 
 /**
- * OBLIVION review shell: the design system's MorphShell framing the demos, the wireframe and the quote.
+ * OBLIVION review shell: the design system's MorphShell framing the demos and the wireframe.
  * The shell and every page share light/dark both ways, and the shell wears the active page's background.
  */
 export function OblivionShell() {

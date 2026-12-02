@@ -55,7 +55,11 @@ async function script(a: Act<S>) {
 export default function EnVivo() {
   const theme = useHostTheme();
   return (
-    <Stage<S> width={720} height={440} initial={initial} poster={poster} script={script} theme={theme} className="mu-show ev">
+    <Stage<S>
+      width={720}
+      height={440}
+      compact={{ below: 600, width: 358, height: 600 }}
+      initial={initial} poster={poster} script={script} theme={theme} className="mu-show ev">
       {(s) => {
         const count = (c: City) => BASE[c] + s[c];
         const total = (Object.keys(BASE) as City[]).reduce((sum, c) => sum + count(c), 0);
