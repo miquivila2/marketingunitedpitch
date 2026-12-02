@@ -20,6 +20,8 @@
   --brand-hover: #2b2b2b;
   --brand-tint: #ededec;
   --on-brand: #ffffff;
+  --client: #0f6e56;
+  --client-tint: #e1f5ee;
   --agent: #6a4bc9;
   --agent-tint: #f2effc;
   --on-agent: #ffffff;
@@ -54,6 +56,8 @@
   --brand-hover: #ffffff;
   --brand-tint: #262626;
   --on-brand: #0d0e13;
+  --client: #5dcaa5;
+  --client-tint: #0c3229;
   --agent: #b5a3ff;
   --agent-tint: #231d3d;
   --on-agent: #0d0e13;
@@ -127,6 +131,8 @@
   --color-brand-hover: var(--brand-hover);
   --color-brand-tint: var(--brand-tint);
   --color-on-brand: var(--on-brand);
+  --color-client: var(--client);
+  --color-client-tint: var(--client-tint);
   --color-agent: var(--agent);
   --color-agent-tint: var(--agent-tint);
   --color-on-agent: var(--on-agent);

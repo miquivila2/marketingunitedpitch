@@ -121,6 +121,7 @@ export function StageshowGallery() {
           <div className="grid gap-x-8 gap-y-10 xl:grid-cols-2">
             {SHOWS.map((show) => (
               <figure key={show.id} className="grid content-start gap-3">
+                <StepHeader show={show} />
                 {/* While a show is out, only that one answers to the review shell: the notes on the others would float over the blur. */}
                 <motion.div
                   layoutId={`show-${show.id}`}
@@ -148,12 +149,6 @@ export function StageshowGallery() {
                 >
                   <show.Demo />
                 </motion.div>
-                <figcaption className="grid gap-0.5">
-                  <span className="text-label font-semibold">
-                    {show.screen} <span className="font-normal text-ink-muted">· {show.side}</span>
-                  </span>
-                  <span className="text-body text-ink-muted">{show.story}</span>
-                </figcaption>
               </figure>
             ))}
           </div>
@@ -161,5 +156,25 @@ export function StageshowGallery() {
         <AnimatePresence>{open ? <Spotlight key={open.id} show={open} onClose={close} /> : null}</AnimatePresence>
       </div>
     </MotionConfig>
+  );
+}
+
+// Each demo opens with its step: the number and who does it (the client in its own color), the name, the sentence.
+const stepNumber = (show: Show) => show.screen.split(" · ")[0];
+const stepName = (show: Show) => show.screen.split(" · ")[1];
+const isClient = (show: Show) => show.side === "Cliente";
+const sideName = (show: Show) => (isClient(show) ? "Cliente" : "Marketing United");
+
+function StepHeader({ show }: { show: Show }) {
+  const client = isClient(show);
+  return (
+    <figcaption className="grid gap-1">
+      <span className={`flex items-baseline gap-2.5 ${client ? "text-client" : "text-ink"}`}>
+        <span className="text-title font-semibold tabular-nums">{stepNumber(show).padStart(2, "0")}</span>
+        <span className="text-caption font-semibold tracking-wider uppercase">{sideName(show)}</span>
+      </span>
+      <span className="text-heading font-semibold">{stepName(show)}</span>
+      <span className="text-body text-ink-muted">{show.story}</span>
+    </figcaption>
   );
 }

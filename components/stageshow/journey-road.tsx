@@ -58,7 +58,7 @@ export function JourneyRoad({ onOpen }: { onOpen: (id: string, from: HTMLElement
             style={{ top: ROAD.laneY[i] }}
           >
             <span className="grid leading-tight">
-              <span className="text-label font-semibold">
+              <span className={`text-label font-semibold ${i === 0 ? "text-client" : ""}`}>
                 <span className="md:hidden">{lane.short}</span>
                 <span className="hidden md:inline">{lane.who}</span>
               </span>
@@ -86,7 +86,8 @@ export function JourneyRoad({ onOpen }: { onOpen: (id: string, from: HTMLElement
                 strokeDasharray="1 1"
                 strokeDashoffset={i < at ? 0 : 1}
                 vectorEffect="non-scaling-stroke"
-                style={{ transition: `stroke-dashoffset ${i < at ? 0.7 : 0.3}s ease` }}
+                // Hidden until drawn: stretched by the viewBox, Chrome leaves slivers of the dash pattern on an undrawn leg.
+                style={{ opacity: i < at ? 1 : 0, transition: `stroke-dashoffset ${i < at ? 0.7 : 0.3}s ease, opacity ${i < at ? 0 : 0.3}s` }}
               />
             </g>
           ))}
@@ -113,7 +114,7 @@ export function JourneyRoad({ onOpen }: { onOpen: (id: string, from: HTMLElement
                 className={`grid size-6 place-items-center rounded-full text-caption md:size-[30px] md:text-label font-semibold tabular-nums transition-[background-color,color,box-shadow,scale] duration-300 group-hover:scale-110 ${
                   done
                     ? client
-                      ? "bg-surface text-ink shadow-[inset_0_0_0_2px_var(--ink)]"
+                      ? "bg-client-tint text-client shadow-[inset_0_0_0_2px_var(--client)]"
                       : "bg-brand text-on-brand"
                     : "bg-surface text-ink-muted shadow-[inset_0_0_0_1px_var(--line)]"
                 } ${i === at ? "scale-125" : ""}`}
@@ -136,7 +137,10 @@ export function JourneyRoad({ onOpen }: { onOpen: (id: string, from: HTMLElement
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4" aria-live="polite">
         <div className="grid gap-0.5">
           <span className="text-label font-semibold">
-            {show.screen} <span className="font-normal text-ink-muted">· {show.side === "Cliente" ? "lo hace la marca" : "lo hace Marketing United"}</span>
+            {show.screen}{" "}
+            <span className={`font-normal ${show.side === "Cliente" ? "text-client" : "text-ink-muted"}`}>
+              · {show.side === "Cliente" ? "lo hace la marca" : "lo hace Marketing United"}
+            </span>
           </span>
           <span className="text-body text-ink-muted">{show.story}</span>
         </div>
