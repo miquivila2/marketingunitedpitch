@@ -21,16 +21,28 @@ const left = (i: number) => `calc(${LABEL_W} + (100% - ${LABEL_W}) * ${(i + 0.5)
  * The campaign on one road: the client's steps on the top lane, Marketing United's below, joined in order. A marker
  * walks the road step by step, crossing lanes where the work changes hands, and the step it is on is told below.
  * Pointing at the road pauses it; clicking a stop opens that step's stageshow.
+ * With `at` and `onPick` it is tied to the carousel below instead: the marker stays on the carousel's step and a click
+ * on a stop turns the carousel to it.
  */
-export function JourneyRoad({ onOpen }: { onOpen: (id: string, from: HTMLElement) => void }) {
-  const [at, setAt] = useState(0);
+export function JourneyRoad({
+  onOpen,
+  at: tiedAt,
+  onPick,
+}: {
+  onOpen: (id: string, from: HTMLElement) => void;
+  at?: number;
+  onPick?: (i: number) => void;
+}) {
+  const [ownAt, setAt] = useState(0);
   const [paused, setPaused] = useState(false);
+  const tied = tiedAt !== undefined;
+  const at = tied ? tiedAt : ownAt;
 
   useEffect(() => {
-    if (paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (tied || paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => setAt((i) => (i + 1) % SHOWS.length), STEP_MS);
     return () => clearInterval(id);
-  }, [paused]);
+  }, [tied, paused]);
 
   const show = SHOWS[at];
   return (
@@ -101,9 +113,10 @@ export function JourneyRoad({ onOpen }: { onOpen: (id: string, from: HTMLElement
             <button
               key={s.id}
               type="button"
-              aria-label={`${s.screen}, ${s.side}: ver la animación`}
+              aria-label={`${s.screen}, ${s.side}: ${onPick ? "ir a este paso" : "ver la animación"}`}
               aria-current={i === at ? "step" : undefined}
               onClick={(e) => {
+                if (onPick) return onPick(i);
                 setAt(i);
                 onOpen(s.id, e.currentTarget);
               }}

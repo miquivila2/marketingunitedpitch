@@ -5,6 +5,7 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { toComponentId, toDomId } from "@/lib/review/spec/ids";
 import { ALL_SHOWS, type Panel, type Show } from "./catalog";
+import { ShowCarousel } from "./carousel";
 import { JourneyRoad } from "./journey-road";
 import { PanelIntro } from "./panel-intro";
 import { StillContext } from "./kit/reduced-motion";
@@ -112,14 +113,18 @@ export function StageshowGallery({
   layout,
   groups,
   road,
+  carousel,
 }: {
   title: string;
   lead?: string;
   layout: string;
   groups: (Group | Panel)[];
   road?: boolean;
+  carousel?: boolean;
 }) {
   const [openId, setOpenId] = useState<string | null>(null);
+  // The show in front of the carousel; the road follows it and turns it.
+  const [at, setAt] = useState(0);
   const opener = useRef<HTMLElement | null>(null);
   const open = groups.flatMap((g) => g.shows).find((s) => s.id === openId) ?? null;
   const close = () => {
@@ -130,6 +135,34 @@ export function StageshowGallery({
     opener.current = from;
     setOpenId(id);
   };
+  // While a show is out, only that one answers to the review shell: the notes on the others would float over the blur.
+  // In the carousel only the show in front does, as the others are behind it.
+  const card = (show: Show, front = true) => (
+    <motion.div
+      layoutId={`show-${show.id}`}
+      transition={MORPH}
+      role="button"
+      tabIndex={0}
+      aria-haspopup="dialog"
+      aria-label={`Ver ${show.screen} en grande`}
+      className="cursor-zoom-in overflow-hidden rounded-2xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-focus"
+      style={{ visibility: openId === show.id ? "hidden" : undefined }}
+      onClick={(e) => {
+        // A script pressing a real control inside the show is not someone asking to open it.
+        if (!e.nativeEvent.isTrusted) return;
+        openFrom(show.id, e.currentTarget);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openFrom(show.id, e.currentTarget);
+        }
+      }}
+      {...(open || !front ? {} : reviewable(layout, show))}
+    >
+      <show.Demo />
+    </motion.div>
+  );
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-dvh bg-canvas">
@@ -138,7 +171,7 @@ export function StageshowGallery({
             <h1 className="text-title">{title}</h1>
             {lead ? <p className="text-body text-ink-muted md:text-heading md:font-normal">{lead}</p> : null}
           </div>
-          {road ? <JourneyRoad onOpen={openFrom} /> : null}
+          {road ? <JourneyRoad onOpen={openFrom} {...(carousel ? { at, onPick: setAt } : {})} /> : null}
           {groups.map((group) => (
             <section key={group.id} className="grid gap-6" aria-label={group.name}>
               {"stops" in group ? (
@@ -149,41 +182,25 @@ export function StageshowGallery({
                   {group.story ? <p className="text-body text-ink-muted">{group.story}</p> : null}
                 </div>
               ) : null}
-              <div className="grid gap-x-8 gap-y-10 xl:grid-cols-2">
-                {group.shows.map((show) => (
-                  // Capped at the shows' design width (720), which they stop growing at: the header then starts where the demo does.
-                  <figure key={show.id} className="mx-auto grid w-full max-w-[720px] content-start gap-3">
-                    <StepHeader show={show} who={"stops" in group ? group.name : undefined} />
-                    {/* While a show is out, only that one answers to the review shell: the notes on the others would float over the blur. */}
-                    <motion.div
-                      layoutId={`show-${show.id}`}
-                      transition={MORPH}
-                      role="button"
-                      tabIndex={0}
-                      aria-haspopup="dialog"
-                      aria-label={`Ver ${show.screen} en grande`}
-                      className="cursor-zoom-in overflow-hidden rounded-2xl outline-offset-4 focus-visible:outline-2 focus-visible:outline-focus"
-                      style={{ visibility: openId === show.id ? "hidden" : undefined }}
-                      onClick={(e) => {
-                        // A script pressing a real control inside the show is not someone asking to open it.
-                        if (!e.nativeEvent.isTrusted) return;
-                        opener.current = e.currentTarget;
-                        setOpenId(show.id);
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          opener.current = e.currentTarget;
-                          setOpenId(show.id);
-                        }
-                      }}
-                      {...(open ? {} : reviewable(layout, show))}
-                    >
-                      <show.Demo />
-                    </motion.div>
-                  </figure>
-                ))}
-              </div>
+              {carousel ? (
+                <ShowCarousel
+                  shows={group.shows}
+                  at={at}
+                  onPick={setAt}
+                  header={(show) => <StepHeader show={show} />}
+                  renderShow={(show, front) => card(show, front)}
+                />
+              ) : (
+                <div className="grid gap-x-8 gap-y-10 xl:grid-cols-2">
+                  {group.shows.map((show) => (
+                    // Capped at the shows' design width (720), which they stop growing at: the header then starts where the demo does.
+                    <figure key={show.id} className="mx-auto grid w-full max-w-[720px] content-start gap-3">
+                      <StepHeader show={show} who={"stops" in group ? group.name : undefined} />
+                      {card(show)}
+                    </figure>
+                  ))}
+                </div>
+              )}
             </section>
           ))}
         </main>
