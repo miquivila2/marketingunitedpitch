@@ -67,7 +67,7 @@ export default function Anticipo() {
       className="mu-show an"
     >
       {(s) => (
-        <MuPage step={s.step ? "Plan" : "Propuesta"} stepPhoto="vaso-blanco" who="Renata Solís" out={s.out}>
+        <MuPage step={s.step ? "Plan" : "Propuesta"} stepPhoto="vaso-blanco" who="Renata Solís" client out={s.out}>
           <div className="an-photo mu-photo" style={photo("vaso-blanco")} />
           <div className="an-quote">
             <h2 className="mu-h1 an-title">Lumbre Frío en cuatro ciudades</h2>

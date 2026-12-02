@@ -230,6 +230,13 @@
     gap: 8px;
     font-weight: 600;
   }
+  .mu-step[data-client] {
+    margin-block: -4px;
+    padding: 4px 12px 4px 4px;
+    border-radius: 999px;
+    background: var(--client-tint);
+    color: var(--client);
+  }
   .mu-step__photo {
     width: 26px;
     height: 26px;

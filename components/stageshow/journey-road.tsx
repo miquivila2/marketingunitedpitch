@@ -54,15 +54,15 @@ export function JourneyRoad({ onOpen }: { onOpen: (id: string, from: HTMLElement
         {LANE_NAMES.map((lane, i) => (
           <div
             key={lane.who}
-            className="absolute inset-x-0 flex h-14 -translate-y-1/2 items-center rounded-xl bg-surface-sunken px-3 md:px-4"
+            className="absolute inset-x-0 flex h-14 -translate-y-1/2 md:h-16 items-center rounded-xl bg-surface-sunken px-3 md:px-4"
             style={{ top: ROAD.laneY[i] }}
           >
             <span className="grid leading-tight">
-              <span className={`text-label font-semibold ${i === 0 ? "text-client" : ""}`}>
+              <span className={`text-label font-semibold md:text-heading ${i === 0 ? "text-client" : ""}`}>
                 <span className="md:hidden">{lane.short}</span>
                 <span className="hidden md:inline">{lane.who}</span>
               </span>
-              <span className="hidden text-caption text-ink-muted md:block">{lane.what}</span>
+              <span className="hidden text-label text-ink-muted md:block">{lane.what}</span>
             </span>
           </div>
         ))}
@@ -111,7 +111,7 @@ export function JourneyRoad({ onOpen }: { onOpen: (id: string, from: HTMLElement
               style={{ left: left(i), top: p.y }}
             >
               <span
-                className={`grid size-6 place-items-center rounded-full text-caption md:size-[30px] md:text-label font-semibold tabular-nums transition-[background-color,color,box-shadow,scale] duration-300 group-hover:scale-110 ${
+                className={`grid size-6 place-items-center rounded-full text-caption md:size-9 md:text-heading font-semibold tabular-nums transition-[background-color,color,box-shadow,scale] duration-300 group-hover:scale-110 ${
                   done
                     ? client
                       ? "bg-client-tint text-client shadow-[inset_0_0_0_2px_var(--client)]"
@@ -123,7 +123,7 @@ export function JourneyRoad({ onOpen }: { onOpen: (id: string, from: HTMLElement
               </span>
               {/* Each step's name sits outside the road: above the client's lane, below the team's. */}
               <span
-                className={`absolute hidden whitespace-nowrap text-label text-ink md:block ${client ? "bottom-[calc(100%+8px)]" : "top-[calc(100%+8px)]"} ${
+                className={`absolute hidden whitespace-nowrap text-heading text-ink md:block ${client ? "bottom-[calc(100%+8px)]" : "top-[calc(100%+8px)]"} ${
                   i === at ? "font-semibold" : ""
                 } ${i === SHOWS.length - 1 ? "right-0" : ""}`}
               >
@@ -136,13 +136,13 @@ export function JourneyRoad({ onOpen }: { onOpen: (id: string, from: HTMLElement
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4" aria-live="polite">
         <div className="grid gap-0.5">
-          <span className="text-label font-semibold">
+          <span className="text-label font-semibold md:text-heading">
             {show.screen}{" "}
             <span className={`font-normal ${show.side === "Cliente" ? "text-client" : "text-ink-muted"}`}>
               · {show.side === "Cliente" ? "lo hace la marca" : "lo hace Marketing United"}
             </span>
           </span>
-          <span className="text-body text-ink-muted">{show.story}</span>
+          <span className="text-body text-ink-muted md:text-heading md:font-normal">{show.story}</span>
         </div>
         <button
           type="button"

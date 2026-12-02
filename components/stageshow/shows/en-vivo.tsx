@@ -60,7 +60,7 @@ export default function EnVivo() {
         const count = (c: City) => BASE[c] + s[c];
         const total = (Object.keys(BASE) as City[]).reduce((sum, c) => sum + count(c), 0);
         return (
-          <MuPage step="En vivo" stepPhoto="brindis" who="Renata Solís" out={s.out}>
+          <MuPage step="En vivo" stepPhoto="brindis" who="Renata Solís" client out={s.out}>
             <div className="ev-map">
               <span className="ev-land" />
               <span className="ev-total">

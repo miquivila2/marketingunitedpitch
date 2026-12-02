@@ -120,7 +120,8 @@ export function StageshowGallery() {
           />
           <div className="grid gap-x-8 gap-y-10 xl:grid-cols-2">
             {SHOWS.map((show) => (
-              <figure key={show.id} className="grid content-start gap-3">
+              // Capped at the shows' design width (720), which they stop growing at: the header then starts where the demo does.
+              <figure key={show.id} className="mx-auto grid w-full max-w-[720px] content-start gap-3">
                 <StepHeader show={show} />
                 {/* While a show is out, only that one answers to the review shell: the notes on the others would float over the blur. */}
                 <motion.div

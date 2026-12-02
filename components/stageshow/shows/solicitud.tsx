@@ -64,7 +64,7 @@ export default function Solicitud() {
     >
       {(s) => (
         <>
-          <MuPage step="Solicitud" stepPhoto="vaso-palma" who="Renata Solís" out={s.out}>
+          <MuPage step="Solicitud" stepPhoto="vaso-palma" who="Renata Solís" client out={s.out}>
             <div className="so-form">
               <h2 className="mu-h1">¿Qué quieres activar?</h2>
               <label className="so-field">

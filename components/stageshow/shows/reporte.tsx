@@ -59,7 +59,7 @@ export default function Reporte() {
       className="mu-show re"
     >
       {(s) => (
-        <MuPage step="Reporte" stepPhoto="cierre-vasos" who="Renata Solís" out={s.out}>
+        <MuPage step="Reporte" stepPhoto="cierre-vasos" who="Renata Solís" client out={s.out}>
           <div className="re-left">
             <h2 className="mu-h1">{n(DONE)} degustaciones en 4 ciudades</h2>
             <span className="re-goal">
