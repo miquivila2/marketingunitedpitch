@@ -1,0 +1,84 @@
+/*
+ * 4 · Plan. The team's plan page in the window (pinned top-left, off the right and the bottom): four plaza cards in
+ * two rows and the confirm bar under them, all whole and a gutter in from the stage's right edge.
+ */
+.pl {
+  .pl-dates {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+  }
+  .pl-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 622px;
+    margin-top: 14px;
+  }
+  .pl-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 82px;
+    padding: 10px;
+  }
+  .pl-card[data-raised] {
+    z-index: 3;
+  }
+  .pl-card__photo {
+    flex: none;
+    width: 62px;
+    height: 62px;
+    border-radius: 10px;
+  }
+  .pl-card__text {
+    display: grid;
+    gap: 2px;
+    font-size: 11.5px;
+  }
+  .pl-card__plaza {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .pl-card__lead {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 22px;
+    font-weight: 500;
+  }
+  .pl-assign {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-weight: 500;
+  }
+  .pl-menu {
+    position: absolute;
+    top: 74px;
+    left: 82px;
+    width: 160px;
+  }
+  .pl-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 622px;
+    margin-top: 14px;
+    padding: 6px 6px 6px 18px;
+    border-radius: 999px;
+    background: var(--surface);
+  }
+  .pl-foot__sum {
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+  .ss-button[data-off] {
+    opacity: 0.35;
+  }
+}

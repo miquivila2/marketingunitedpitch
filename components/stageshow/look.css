@@ -186,6 +186,101 @@
     all: revert-layer;
   }
 
+  /* ---- A Marketing United web page, as on the Paper boards: the brand at left, the campaign step in the middle, the
+     person at right; a gray page with white cards and black pill buttons. Pinned top-left, off the right and bottom. ---- */
+  .mu-win {
+    position: absolute;
+    top: var(--nx-gutter);
+    left: var(--nx-gutter);
+    width: 800px;
+    height: 520px;
+    background: var(--canvas);
+    box-shadow: var(--ss-shadow-hero);
+  }
+  .mu-page {
+    position: relative;
+    height: 100%;
+    padding: 12px 22px;
+    background: var(--canvas);
+    transition:
+      opacity 0.2s ease,
+      translate 0.2s ease;
+  }
+  .mu-page[data-out] {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  .mu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 640px;
+    height: 30px;
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .mu-top__brand {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .mu-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+  .mu-step__photo {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--surface-sunken) center / cover no-repeat;
+  }
+  .mu-h1 {
+    font-family: var(--mu-display);
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+  .mu-muted {
+    color: var(--ink-muted);
+  }
+  .mu-num {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Schibsted Grotesk's tabular figures widen the comma too ("5 ,230"), so the display numbers keep proportional ones. */
+  .mu-h1 .mu-num,
+  .mu-display-num {
+    font-variant-numeric: normal;
+  }
+  .mu-card {
+    border-radius: 16px;
+    background: var(--surface);
+  }
+  .mu-photo {
+    border-radius: 14px;
+    background: var(--surface-sunken) center / cover no-repeat;
+  }
+  .mu-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 27px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+  }
+  .ss-button.mu-cta {
+    --ss-button-height: 38px;
+    padding: 0 20px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .mu-satellite {
+    box-shadow: var(--ss-shadow-satellite), 0 24px 48px -20px rgba(0, 0, 0, 0.3);
+  }
+
   /* Compact: the sidebar goes, as it does on a phone (the product uses a tab bar there). */
   & .ss-stage[data-layout="compact"] {
     .nx-side {

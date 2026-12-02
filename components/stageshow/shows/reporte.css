@@ -1,0 +1,67 @@
+/*
+ * 8 · Reporte y pago final. The client's report page in the window (pinned top-left, off the right and the bottom):
+ * the result, the cities and the payment at left, whole; the photo mosaic at right runs off both edges.
+ */
+.re {
+  .re-left {
+    display: grid;
+    width: 300px;
+  }
+  .re-goal {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .re-meter {
+    margin: 6px 0 6px;
+  }
+  .re-city__name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .re-city__photo {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--surface-sunken) center / cover no-repeat;
+  }
+  .re-pay {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding: 5px 5px 5px 16px;
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 12px;
+  }
+
+  .re-photos {
+    position: absolute;
+    top: 50px;
+    left: 344px;
+    display: grid;
+    grid-template-columns: repeat(3, 150px);
+    grid-auto-rows: 168px;
+    gap: 8px;
+  }
+  .re-photo {
+    position: relative;
+  }
+  .re-photo--a {
+    grid-column: span 2;
+  }
+  .re-count {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 11px;
+    font-weight: 600;
+  }
+}

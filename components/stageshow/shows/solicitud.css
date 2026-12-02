@@ -1,0 +1,132 @@
+/*
+ * 1 · Solicitud. The client's request form fills the window (pinned top-left, off the right and the bottom); the photo
+ * column runs off the right edge. The team's "Proyectos" card straddles the window's lower right, over the photo,
+ * and runs off the bottom.
+ */
+.so {
+  .so-form {
+    display: grid;
+    gap: 9px;
+    width: 352px;
+  }
+  .so-field {
+    display: grid;
+    gap: 4px;
+  }
+  .so-label {
+    color: var(--ink-muted);
+    font-size: 11.5px;
+  }
+  .so-input {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 12.5px;
+    white-space: nowrap;
+    transition: box-shadow 0.15s ease;
+  }
+  .so-input[data-focus] {
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+  }
+  .so-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .so-chips {
+    display: flex;
+    gap: 5px;
+  }
+  .so-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 30px;
+    padding: 0 9px 0 4px;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+  .so-chip__photo,
+  .so-project__photo {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--surface-sunken) center / cover no-repeat;
+  }
+  .so-send {
+    justify-self: start;
+    margin-top: 2px;
+  }
+  .so-photo {
+    position: absolute;
+    top: 50px;
+    left: 388px;
+    width: 400px;
+    height: 400px;
+    background-position: center 30%;
+  }
+
+  /* ---- The team's list ---- */
+  .so-team {
+    position: absolute;
+    top: 196px;
+    left: 424px;
+    width: 260px;
+    height: 260px;
+    padding: 14px 16px;
+    z-index: 2;
+    transition: opacity 0.2s ease;
+  }
+  .so-team[data-out] {
+    opacity: 0;
+  }
+  .so-team__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 11.5px;
+  }
+  .so-team__title {
+    font-family: var(--mu-display);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .so-project {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 50px;
+    border-bottom: 1px solid var(--line);
+    font-size: 11.5px;
+  }
+  .so-project .so-project__photo {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+  .so-project__text {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+  .so-project__sub {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .so-project__name {
+    white-space: nowrap;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+}

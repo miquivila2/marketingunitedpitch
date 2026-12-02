@@ -23,7 +23,7 @@ Café Lumbre launches Lumbre Frío. Saturday 6 and Sunday 7 March 2027, in CDMX,
 Goal 9,600 tastings; result 10,050 (105%): CDMX 3,420, Guadalajara 2,610, Monterrey 2,380, Puebla 1,640. 16 people,
 4 stands, 96 photos. Price $480,000 + IVA = $556,800; 50% up front, $278,400.
 
-The repository is public: the agency's cost and margin never go in the pitch.
+The team's screens show cost and profit (Armar propuesta, Cierre y cobro), as the Paper does: every number in the pitch is the fictional example campaign, never a real client's.
 
 ## Words
 

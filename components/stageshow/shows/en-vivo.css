@@ -1,0 +1,151 @@
+/*
+ * 6 · En vivo. The client's live page in the window (pinned top-left, off the right and the bottom): the map of
+ * Mexico from the Paper at left, with each plaza's count on a pill; Alameda Central's count and photos at right.
+ * The map is the Paper's own file, public/mexico.svg.
+ */
+.ev {
+  --ev-shot: 104px;
+  --ev-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  .ev-map {
+    position: absolute;
+    top: 50px;
+    left: 22px;
+    width: 380px;
+    height: 330px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #e7e7e9;
+  }
+  & .ss-stage[data-theme="dark"] .ev-map {
+    background: #1b1b19;
+  }
+  /* The Paper's map, at the Paper's own crop: 1019 × 636 at -233, 2 in a 783-wide panel, scaled to 380. */
+  .ev-land {
+    position: absolute;
+    top: 1px;
+    left: -113px;
+    width: 495px;
+    height: 309px;
+    background: url(/mexico.svg) center / 100% 100% no-repeat;
+  }
+  /* The map is drawn light (gray land, white state lines); in dark it is inverted, so the land stays a step off the panel. */
+  & .ss-stage[data-theme="dark"] .ev-land {
+    filter: invert(1) brightness(1.1);
+  }
+  .ev-total {
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    display: grid;
+    font-size: 11.5px;
+  }
+  .ev-total__num {
+    font-family: var(--mu-display);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .ev-dot {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    margin: -3.5px 0 0 -3.5px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .ev-pill {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 9px 0 3px;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: var(--ss-shadow-satellite);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .ev-pill[data-here] {
+    background: var(--brand);
+    color: var(--on-brand);
+  }
+  .ev-pill__photo {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--surface-sunken) center / cover no-repeat;
+  }
+
+  .ev-side {
+    position: absolute;
+    top: 50px;
+    left: 424px;
+    width: 224px;
+    display: grid;
+    align-content: start;
+  }
+  .ev-title {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--mu-display);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .ev-place {
+    margin-top: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .ev-here {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 11.5px;
+  }
+  .ev-here__num {
+    font-family: var(--mu-display);
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .ev-caption {
+    margin-top: 2px;
+    font-size: 11px;
+  }
+
+  /* Newest first: the strip slides one place right to make room, then the new photo arrives in the gap. */
+  .ev-strip {
+    margin-top: 12px;
+    margin-right: -200px;
+    overflow: hidden;
+  }
+  .ev-strip__track {
+    display: flex;
+    gap: 8px;
+    translate: calc(-1 * (var(--ev-shot) + 8px)) 0;
+    transition: translate 0.4s var(--ev-ease);
+  }
+  .ev-strip__track[data-room] {
+    translate: 0 0;
+  }
+  .ev-shot {
+    flex: none;
+    width: var(--ev-shot);
+    height: 132px;
+    border-radius: 12px;
+    background: var(--surface-sunken) center / cover no-repeat;
+    transition:
+      opacity 0.35s ease,
+      scale 0.35s var(--ev-ease);
+  }
+  .ev-shot--new:not([data-on]) {
+    opacity: 0;
+    scale: 0.92;
+  }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { Bar, Fly, Meter, Phone, Roll, Stage, Window, type Act, type Rect } from "../kit";
+import { Bar, Fly, Phone, Roll, Stage, Window, type Act, type Rect } from "../kit";
 import { useHostTheme } from "../use-host-theme";
 import "../look.css";
 import "./en-plaza.css";
@@ -8,15 +8,19 @@ import "./en-plaza.css";
 /**
  * 5 · En plaza (Equipo). The promoter's phone at Alameda Central, and behind it the brand's "En vivo" page.
  * Two taps on + count two tastings, then "Tomar foto" takes a photo. Each one reaches the brand a beat later:
- * CDMX and the total roll up, and the photo flies into the brand's photo strip. That is the point of the step:
+ * CDMX and the day's total roll up, and the photo flies into the brand's photo strip. That is the point of the step:
  * what the team does in the street, the client sees live.
  * Reset: both screens fade as a page reopening does, and the numbers go back behind it.
  */
 
-const TOTAL = 8412;
-const GOAL = 9600;
+// The Paper's "Cliente 3 · En vivo" numbers: Alameda Central is all of CDMX today, so the phone and the CDMX row agree.
+const TOTAL = 5230;
 const HERE = 1780;
-const CDMX = 3180;
+const OTHERS = [
+  ["Guadalajara", 1350],
+  ["Monterrey", 1240],
+  ["Puebla", 860],
+] as const;
 const STRIP = ["vaso-palma", "cierre-vasos", "persona-vaso", "mano-vaso"];
 const REST = { x: 300, y: 400 };
 
@@ -117,19 +121,20 @@ export default function EnPlaza() {
                   <div className="ep-total">
                     <Roll delay={250}>{n(total)}</Roll>
                   </div>
-                  <span className="ep-muted">de {n(GOAL)} degustaciones</span>
-                  <Meter value={total / GOAL} tone="ink" className="ep-meter" />
+                  <span className="ep-muted">degustaciones hoy</span>
                   <div className="ep-cities">
                     <div className="ep-city">
                       <span>CDMX</span>
                       <span className="ep-num">
-                        <Roll>{n(CDMX + s.seen)}</Roll>
+                        <Roll>{n(HERE + s.seen)}</Roll>
                       </span>
                     </div>
-                    <div className="ep-city">
-                      <span>Guadalajara</span>
-                      <span className="ep-num">2,240</span>
-                    </div>
+                    {OTHERS.map(([city, count]) => (
+                      <div key={city} className="ep-city">
+                        <span>{city}</span>
+                        <span className="ep-num">{n(count)}</span>
+                      </div>
+                    ))}
                   </div>
                   <span className="ep-live__label">Fotos</span>
                   <Strip s={s} />
@@ -141,7 +146,7 @@ export default function EnPlaza() {
                   <span className="ep-live__title">En vivo</span>
                   <span className="ep-card__total">
                     <Roll delay={250}>{n(total)}</Roll>
-                    <span className="ep-muted"> de {n(GOAL)}</span>
+                    <span className="ep-muted"> hoy</span>
                   </span>
                 </div>
                 <Strip s={s} />

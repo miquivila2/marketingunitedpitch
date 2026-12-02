@@ -1,0 +1,86 @@
+/*
+ * 2 · Armar propuesta. The team's quote fills the window (pinned top-left, off the right and the bottom): the lines
+ * at left, the totals card at right, a gutter in from the stage's right edge.
+ */
+.pr {
+  .pr-title {
+    margin-bottom: 12px;
+  }
+  .pr-table {
+    width: 372px;
+  }
+  .pr-line {
+    display: grid;
+    grid-template-columns: 1fr 78px 86px;
+    align-items: center;
+    gap: 8px;
+    height: 29px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+  }
+  .pr-line > :not(:first-child) {
+    text-align: right;
+  }
+  .pr-line--head {
+    height: 24px;
+    color: var(--ink-muted);
+    font-size: 11px;
+  }
+  .pr-line--total {
+    border-bottom: 0;
+    font-weight: 600;
+  }
+  .pr-cell {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 23px;
+    margin-right: -8px;
+    padding: 0 8px;
+    border-radius: 7px;
+    transition:
+      background 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .pr-cell[data-field] {
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .pr-cell[data-focus] {
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+  }
+  .pr-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 4px;
+    font-size: 11.5px;
+  }
+
+  .pr-sum {
+    position: absolute;
+    top: 50px;
+    left: 430px;
+    display: grid;
+    width: 218px;
+    padding: 16px;
+    font-size: 11.5px;
+  }
+  .pr-sum__price {
+    margin: 2px 0 8px;
+    font-family: var(--mu-display);
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .pr-strong {
+    font-weight: 600;
+  }
+  .pr-vat {
+    margin: 10px 0 14px;
+    font-size: 11.5px;
+  }
+  .pr-send {
+    justify-content: center;
+  }
+}

@@ -1,0 +1,55 @@
+/*
+ * 3 · Aceptar y anticipo. The client's proposal page in the window (pinned top-left, off the right and the bottom):
+ * the campaign photo at left runs off the bottom, the quote and the pay bar at right stay whole.
+ */
+.an {
+  .an-photo {
+    position: absolute;
+    top: 50px;
+    left: 22px;
+    width: 196px;
+    height: 400px;
+    background-position: 40% center;
+  }
+  .an-quote {
+    position: absolute;
+    top: 50px;
+    left: 236px;
+    width: 410px;
+  }
+  .an-title {
+    margin-bottom: 8px;
+  }
+  .an-row {
+    height: 24px;
+  }
+  .an-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 36px;
+    border-top: 1.5px solid var(--ink);
+    font-family: var(--mu-display);
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .an-pay {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding: 6px 6px 6px 18px;
+    border-radius: 999px;
+    background: var(--surface);
+  }
+  .an-pay__amount {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .an-pay__amount .mu-num {
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
