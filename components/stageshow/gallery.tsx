@@ -192,6 +192,8 @@ export function StageshowGallery({
                   onPick={pickIn(group)}
                   header={(show) => <StepHeader show={show} who={"stops" in group ? group.name : undefined} />}
                   renderShow={(show, front) => card(show, front)}
+                  autoplay={road}
+                  paused={!!open}
                 />
               ) : (
                 <div className="grid gap-x-8 gap-y-10 xl:grid-cols-2">

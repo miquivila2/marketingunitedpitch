@@ -265,3 +265,9 @@
   0%, 100% { transform: scaleY(0.55); }
   50% { transform: scaleY(1); }
 }
+
+/* Carousel autoplay: the bar fills over one step; when it ends the carousel turns (components/stageshow/carousel.tsx). */
+@keyframes carousel-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
